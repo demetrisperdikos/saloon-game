@@ -48,6 +48,8 @@ struct AchievementsView: View {
                     statRow("Customers Lost", "\(game.state.totalLost)")
                     statRow("Days Run", "\(game.state.day)")
                     statRow("Richest Purse", "$\(String(format: "%.0f", game.state.bestMoney))")
+                    statRow("Reputation", "\(game.state.reputation)/6")
+                    statRow("Staff Hired", "\(game.state.staff.count)")
                 }
             })
         }
