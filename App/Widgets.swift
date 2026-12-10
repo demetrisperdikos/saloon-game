@@ -195,6 +195,40 @@ struct AchievementBadge: View {
     }
 }
 
+// MARK: - Decorative items for saloon upgrades
+struct DecorItem: View {
+    var name: String
+    var level: Int
+    var body: some View {
+        VStack(spacing: 4) {
+            ZStack {
+                RoundedRectangle(cornerRadius: 6)
+                    .fill(Color(red: 0.45, green: 0.3, blue: 0.18))
+                    .frame(width: 60, height: 60)
+                Text(iconForDecor(name))
+                    .font(.system(size: 28))
+                    .foregroundStyle(Color(red: 0.98, green: 0.96, blue: 0.85))
+            }
+            Text(name)
+                .font(.system(size: 11, design: .serif))
+                .foregroundStyle(Color(red: 0.98, green: 0.96, blue: 0.85))
+            Text("Level \(level)")
+                .font(.system(size: 10, design: .serif))
+                .foregroundStyle(Color(red: 0.9, green: 0.85, blue: 0.7))
+        }
+        .frame(width: 80)
+    }
+    
+    private func iconForDecor(_ name: String) -> String {
+        if name.contains("Bar") { return "🍸" }
+        if name.contains("Kitchen") { return "🍳" }
+        if name.contains("Decor") { return "🖼️" }
+        if name.contains("Card") { return "🃏" }
+        if name.contains("Guest") { return "🛏️" }
+        return "🪑"
+    }
+}
+
 // MARK: - Staff art (hand-drawn style)
 struct StaffArt: View {
     var role: StaffRole

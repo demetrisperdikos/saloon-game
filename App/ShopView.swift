@@ -37,6 +37,11 @@ struct ShopView: View {
 
             // Decor preview
             WoodPanel(title: "Saloon Decor", content: {
+                HStack(spacing: 12) {
+                    DecorItem(name: "Bar", level: game.state.barLevel)
+                    DecorItem(name: "Kitchen", level: game.state.kitchenLevel)
+                    DecorItem(name: "Decor", level: game.state.decorLevel)
+                }
                 VStack(spacing: 6) {
                     Text("Decor level \(game.state.decorLevel) adds tips and patience.")
                         .font(.system(size: 12, design: .serif))
