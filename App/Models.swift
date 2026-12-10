@@ -107,7 +107,15 @@ struct Customer: Identifiable {
     let type: CustomerType
     var order: MenuItem
     var patience: Double
+    var maxPatience: Double
     var served: Bool = false
+
+    init(type: CustomerType, order: MenuItem, patience: Double) {
+        self.type = type
+        self.order = order
+        self.patience = patience
+        self.maxPatience = patience
+    }
 }
 
 // MARK: - Saloon state (saved)

@@ -77,7 +77,7 @@ struct SaloonView: View {
                 Text(c.order.name + (c.order.isFood ? " (food)" : " (drink)"))
                     .font(.system(size: 13, design: .serif))
                     .foregroundStyle(Color(red: 0.98, green: 0.96, blue: 0.85).opacity(0.7))
-                PatienceBar(patience: c.patience, maxPatience: c.type.patience + 5)
+                PatienceBar(patience: c.patience, maxPatience: c.maxPatience)
             }
             Spacer()
             if c.served {
