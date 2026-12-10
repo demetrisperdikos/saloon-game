@@ -30,6 +30,8 @@
 ## Latest changes (this session)
 - Kitchen level now gates recipe unlocks alongside reputation (menu filter in spawnCustomer)
 - Money milestones ($100/$500/$1000) fire exactly once each via a `milestones` set
+- Customer spawning is now paced by a `lastSpawn` timer (2–6 s between arrivals) so the floor fills gradually instead of instantly
+- Piano player adds a tip-jar bonus (small random cash toss, 5% per tick)
 - BUILD OK — uploaded to TestFlight
 
 ## Next Steps
