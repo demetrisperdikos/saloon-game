@@ -101,6 +101,7 @@ final class GameState: ObservableObject {
         switch state.reputation {
         case 1...2: type = .cowboy
         case 3...4: type = [.cowboy, .prospector].randomElement()!
+        default: type = [.cowboy, .prospector, .outlaw].randomElement()!
         default: type = [CustomerType.cowboy, .prospector, .outlaw].randomElement()!
         }
         let menu = MenuItem.all.filter { $0.unlockLevel <= state.reputation }
@@ -115,10 +116,10 @@ final class GameState: ObservableObject {
         var base = 0.15
         if food {
             base += Double(state.kitchenLevel) * 0.05
-            if let cook = staff(with: .cook) { base += cook.serviceSpeed * 0.02 }
+            if let cook = staff(with: .cook) { base += cook.serviceSpeed }
         } else {
             base += Double(state.barLevel) * 0.05
-            if let bartender = staff(with: .bartender) { base += bartender.serviceSpeed * 0.02 }
+            if let bartender = staff(with: .bartender) { base += bartender.serviceSpeed }
         }
         return min(base, 0.6)
     }
@@ -126,7 +127,7 @@ final class GameState: ObservableObject {
     func serveCustomer(id: UUID) {
         guard let idx = customers.firstIndex(where: { $0.id == id && !$0.served }) else { return }
         let c = customers[idx]
-        let tip = c.order.price * 0.2 * c.type.tipMultiplier * (1 + pianoBonus() * 0.1)
+        let tip = c.order.price * 0.2 * c.type.tipMultiplier * (1 + pianoTip())
         let earned = c.order.price + tip
         state.money += earned
         state.totalEarned += earned
