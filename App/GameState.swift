@@ -142,6 +142,11 @@ final class GameState: ObservableObject {
         state.money += earned
         state.totalEarned += earned
         state.totalServed += 1
+        if c.order.isFood {
+            state.foodServed += 1
+        } else {
+            state.drinksServed += 1
+        }
         customers[idx].served = true
         // Remove served after a moment
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) { [weak self] in
@@ -229,6 +234,7 @@ final class GameState: ObservableObject {
         case .barFight:
             if staff(with: .bartender) != nil {
                 state.money += 5
+                state.fightsResolved += 1
                 message = "Bartender broke up the fight! +$5"
             } else {
                 state.reputation = max(1, state.reputation - 1)
@@ -236,8 +242,10 @@ final class GameState: ObservableObject {
             }
         case .cardGame:
             state.money += 10
+            state.cardGamesPlayed += 1
             message = "Card game in the card room! +$10"
         case .sheriff:
+            state.sheriffVisits += 1
             let outlaws = customers.filter { $0.type == .outlaw }.count
             if outlaws == 0 {
                 state.money += 3
@@ -247,6 +255,7 @@ final class GameState: ObservableObject {
                 message = "Sheriff fined you $8 for outlaws!"
             }
         case .rush:
+            state.rushHoursHandled += 1
             for _ in 0..<2 { if customers.count < maxCustomers + 2 { spawnCustomer() } }
             message = "Rush hour! Extra customers!"
         }

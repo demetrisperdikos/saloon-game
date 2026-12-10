@@ -133,4 +133,12 @@ struct SaloonState: Codable {
     var totalEarned: Double = 0
     var totalLost: Int = 0
     var day: Int = 1
+    
+    // Achievement tracking
+    var drinksServed: Int = 0
+    var foodServed: Int = 0
+    var fightsResolved: Int = 0
+    var cardGamesPlayed: Int = 0
+    var sheriffVisits: Int = 0
+    var rushHoursHandled: Int = 0
 }
