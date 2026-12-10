@@ -67,6 +67,12 @@ struct CustomerArt: View {
                     .frame(width: 46, height: 6)
             }
             .offset(y: -26)
+            // eyes
+            HStack(spacing: 8) {
+                Circle().fill(Color.black).frame(width: 6, height: 6)
+                Circle().fill(Color.black).frame(width: 6, height: 6)
+            }
+            .offset(y: -8)
         }
         .frame(height: 56)
     }
