@@ -168,7 +168,7 @@ final class GameState: ObservableObject {
         let tip = c.order.price * 0.2 * c.type.tipMultiplier * (1 + pianoTip() + staffBonus)
         let earnedAmount = c.order.price + tip
         state.money += earnedAmount
-        state.totalEarned += earned
+        state.totalEarned += earnedAmount
         if state.money > state.bestMoney { state.bestMoney = state.money }
         state.totalServed += 1
         if c.order.isFood {
