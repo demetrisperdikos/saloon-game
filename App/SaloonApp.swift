@@ -31,6 +31,7 @@ struct ContentView: View {
                     tabButton("Saloon", 0)
                     tabButton("Staff", 1)
                     tabButton("Shop", 2)
+                    tabButton("Stats", 3)
                     Spacer()
                     Button(action: { showResetAlert = true }) {
                         Image(systemName: "arrow.counterclockwise")
@@ -47,6 +48,7 @@ struct ContentView: View {
                     SaloonView(game: game).tag(0)
                     StaffView(game: game).tag(1)
                     ShopView(game: game).tag(2)
+                    AchievementsView(game: game).tag(3)
                 }
                 .tabViewStyle(.page(indexDisplayMode: .never))
             }
