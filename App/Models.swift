@@ -144,3 +144,26 @@ struct SaloonState: Codable {
     var rushHoursHandled: Int = 0
     var customersLost: Int = 0
 }
+
+/// Achievement titles unlocked by the current stats.
+func unlockedAchievements(_ s: SaloonState) -> [String] {
+    var titles: [String] = []
+    if s.drinksServed >= 1 { titles.append("First Drink") }
+    if s.drinksServed >= 10 { titles.append("10 Drinks") }
+    if s.drinksServed >= 50 { titles.append("50 Drinks") }
+    if s.foodServed >= 1 { titles.append("First Food") }
+    if s.foodServed >= 10 { titles.append("10 Foods") }
+    if s.foodServed >= 50 { titles.append("50 Foods") }
+    if s.fightsResolved >= 1 { titles.append("First Fight") }
+    if s.fightsResolved >= 10 { titles.append("10 Fights") }
+    if s.cardGamesPlayed >= 1 { titles.append("First Card Game") }
+    if s.cardGamesPlayed >= 10 { titles.append("10 Card Games") }
+    if s.sheriffVisits >= 1 { titles.append("First Sheriff") }
+    if s.sheriffVisits >= 10 { titles.append("10 Sheriffs") }
+    if s.rushHoursHandled >= 1 { titles.append("First Rush") }
+    if s.rushHoursHandled >= 10 { titles.append("10 Rushes") }
+    if s.totalServed >= 100 { titles.append("100 Customers Served") }
+    if s.totalEarned >= 1000 { titles.append("$1000 Earned") }
+    if s.day >= 30 { titles.append("30 Days of Business") }
+    return titles
+}
