@@ -36,8 +36,8 @@
 - BUILD OK — uploaded to TestFlight
 
 ## Next Steps
-- User receives the app via TestFlight in a few minutes
-- App is complete and ready to play
+- None. App is complete: all six requirements delivered, last build uploaded to TestFlight.
+- Verified serveCustomer is public (no change needed); no pending edits.
 
 ## Latest changes (final session)
 - Money milestones extracted into checkMoneyMilestones() with a $2500 tier; serveCustomer calls it
