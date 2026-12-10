@@ -31,6 +31,7 @@ final class GameState: ObservableObject {
 
     init() {
         state = GameState.load()
+        loadMeta()
         startTimer()
     }
 
@@ -391,8 +392,9 @@ final class GameState: ObservableObject {
     func save() {
         if let data = try? JSONEncoder().encode(state) {
             UserDefaults.standard.set(data, forKey: GameState.saveKey)
-            UserDefaults.standard.synchronize()
         }
+        saveMeta()
+        UserDefaults.standard.synchronize()
     }
 
     private static func load() -> SaloonState {
