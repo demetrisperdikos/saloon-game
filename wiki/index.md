@@ -4,13 +4,10 @@ _Written by capyHub from the actual files after every change. Do not edit: it is
 
 ## Files
 
-- `App/Assets.xcassets/AppIcon.appiconset/Contents.json` (2 lines)
 - `App/Assets.xcassets/Contents.json` (2 lines)
 - `App/Assets.xcassets/cream.colorset/Contents.json` (20 lines)
 - `project.yml` (24 lines)
 - `README.md` (3 lines)
-
-Assets: App/Assets.xcassets/AppIcon.appiconset/ 1 files
 
 ## Notes
 
