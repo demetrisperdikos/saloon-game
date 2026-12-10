@@ -56,7 +56,7 @@ struct StaffView: View {
                     .foregroundStyle(Color(red: 0.98, green: 0.96, blue: 0.85).opacity(0.8))
                 Text("Mood: \(String(format: "%.0f%%", member.mood * 100))")
                     .font(.system(size: 14, design: .serif))
-                    .foregroundStyle(member.mood > 0.7 ? Color(red: 0.4, green: 0.7, blue: 0.3) : Color(red: 0.9, green: 0.7, blue: 0.2))
+                    .foregroundStyle(member.mood > 0.7 ? Color(red: 0.4, green: 0.7, blue: 0.3) : (member.mood > 0.4 ? Color(red: 0.9, green: 0.7, blue: 0.2) : Color(red: 0.8, green: 0.25, blue: 0.2)))
                 Text("Days worked: \(member.daysWorked)")
                     .font(.system(size: 12, design: .serif))
                     .foregroundStyle(Color(red: 0.98, green: 0.96, blue: 0.85).opacity(0.75))
