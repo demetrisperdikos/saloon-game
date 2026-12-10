@@ -43,7 +43,7 @@ struct SaloonScene: View {
                             .foregroundStyle(Palette.cream.opacity(0.7))
                     }
                 }
-                .offset(y: -h * 0.10)
+                .offset(y: -h * 0.16)
 
                 // --- bar counter across the room ---
                 VStack(spacing: 0) {
@@ -72,6 +72,7 @@ struct SaloonScene: View {
                 }
                 .frame(height: 190)
                 .offset(y: h * 0.20)
+                .padding(.horizontal, 4)
 
                 // --- entrance doors, tucked into the bottom corner ---
                 SaloonDoors().offset(x: -w * 0.30, y: h * 0.30)
