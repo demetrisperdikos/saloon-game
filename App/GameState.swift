@@ -25,6 +25,7 @@ final class GameState: ObservableObject {
 
     private var timer: Timer?
     private var eventCooldown: Double = 15
+    private var milestones: Set<Int> = []
 
     init() {
         state = GameState.load()
@@ -130,7 +131,8 @@ final class GameState: ObservableObject {
         case 3...4: type = [.cowboy, .prospector].randomElement()!
         default: type = [CustomerType.cowboy, .prospector, .outlaw].randomElement()!
         }
-        let menu = MenuItem.all.filter { $0.unlockLevel <= state.reputation }
+        // Menu grows with reputation AND kitchen level (a better kitchen unlocks fancier dishes).
+        let menu = MenuItem.all.filter { $0.unlockLevel <= state.reputation && $0.unlockLevel <= state.kitchenLevel }
         let order = menu.randomElement() ?? MenuItem.all[0]
         let patience = type.patience + pianoPatience() + decorPatienceBonus()
         customers.append(Customer(type: type, order: order, patience: patience))
@@ -184,12 +186,16 @@ final class GameState: ObservableObject {
             state.reputation = min(state.reputation + 1, 6)
             message = "Reputation up to \(state.reputation)!"
         }
-        // Money milestones: the saloon gets famous
-        if Int(state.totalEarned) >= 100 && Int(state.totalEarned) < 200 {
+        // Money milestones: the saloon gets famous (fires once per milestone)
+        let earned = Int(state.totalEarned)
+        if earned >= 100 && earned < 200 && !milestones.contains(100) {
+            milestones.insert(100)
             message = "The saloon is making a name for itself! ($100 earned)"
-        } else if Int(state.totalEarned) >= 500 && Int(state.totalEarned) < 1000 {
+        } else if earned >= 500 && earned < 1000 && !milestones.contains(500) {
+            milestones.insert(500)
             message = "Travelers hear of your saloon! ($500 earned)"
-        } else if Int(state.totalEarned) >= 1000 && Int(state.totalEarned) < 2000 {
+        } else if earned >= 1000 && earned < 2000 && !milestones.contains(1000) {
+            milestones.insert(1000)
             message = "Your saloon is the talk of the territory! ($1000 earned)"
         }
         save()
