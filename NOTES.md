@@ -28,3 +28,6 @@
 ## Next Steps
 - Resolve linker error (build environment issue)
 - Test the app on device via TestFlight
+
+## Not done yet
+- TestFlight build fails with "clang: error: linker command failed with exit code 1" (Swift compiles fine). Blocked cause: project.yml is fixed and always sets ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon, so the AppIcon asset catalog must exist and be valid — the old icon-1024.png (7.4 KB) is likely corrupt, breaking the asset catalog step and the link. Fix: regenerate a real 1024x1024 PNG icon and rebuild.
