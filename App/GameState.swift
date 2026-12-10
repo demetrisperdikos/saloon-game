@@ -88,6 +88,14 @@ final class GameState: ObservableObject {
             message = "Staff served \(servedThisTick) customer\(servedThisTick > 1 ? "s" : "")!"
         }
 
+        // Piano player keeps the room lively: a small chance of an extra tip jar
+        if staff(with: .piano) != nil && Double.random(in: 0...1) < 0.05 {
+            let tip = Double.random(in: 1...3)
+            state.money += tip
+            state.totalEarned += tip
+            message = "A customer tossed \(Int(tip)) dollars in the tip jar!"
+        }
+
         // Staff mood recovery: idle staff regain mood slowly
         for i in state.staff.indices {
             if state.staff[i].mood < 1.0 && Double.random(in: 0...1) < 0.1 {
