@@ -1,4 +1,4 @@
-status: todo
+status: done
 
 # Events
 Random events fired by [[saloon-sim]] tick:
