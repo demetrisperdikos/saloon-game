@@ -242,6 +242,12 @@ final class GameState: ObservableObject {
                 state.staff[i].daysWorked += 1
             }
         }
+        // A saloon day passes: reputation slowly grows with a full house.
+        state.day += 1
+        if customers.count >= maxCustomers - 1 && Double.random(in: 0...1) < 0.5 {
+            state.reputation = min(10, state.reputation + 1)
+            message = "A busy day! Reputation rose to \(state.reputation)."
+        }
     }
 
     // MARK: - Upgrades
@@ -294,18 +300,22 @@ final class GameState: ObservableObject {
         switch ev.type {
         case .barFight:
             state.reputation = max(1, state.reputation - 1)
+            state.fightsResolved += 1
             message = "You broke up the fight! Reputation dipped."
         case .cardGame:
             let winnings = Double.random(in: 5...15)
             state.money += winnings
             state.totalEarned += winnings
+            state.cardGamesPlayed += 1
             message = "You won \(Int(winnings)) dollars at the card table!"
         case .sheriff:
             state.reputation = min(10, state.reputation + 1)
+            state.sheriffVisits += 1
             message = "The sheriff was impressed. Reputation up!"
         case .rush:
             spawnCustomer()
             spawnCustomer()
+            state.rushHoursHandled += 1
             message = "Rush hour handled — more customers are coming!"
         }
         activeEvent = nil
