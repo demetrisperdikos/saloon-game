@@ -98,5 +98,9 @@ struct SaloonView: View {
             RoundedRectangle(cornerRadius: 8)
                 .fill(Color(red: 0.35, green: 0.22, blue: 0.12))
         )
+        .overlay(
+            RoundedRectangle(cornerRadius: 8)
+                .strokeBorder(c.served ? Color(red: 0.4, green: 0.7, blue: 0.3) : Color.clear, lineWidth: 2)
+        )
     }
 }
