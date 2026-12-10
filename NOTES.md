@@ -37,6 +37,11 @@
 
 ## Next Steps
 - None. App is complete: all six requirements delivered, last build uploaded to TestFlight.
+
+## Latest changes (final session)
+- Achievements tab now shows ALL badges including locked ones (allAchievements() in Models.swift) — player can see what's still to earn
+- Upgrades capped at level 5 (bar/kitchen/decor): "Maxed ✓" in ShopView, guard in GameState.upgrade()
+- BUILD OK — uploaded to TestFlight
 - Added nextAchievementStep() hint in StaffView (build OK, shipped to TestFlight).
 
 ## Latest changes (final session)
