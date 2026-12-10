@@ -384,9 +384,11 @@ final class GameState: ObservableObject {
     }
 
     private func loadMeta() {
-        guard let dict = UserDefaults.standard.dictionary(forKey: GameState.metaKey) else { return }
-        if let arr = dict["milestones"] as? [Int] { milestones = Set(arr) }
-        if let la = dict["lastAchievement"] as? String { lastAchievement = la }
+        let defaults = UserDefaults.standard
+        if let arr = defaults.array(forKey: GameState.metaKey) as? [String] {
+            milestones = Set(arr.compactMap { Int($0) })
+        }
+        lastAchievement = defaults.string(forKey: GameState.metaKey + ".ach") ?? ""
     }
 
     func save() {
