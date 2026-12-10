@@ -160,6 +160,11 @@ final class GameState: ObservableObject {
             let cardPlayer = Customer(type: .cowboy, order: MenuItem.all.filter { $0.unlockLevel <= state.reputation }.randomElement() ?? MenuItem.all[0], patience: 15)
             customers.append(cardPlayer)
         }
+        // Sheriff visit: a customer orders a whiskey and stays longer
+        if activeEvent?.type == .sheriff {
+            let sheriffCustomer = Customer(type: .outlaw, order: MenuItem.all.filter { $0.unlockLevel <= state.reputation }.randomElement() ?? MenuItem.all[0], patience: 12)
+            customers.append(sheriffCustomer)
+        }
         // Menu grows with reputation AND kitchen level (a better kitchen unlocks fancier dishes).
         var menu = MenuItem.all.filter { $0.unlockLevel <= state.reputation && $0.unlockLevel <= state.kitchenLevel }
         if menu.isEmpty { menu = MenuItem.all.filter { $0.unlockLevel <= state.reputation } }
