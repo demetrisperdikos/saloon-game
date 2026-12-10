@@ -71,6 +71,13 @@ final class GameState: ObservableObject {
             eventCooldown = Double.random(in: 12...25)
         }
 
+        // Wages every 30 s
+        wageTimer -= 0.5
+        if wageTimer <= 0 {
+            payWages()
+            wageTimer = 30
+        }
+
         // Event timer
         if var ev = activeEvent {
             ev.timeLeft -= 0.5
