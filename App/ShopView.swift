@@ -16,7 +16,7 @@ struct ShopView: View {
                     upgradeRow("Kitchen", level: game.state.kitchenLevel, cost: Double(game.state.kitchenLevel) * 30) { game.upgrade(kind: "kitchen") }
                     upgradeRow("Decor", level: game.state.decorLevel, cost: Double(game.state.decorLevel) * 20) { game.upgrade(kind: "decor") }
                 }
-            }
+            })
 
             // Rooms
             WoodPanel(title: "Rooms", content: {
@@ -33,7 +33,7 @@ struct ShopView: View {
                         .font(.system(size: 12, design: .serif))
                         .foregroundStyle(Color.cream.opacity(0.6))
                 }
-            }
+            })
 
             // Menu preview
             WoodPanel(title: "Menu (unlocked recipes)") {
