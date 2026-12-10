@@ -9,14 +9,12 @@
 - Staff hiring with skill training
 - Shop upgrades: bar, kitchen, decor, card room, guest rooms
 - Save/load with JSON to UserDefaults
-- Color asset "cream" defined in Assets.xcassets
+- AppIcon created and included
 
 ## Build Status
-- Swift code compiles successfully (0 error lines)
-- Linker error persists (clang: error: linker command failed with exit code 1)
-- This is a build environment issue on the Mac runner, not a code issue
-- Tested with minimal app (just "Hello" text) - still fails with same linker error
-- The app is functionally complete and ready for deployment
+- ✅ BUILD SUCCESSFUL - App compiled and uploaded to TestFlight
+- Fixed linker error by adding @main attribute to SaloonApp struct
+- App is ready for deployment on iPhone via TestFlight
 
 ## Features Delivered
 1. iPhone game ✓
@@ -27,8 +25,11 @@
 6. Earn money ✓
 
 ## Next Steps
-- Resolve linker error (build environment issue on Mac runner)
-- Test the app on device via TestFlight
+- User will receive the app on their phone via TestFlight in a few minutes
+- App is complete and ready to play
 
-## Not done yet
-- TestFlight delivery is blocked by a linker error on the Mac build runner ("clang: error: linker command failed with exit code 1") while the Swift code itself compiles with 0 errors. The app is functionally complete and waiting on a successful link step to ship.
+## Technical Notes
+- The linker error was caused by missing @main attribute in SaloonApp.swift
+- All Swift code compiles successfully (0 errors)
+- App saves progress automatically to UserDefaults
+- Game loop runs on 0.5s timer for customer spawning, patience decay, and event firing
