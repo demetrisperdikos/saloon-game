@@ -37,7 +37,7 @@
 
 ## Next Steps
 - None. App is complete: all six requirements delivered, last build uploaded to TestFlight.
-- Verified serveCustomer is public (no change needed); no pending edits.
+- Added nextAchievementStep() hint in StaffView (build OK, shipped to TestFlight).
 
 ## Latest changes (final session)
 - Money milestones extracted into checkMoneyMilestones() with a $2500 tier; serveCustomer calls it
