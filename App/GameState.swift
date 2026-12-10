@@ -333,16 +333,19 @@ final class GameState: ObservableObject {
     func upgrade(kind: String) {
         switch kind {
         case "bar":
+            guard state.barLevel < 5 else { message = "Bar is already maxed!"; return }
             let cost = Double(state.barLevel) * 25
             guard state.money >= cost else { message = "Not enough money!"; return }
             state.money -= cost; state.barLevel += 1
             message = "Bar upgraded to level \(state.barLevel)!"
         case "kitchen":
+            guard state.kitchenLevel < 5 else { message = "Kitchen is already maxed!"; return }
             let cost = Double(state.kitchenLevel) * 30
             guard state.money >= cost else { message = "Not enough money!"; return }
             state.money -= cost; state.kitchenLevel += 1
             message = "Kitchen upgraded to level \(state.kitchenLevel)!"
         case "decor":
+            guard state.decorLevel < 5 else { message = "Decor is already maxed!"; return }
             let cost = Double(state.decorLevel) * 20
             guard state.money >= cost else { message = "Not enough money!"; return }
             state.money -= cost; state.decorLevel += 1
