@@ -27,6 +27,7 @@ final class GameState: ObservableObject {
     private var eventCooldown: Double = 15
     private var milestones: Set<Int> = []
     private var lastSpawn: Double = 0
+    private var lastAchievement: String = ""
 
     init() {
         state = GameState.load()
@@ -212,6 +213,12 @@ final class GameState: ObservableObject {
         } else if earned >= 1000 && earned < 2000 && !milestones.contains(1000) {
             milestones.insert(1000)
             message = "Your saloon is the talk of the territory! ($1000 earned)"
+        }
+        // Achievement announcements (fires once per new achievement)
+        let unlocked = unlockedAchievements(state)
+        if let newest = unlocked.last, newest != lastAchievement {
+            lastAchievement = newest
+            message = "Achievement unlocked: \(newest)!"
         }
         save()
     }
