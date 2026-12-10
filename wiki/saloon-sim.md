@@ -1,4 +1,4 @@
-status: building
+status: done
 
 # Saloon sim core
 The game loop lives in App/GameState.swift (ObservableObject). A 0.5s Timer ticks:

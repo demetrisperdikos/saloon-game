@@ -15,7 +15,7 @@ Assets: App/Assets.xcassets/AppIcon.appiconset/ 1 files
 ## Notes
 
 - [[events]] (done) — Events
-- [[saloon-sim]] (building) — Saloon sim core
+- [[saloon-sim]] (done) — Saloon sim core
 - [[save]] (todo) — Save progress
 - [[shop]] (todo) — Shop: upgrades, rooms, recipes
 - [[staff]] (todo) — Staff & hiring
