@@ -82,9 +82,19 @@ struct StaffMember: Identifiable, Codable {
     var role: StaffRole
     var skill: Int   // 1...5
 
+    /// Extra service chance per tick (skill 1 = +0.05 ... skill 5 = +0.25).
     var serviceSpeed: Double {
-        // skill 1 = slow, skill 5 = fast
-        return 0.5 + Double(skill) * 0.4
+        return Double(skill) * 0.05
+    }
+
+    /// Piano player: patience bonus in seconds (skill 1 = +5 ... skill 5 = +25).
+    var patienceBonus: Double {
+        return Double(skill) * 5
+    }
+
+    /// Piano player: tip multiplier bonus (skill 1 = +10% ... skill 5 = +50%).
+    var tipBonus: Double {
+        return Double(skill) * 0.1
     }
 }
 

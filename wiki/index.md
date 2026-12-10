@@ -14,6 +14,7 @@ Assets: App/Assets.xcassets/AppIcon.appiconset/ 1 files
 
 ## Notes
 
+- [[bugs]] — Bugs
 - [[events]] (done) — Events
 - [[saloon-sim]] (done) — Saloon sim core
 - [[save]] (done) — Save progress

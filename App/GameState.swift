@@ -105,7 +105,7 @@ final class GameState: ObservableObject {
         }
         let menu = MenuItem.all.filter { $0.unlockLevel <= state.reputation }
         let order = menu.randomElement() ?? MenuItem.all[0]
-        let patience = type.patience + pianoBonus()
+        let patience = type.patience + pianoPatience()
         customers.append(Customer(type: type, order: order, patience: patience))
     }
 
@@ -169,8 +169,13 @@ final class GameState: ObservableObject {
         save()
     }
 
-    private func pianoBonus() -> Double {
-        staff(with: .piano)?.serviceSpeed ?? 0
+    /// Piano player effects: patience bonus (seconds) and tip bonus (multiplier).
+    private func pianoPatience() -> Double {
+        staff(with: .piano)?.patienceBonus ?? 0
+    }
+
+    private func pianoTip() -> Double {
+        staff(with: .piano)?.tipBonus ?? 0
     }
 
     // MARK: - Wages
