@@ -27,6 +27,7 @@ final class GameState: ObservableObject {
     private var eventCooldown: Double = 15
     private var wageTimer: Double = 30
     private var milestones: Set<Int> = []
+    private var dayTimer: Double = 30
     private var lastSpawn: Double = 0
     private var lastAchievement: String = ""
 
@@ -123,6 +124,17 @@ final class GameState: ObservableObject {
         if wageTimer <= 0 {
             payWages()
             wageTimer = 30
+        }
+
+        // Day/reputation tick: a saloon day passes every 30 s.
+        dayTimer -= 0.5
+        if dayTimer <= 0 {
+            state.day += 1
+            if customers.count >= maxCustomers - 1 && Double.random(in: 0...1) < 0.5 {
+                state.reputation = min(10, state.reputation + 1)
+                message = "A busy day! Reputation rose to \(state.reputation)."
+            }
+            dayTimer = 30
         }
 
         // Event timer
