@@ -1,0 +1,303 @@
+import Foundation
+
+// MARK: - Game event
+
+enum GameEvent: String, Codable {
+    case barFight = "Bar Fight!"
+    case cardGame = "Card Game"
+    case sheriff = "Sheriff Visit"
+    case rush = "Rush Hour"
+}
+
+struct ActiveEvent {
+    let type: GameEvent
+    var timeLeft: Double
+    var resolved: Bool = false
+}
+
+// MARK: - Game state (ObservableObject)
+
+final class GameState: ObservableObject {
+    @Published var state: SaloonState
+    @Published var customers: [Customer] = []
+    @Published var activeEvent: ActiveEvent? = nil
+    @Published var message: String = ""
+
+    private var timer: Timer?
+    private var eventCooldown: Double = 15
+
+    init() {
+        state = GameState.load()
+        startTimer()
+    }
+
+    // MARK: - Timer loop
+
+    private func startTimer() {
+        timer = Timer.scheduledTimer(withTimeInterval: 0.5, repeats: true) { [weak self] _ in
+            self?.tick()
+        }
+    }
+
+    private func tick() {
+        // Spawn customers
+        if customers.count < maxCustomers && Double.random(in: 0...1) < spawnChance {
+            spawnCustomer()
+        }
+
+        // Decay patience
+        for i in customers.indices {
+            if !customers[i].served {
+                customers[i].patience -= 0.5
+            }
+        }
+        // Remove impatient customers
+        customers.removeAll { $0.patience <= 0 && !$0.served }
+
+        // Staff serve customers on their own (bartender for drinks, cook for food).
+        // With no staff, the player taps customers to serve them.
+        for i in customers.indices {
+            guard !customers[i].served, customers[i].patience > 0 else { continue }
+            let speed = serviceSpeed(for: customers[i].order.isFood)
+            if speed > 0 && Double.random(in: 0...1) < speed {
+                serveCustomer(id: customers[i].id)
+            }
+        }
+
+        // Event cooldown
+        eventCooldown -= 0.5
+        if eventCooldown <= 0 {
+            fireRandomEvent()
+            eventCooldown = Double.random(in: 12...25)
+        }
+
+        // Wages every 30 s
+        wageTimer -= 0.5
+        if wageTimer <= 0 {
+            payWages()
+            wageTimer = 30
+        }
+
+        // Event timer
+        if var ev = activeEvent {
+            ev.timeLeft -= 0.5
+            if ev.timeLeft <= 0 {
+                activeEvent = nil
+            } else {
+                activeEvent = ev
+            }
+        }
+
+        objectWillChange.send()
+    }
+
+    // MARK: - Spawn
+
+    private var maxCustomers: Int { 4 + state.guestRooms }
+    private var spawnChance: Double { 0.3 + Double(state.reputation) * 0.05 }
+
+    private func spawnCustomer() {
+        let type: CustomerType
+        switch state.reputation {
+        case 1...2: type = .cowboy
+        case 3...4: type = [.cowboy, .prospector].randomElement()!
+        default: type = [CustomerType.cowboy, .prospector, .outlaw].randomElement()!
+        }
+        let menu = MenuItem.all.filter { $0.unlockLevel <= state.reputation }
+        let order = menu.randomElement() ?? MenuItem.all[0]
+        let patience = type.patience + pianoPatience()
+        customers.append(Customer(type: type, order: order, patience: patience))
+    }
+
+    // MARK: - Serve
+
+    /// Chance per tick that a staff member handles this order. 0 when the role is
+    /// not hired, so the player must tap to serve.
+    private func serviceSpeed(for food: Bool) -> Double {
+        if food {
+            guard let cook = staff(with: .cook) else { return 0 }
+            return min(0.1 + Double(state.kitchenLevel) * 0.05 + cook.serviceSpeed, 0.6)
+        } else {
+            guard let bartender = staff(with: .bartender) else { return 0 }
+            return min(0.1 + Double(state.barLevel) * 0.05 + bartender.serviceSpeed, 0.6)
+        }
+    }
+
+    func serveCustomer(id: UUID) {
+        guard let idx = customers.firstIndex(where: { $0.id == id && !$0.served }) else { return }
+        let c = customers[idx]
+        let tip = c.order.price * 0.2 * c.type.tipMultiplier * (1 + pianoTip())
+        let earned = c.order.price + tip
+        state.money += earned
+        state.totalEarned += earned
+        state.totalServed += 1
+        customers[idx].served = true
+        // Remove served after a moment
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) { [weak self] in
+            self?.customers.removeAll { $0.id == id }
+        }
+        // Reputation grows
+        if state.totalServed % 10 == 0 {
+            state.reputation = min(state.reputation + 1, 6)
+            message = "Reputation up to \(state.reputation)!"
+        }
+        save()
+    }
+
+    // MARK: - Staff helpers
+
+    func staff(with role: StaffRole) -> StaffMember? {
+        state.staff.first { $0.role == role }
+    }
+
+    func hire(role: StaffRole) {
+        let cost = role.hireCost
+        guard state.money >= cost else { message = "Not enough money!"; return }
+        state.money -= cost
+        state.staff.append(StaffMember(id: UUID().uuidString, role: role, skill: 1))
+        message = "Hired \(role.rawValue)!"
+        save()
+    }
+
+    func train(role: StaffRole) {
+        guard let idx = state.staff.firstIndex(where: { $0.role == role }) else { return }
+        let cost = Double(state.staff[idx].skill) * 15
+        guard state.money >= cost else { message = "Not enough money!"; return }
+        state.money -= cost
+        state.staff[idx].skill = min(state.staff[idx].skill + 1, 5)
+        message = "\(role.rawValue) trained to skill \(state.staff[idx].skill)!"
+        save()
+    }
+
+    /// Piano player effects: patience bonus (seconds) and tip bonus (multiplier).
+    private func pianoPatience() -> Double {
+        staff(with: .piano)?.patienceBonus ?? 0
+    }
+
+    private func pianoTip() -> Double {
+        staff(with: .piano)?.tipBonus ?? 0
+    }
+
+    // MARK: - Wages
+
+    /// Staff wages are paid every 30 seconds of real time (one "day").
+    private var wageTimer: Double = 30
+
+    private func payWages() {
+        let total = state.staff.reduce(0) { $0 + $1.role.wage }
+        guard total > 0 else { return }
+        state.money -= total
+        // Staff gain a day of experience: skill slowly rises toward 5.
+        for i in state.staff.indices {
+            state.staff[i].daysWorked += 1
+            if Double.random(in: 0...1) < 0.25 {
+                state.staff[i].skill = min(state.staff[i].skill + 1, 5)
+            }
+        }
+        message = "Paid staff wages: $\(Int(total))"
+        save()
+    }
+
+    // MARK: - Events
+
+    private func fireRandomEvent() {
+        var types: [GameEvent] = [.barFight, .sheriff, .rush]
+        if state.hasCardRoom { types.append(.cardGame) }
+        let type = types.randomElement()!
+        activeEvent = ActiveEvent(type: type, timeLeft: 10)
+        message = type.rawValue
+    }
+
+    func resolveEvent() {
+        guard let ev = activeEvent else { return }
+        switch ev.type {
+        case .barFight:
+            if staff(with: .bartender) != nil {
+                state.money += 5
+                message = "Bartender broke up the fight! +$5"
+            } else {
+                state.reputation = max(1, state.reputation - 1)
+                message = "Fight! No bartender — reputation dropped."
+            }
+        case .cardGame:
+            state.money += 10
+            message = "Card game in the card room! +$10"
+        case .sheriff:
+            let outlaws = customers.filter { $0.type == .outlaw }.count
+            if outlaws == 0 {
+                state.money += 3
+                message = "Sheriff impressed! +$3"
+            } else {
+                state.money -= 8
+                message = "Sheriff fined you $8 for outlaws!"
+            }
+        case .rush:
+            for _ in 0..<2 { if customers.count < maxCustomers + 2 { spawnCustomer() } }
+            message = "Rush hour! Extra customers!"
+        }
+        activeEvent = nil
+        save()
+    }
+
+    // MARK: - Shop actions
+
+    func upgrade(kind: String) {
+        switch kind {
+        case "bar":
+            let cost = Double(state.barLevel) * 25
+            guard state.money >= cost else { message = "Not enough money!"; return }
+            state.money -= cost; state.barLevel += 1
+            message = "Bar upgraded to level \(state.barLevel)!"
+        case "kitchen":
+            let cost = Double(state.kitchenLevel) * 30
+            guard state.money >= cost else { message = "Not enough money!"; return }
+            state.money -= cost; state.kitchenLevel += 1
+            message = "Kitchen upgraded to level \(state.kitchenLevel)!"
+        case "decor":
+            let cost = Double(state.decorLevel) * 20
+            guard state.money >= cost else { message = "Not enough money!"; return }
+            state.money -= cost; state.decorLevel += 1
+            message = "Decor upgraded to level \(state.decorLevel)!"
+        case "cardRoom":
+            guard !state.hasCardRoom else { message = "Already have a card room!"; return }
+            guard state.money >= 80 else { message = "Need $80!"; return }
+            state.money -= 80; state.hasCardRoom = true
+            message = "Card room built!"
+        case "guestRoom":
+            let cost = Double(state.guestRooms + 1) * 60
+            guard state.money >= cost else { message = "Not enough money!"; return }
+            state.money -= cost; state.guestRooms += 1
+            message = "Guest room added (\(state.guestRooms))!"
+        default:
+            break
+        }
+        save()
+    }
+
+    // MARK: - Save / Load
+
+    private static let saveKey = "saloon.save"
+
+    func save() {
+        if let data = try? JSONEncoder().encode(state) {
+            UserDefaults.standard.set(data, forKey: GameState.saveKey)
+            UserDefaults.standard.synchronize()
+        }
+    }
+
+    private static func load() -> SaloonState {
+        if let data = UserDefaults.standard.data(forKey: saveKey),
+           let s = try? JSONDecoder().decode(SaloonState.self, from: data) {
+            return s
+        }
+        return SaloonState()
+    }
+    
+    func reset() {
+        state = SaloonState()
+        customers.removeAll()
+        activeEvent = nil
+        message = "Saloon reset!"
+        save()
+    }
+}
