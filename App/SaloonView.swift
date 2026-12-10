@@ -9,6 +9,9 @@ struct SaloonView: View {
             HStack {
                 CoinBadge(amount: game.state.money)
                 Spacer()
+                Text("Day \(game.state.day)")
+                    .font(.system(size: 14, weight: .semibold, design: .serif))
+                    .foregroundStyle(Color(red: 0.98, green: 0.96, blue: 0.85).opacity(0.7))
                 Text("Rep \(game.state.reputation)")
                     .font(.system(size: 16, weight: .bold, design: .serif))
                     .foregroundStyle(Color(red: 0.98, green: 0.96, blue: 0.85))
