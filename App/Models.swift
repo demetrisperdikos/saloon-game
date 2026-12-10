@@ -165,5 +165,8 @@ func unlockedAchievements(_ s: SaloonState) -> [String] {
     if s.totalServed >= 100 { titles.append("100 Customers Served") }
     if s.totalEarned >= 1000 { titles.append("$1000 Earned") }
     if s.day >= 30 { titles.append("30 Days of Business") }
+    if s.totalEarned >= 2500 { titles.append("$2500 Earned") }
+    if s.totalServed >= 500 { titles.append("500 Customers Served") }
+    if s.reputation >= 6 { titles.append("Reputation 6") }
     return titles
 }
