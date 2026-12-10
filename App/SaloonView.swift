@@ -11,7 +11,7 @@ struct SaloonView: View {
                 Spacer()
                 Text("Rep \(game.state.reputation)")
                     .font(.system(size: 16, weight: .bold, design: .serif))
-                    .foregroundStyle(Color("cream"))
+                    .foregroundStyle(Color.white)
             }
             .padding(.horizontal)
 
@@ -24,7 +24,7 @@ struct SaloonView: View {
             if !game.message.isEmpty {
                 Text(game.message)
                     .font(.system(size: 14, design: .serif))
-                    .foregroundStyle(Color("cream").opacity(0.8))
+                    .foregroundStyle(Color.white.opacity(0.8))
                     .padding(.horizontal)
             }
 
@@ -34,7 +34,7 @@ struct SaloonView: View {
                     if game.customers.isEmpty {
                         Text("The saloon is quiet...")
                             .font(.system(size: 16, design: .serif))
-                            .foregroundStyle(Color("cream").opacity(0.6))
+                            .foregroundStyle(Color.white.opacity(0.6))
                             .padding(.top, 40)
                     }
                     ForEach(game.customers) { customer in
@@ -51,7 +51,7 @@ struct SaloonView: View {
         HStack {
             Text(ev.type.rawValue)
                 .font(.system(size: 18, weight: .bold, design: .serif))
-                .foregroundStyle(Color("cream"))
+                .foregroundStyle(Color.white)
             Spacer()
             SaloonButton(title: "Handle", action: { game.resolveEvent() })
         }
@@ -70,10 +70,10 @@ struct SaloonView: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text(c.type.rawValue)
                     .font(.system(size: 15, weight: .semibold, design: .serif))
-                    .foregroundStyle(Color("cream"))
+                    .foregroundStyle(Color.white)
                 Text(c.order.name + (c.order.isFood ? " (food)" : " (drink)"))
                     .font(.system(size: 13, design: .serif))
-                    .foregroundStyle(Color("cream").opacity(0.7))
+                    .foregroundStyle(Color.white.opacity(0.7))
                 PatienceBar(patience: c.patience, maxPatience: c.type.patience + 5)
             }
             Spacer()

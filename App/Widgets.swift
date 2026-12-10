@@ -11,7 +11,7 @@ struct WoodPanel<Content: View>: View {
             if let title {
                 Text(title)
                     .font(.system(size: 20, weight: .bold, design: .serif))
-                    .foregroundStyle(Color("cream"))
+                    .foregroundStyle(Color.white)
             }
             content()
         }
@@ -41,7 +41,7 @@ struct CoinBadge: View {
                 )
             Text("$\(String(format: "%.0f", amount))")
                 .font(.system(size: 18, weight: .bold, design: .serif))
-                .foregroundStyle(Color("cream"))
+                .foregroundStyle(Color.white)
         }
         .padding(.horizontal, 10)
         .padding(.vertical, 6)
@@ -119,7 +119,7 @@ struct SaloonButton: View {
         Button(action: action) {
             Text(title)
                 .font(.system(size: 16, weight: .bold, design: .serif))
-                .foregroundStyle(enabled ? Color("cream") : Color("cream").opacity(0.4))
+                .foregroundStyle(enabled ? Color.white : Color.white.opacity(0.4))
                 .padding(.horizontal, 14)
                 .padding(.vertical, 10)
                 .background(
@@ -145,7 +145,7 @@ struct TabButton: View {
             VStack(spacing: 4) {
                 Text(title)
                     .font(.system(size: 14, weight: selected ? .bold : .medium, design: .serif))
-                    .foregroundStyle(selected ? Color("cream") : Color("cream").opacity(0.6))
+                    .foregroundStyle(selected ? Color.white : Color.white.opacity(0.6))
                     .padding(.horizontal, 12)
                     .padding(.vertical, 8)
                 Rectangle()
