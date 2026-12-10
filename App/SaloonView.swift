@@ -85,7 +85,12 @@ struct SaloonView: View {
                     .font(.system(size: 24, weight: .bold))
                     .foregroundStyle(Color(red: 0.4, green: 0.7, blue: 0.3))
             } else {
-                SaloonButton(title: "Serve", action: { game.serveCustomer(id: c.id) })
+                VStack(spacing: 4) {
+                    SaloonButton(title: "Serve", action: { game.serveCustomer(id: c.id) })
+                    Text("$\(Int(c.order.price))")
+                        .font(.system(size: 12, weight: .semibold, design: .serif))
+                        .foregroundStyle(Color(red: 0.92, green: 0.75, blue: 0.25))
+                }
             }
         }
         .padding(10)
