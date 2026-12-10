@@ -151,7 +151,6 @@ final class GameState: ObservableObject {
         let patience = type.patience + pianoPatience() + decorPatienceBonus()
         customers.append(Customer(type: type, order: order, patience: patience))
         message = "\(type.rawValue) wants \(order.name)"
-        customers.append(Customer(type: type, order: order, patience: patience))
     }
 
     // MARK: - Serve
