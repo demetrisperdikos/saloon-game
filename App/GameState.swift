@@ -25,6 +25,7 @@ final class GameState: ObservableObject {
 
     private var timer: Timer?
     private var eventCooldown: Double = 15
+    private var wageTimer: Double = 30
     private var milestones: Set<Int> = []
     private var lastSpawn: Double = 0
     private var lastAchievement: String = ""
@@ -155,7 +156,7 @@ final class GameState: ObservableObject {
         if menu.isEmpty { menu = MenuItem.all }
         let order = menu.randomElement() ?? MenuItem.all[0]
         // Outlaws tip poorly but stay longer; prospectors tip well.
-        let patience = type.patience + pianoPatience() + decorPatienceBonus()
+        let patience = type.patience + (staff(with: .piano) != nil ? 3.0 : 0.0) + decorPatienceBonus()
         customers.append(Customer(type: type, order: order, patience: patience))
         message = "\(type.rawValue) wants \(order.name)"
     }
@@ -187,7 +188,7 @@ final class GameState: ObservableObject {
             if c.order.isFood { return staff(with: .cook)?.serviceSpeed ?? 0 }
             return staff(with: .bartender)?.serviceSpeed ?? 0
         }()
-        let tip = c.order.price * 0.2 * c.type.tipMultiplier * (1 + pianoTip() + staffBonus)
+        let tip = c.order.price * 0.2 * c.type.tipMultiplier * (1 + (staff(with: .piano) != nil ? 0.15 : 0.0) + staffBonus)
         let earnedAmount = c.order.price + tip
         state.money += earnedAmount
         state.totalEarned += earnedAmount
