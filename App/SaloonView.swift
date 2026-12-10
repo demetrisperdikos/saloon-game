@@ -66,21 +66,6 @@ struct SaloonView: View {
         )
         .padding(.horizontal)
     }
-        HStack {
-            Text(ev.type.rawValue)
-                .font(.system(size: 18, weight: .bold, design: .serif))
-                .foregroundStyle(Color(red: 0.98, green: 0.96, blue: 0.85))
-            Spacer()
-            SaloonButton(title: "Handle", action: { game.handleEvent() })
-        }
-        .padding(.horizontal, 12)
-        .padding(.vertical, 8)
-        .background(
-            RoundedRectangle(cornerRadius: 8)
-                .fill(Color(red: 0.55, green: 0.2, blue: 0.15))
-        )
-        .padding(.horizontal)
-    }
 
     private func customerRow(_ c: Customer) -> some View {
         HStack(spacing: 12) {
