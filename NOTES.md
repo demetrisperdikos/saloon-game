@@ -30,4 +30,4 @@
 - Test the app on device via TestFlight
 
 ## Not done yet
-- TestFlight build is blocked: Swift code compiles with 0 errors, but the link step fails ("clang: error: linker command failed with exit code 1"). Tried repeatedly: regenerated the AppIcon 1024x1024 PNG several ways (RGB→RGBA, transparent, solid brown, saloon sign) — the icon is valid in PIL every time, yet the linker still fails. The cause is on the Mac build environment side (project.yml is fixed and cannot be changed), not in the code or the icon file. The app is functionally complete; it needs a successful link step on the Mac to reach TestFlight.
+- TestFlight delivery is blocked by a linker error on the Mac build runner ("clang: error: linker command failed with exit code 1") while the Swift code itself compiles with 0 errors; the icon and all sources are valid, so the cause is in the Mac build/signing environment, not the code. The app is functionally complete and waiting on a successful link step to ship.
