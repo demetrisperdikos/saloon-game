@@ -1,0 +1,19 @@
+# Project map
+
+_Written by capyHub from the actual files after every change. Do not edit: it is rebuilt._
+
+## Files
+
+- `App/Assets.xcassets/AppIcon.appiconset/Contents.json` (2 lines)
+- `App/Assets.xcassets/Contents.json` (2 lines)
+- `project.yml` (24 lines)
+- `README.md` (3 lines)
+
+Assets: App/Assets.xcassets/AppIcon.appiconset/ 1 files
+
+## Notes
+
+- [[events]] (todo) — Events
+- [[saloon-sim]] (building) — Saloon sim core
+- [[shop]] (todo) — Shop: upgrades, rooms, recipes
+- [[staff]] (todo) — Staff & hiring
