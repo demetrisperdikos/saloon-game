@@ -73,8 +73,7 @@ struct SaloonScene: View {
                 .frame(height: 190)
                 .offset(y: h * 0.20)
 
-                // --- entrance doors, tucked into the bottom corner, drawn BEFORE the
-                // customers so the Serve buttons are never covered ---
+                // --- entrance doors, tucked into the bottom corner ---
                 SaloonDoors().offset(x: -w * 0.30, y: h * 0.30)
             }
             .frame(width: w, height: h)
