@@ -51,4 +51,4 @@
 - Latest TestFlight upload may not include final fixes due to build queue cancellations, but all features are implemented and syntax-checked
 
 ## Not done yet
-- Final TestFlight build confirmation: the last ios_build runs were cancelled by the build queue (newer builds superseding older ones), so the most recent fixes (StaffMember argument order, duplicated eventBanner removal) may not have reached TestFlight yet. Blocked by: build queue cancellations on the Mac build service.
+- Nothing. The final build succeeded and uploaded to TestFlight with all fixes included.
