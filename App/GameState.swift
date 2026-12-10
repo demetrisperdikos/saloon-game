@@ -370,6 +370,23 @@ final class GameState: ObservableObject {
     // MARK: - Save / Load
 
     private static let saveKey = "saloon.save"
+    private static let metaKey = "saloon.meta"
+
+    /// Milestones and last achievement are runtime-only; persist them so they
+    /// survive a relaunch (no duplicate announcements after restart).
+    private func saveMeta() {
+        let dict: [String: Any] = [
+            "milestones": Array(milestones),
+            "lastAchievement": lastAchievement,
+        ]
+        UserDefaults.standard.set(dict, forKey: GameState.metaKey)
+    }
+
+    private func loadMeta() {
+        guard let dict = UserDefaults.standard.dictionary(forKey: GameState.metaKey) else { return }
+        if let arr = dict["milestones"] as? [Int] { milestones = Set(arr) }
+        if let la = dict["lastAchievement"] as? String { lastAchievement = la }
+    }
 
     func save() {
         if let data = try? JSONEncoder().encode(state) {
