@@ -36,6 +36,7 @@
 ## Next Steps
 - User receives the app via TestFlight in a few minutes
 - App is complete and ready to play
+- Fixed meta persistence bug (milestones/achievement now survive relaunch)
 
 ## Technical Notes
 - The linker error was caused by missing @main attribute in SaloonApp.swift
