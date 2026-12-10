@@ -416,4 +416,13 @@ final class GameState: ObservableObject {
         message = "Saloon reset!"
         save()
     }
+
+    /// Money milestones: the saloon gets famous (fires once per milestone).
+    private func checkMoneyMilestones() {
+        let earned = Int(state.totalEarned)
+        for m in [100, 500, 1000, 2500] where earned >= m && !milestones.contains(m) {
+            milestones.insert(m)
+            message = "The saloon is making a name for itself! ($\(m) earned)"
+        }
+    }
 }
