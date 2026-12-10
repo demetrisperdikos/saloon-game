@@ -13,7 +13,7 @@ struct StaffView: View {
             if game.state.staff.isEmpty {
                 Text("No staff hired yet. The saloon runs slow!")
                     .font(.system(size: 14, design: .serif))
-                    .foregroundStyle(Color(red: 0.98, green: 0.96, blue: 0.85).opacity(0.6))
+                    .foregroundStyle(Color(red: 0.98, green: 0.96, blue: 0.85).opacity(0.75))
             }
             ForEach(game.state.staff) { member in
                 staffRow(member)
@@ -33,7 +33,7 @@ struct StaffView: View {
                 VStack(spacing: 6) {
                     Text("Staff wages are paid every 30 seconds (one saloon day).")
                         .font(.system(size: 12, design: .serif))
-                        .foregroundStyle(Color(red: 0.98, green: 0.96, blue: 0.85).opacity(0.6))
+                        .foregroundStyle(Color(red: 0.98, green: 0.96, blue: 0.85).opacity(0.75))
                     Text("Total daily wages: $\(Int(game.state.staff.reduce(0) { $0 + $1.role.wage }))")
                         .font(.system(size: 14, weight: .semibold, design: .serif))
                         .foregroundStyle(Color(red: 0.92, green: 0.75, blue: 0.25))
@@ -55,7 +55,7 @@ struct StaffView: View {
                     .foregroundStyle(Color(red: 0.98, green: 0.96, blue: 0.85).opacity(0.8))
                 Text(member.role.description)
                     .font(.system(size: 12, design: .serif))
-                    .foregroundStyle(Color(red: 0.98, green: 0.96, blue: 0.85).opacity(0.6))
+                    .foregroundStyle(Color(red: 0.98, green: 0.96, blue: 0.85).opacity(0.75))
                 if member.skill < 5 {
                     SaloonButton(title: "Train ($\(Int(Double(member.skill) * 15)))", action: { game.train(role: member.role) })
                 }
@@ -74,7 +74,7 @@ struct StaffView: View {
                     .foregroundStyle(Color(red: 0.98, green: 0.96, blue: 0.85).opacity(0.7))
                 Text("Hire: $\(Int(role.hireCost))")
                     .font(.system(size: 12, design: .serif))
-                    .foregroundStyle(Color(red: 0.98, green: 0.96, blue: 0.85).opacity(0.6))
+                    .foregroundStyle(Color(red: 0.98, green: 0.96, blue: 0.85).opacity(0.75))
             }
             Spacer()
             SaloonButton(title: "Hire", enabled: game.state.money >= role.hireCost, action: { game.hire(role: role) })
