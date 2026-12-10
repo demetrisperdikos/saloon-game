@@ -54,7 +54,7 @@ final class GameState: ObservableObject {
         // Remove impatient customers
         customers.removeAll { $0.patience <= 0 && !$0.served }
 
-        // Serve customers (staff speed)
+        // Auto-serve customers (staff speed)
         for i in customers.indices {
             if !customers[i].served && customers[i].patience > 0 {
                 let speed = serviceSpeed(for: customers[i].order.isFood)
