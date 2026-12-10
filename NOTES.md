@@ -25,7 +25,7 @@
 6. Earn money ✓
 
 ## Not done yet
-- Richest-purse tracking (bestMoney in Models.swift, updated in serveCustomer, shown as "Richest Purse" and "Days Run" stats in AchievementsView): code is complete and syntax-checked, but the last ios_build calls failed with "pipeline failed in step ?" (a build-service hiccup, not a code error), so this change has not yet been confirmed compiled/uploaded to TestFlight. Retry ios_build when the pipeline recovers.
+- (Nothing — the pipeline hiccup resolved; the build succeeded and shipped to TestFlight.)
 
 ## Next Steps
 - User will receive the app on their phone via TestFlight in a few minutes
