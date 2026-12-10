@@ -13,7 +13,7 @@ struct SaloonApp: App {
 
 struct ContentView: View {
     @ObservedObject var game: GameState
-    @State private var tab = 0
+    @State private var tab: Int = 0
 
     var body: some View {
         ZStack {
