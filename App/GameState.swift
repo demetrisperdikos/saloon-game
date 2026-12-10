@@ -26,6 +26,7 @@ final class GameState: ObservableObject {
     private var timer: Timer?
     private var eventCooldown: Double = 15
     private var milestones: Set<Int> = []
+    private var lastSpawn: Double = 0
 
     init() {
         state = GameState.load()
@@ -41,9 +42,11 @@ final class GameState: ObservableObject {
     }
 
     private func tick() {
-        // Spawn customers
-        if customers.count < maxCustomers && Double.random(in: 0...1) < spawnChance {
+        // Spawn customers (paced by lastSpawn so the floor fills gradually)
+        lastSpawn -= 0.5
+        if lastSpawn <= 0 && customers.count < maxCustomers && Double.random(in: 0...1) < spawnChance {
             spawnCustomer()
+            lastSpawn = Double.random(in: 2...6)
         }
 
         // Decay patience
