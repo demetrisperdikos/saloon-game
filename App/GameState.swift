@@ -63,12 +63,17 @@ final class GameState: ObservableObject {
 
         // Staff serve customers on their own (bartender for drinks, cook for food).
         // With no staff, the player taps customers to serve them.
+        var servedThisTick = 0
         for i in customers.indices {
             guard !customers[i].served, customers[i].patience > 0 else { continue }
             let speed = serviceSpeed(for: customers[i].order.isFood)
             if speed > 0 && Double.random(in: 0...1) < speed {
                 serveCustomer(id: customers[i].id)
+                servedThisTick += 1
             }
+        }
+        if servedThisTick > 0 {
+            message = "Staff served \(servedThisTick) customer\(servedThisTick > 1 ? "s" : "")!"
         }
 
         // Event cooldown
