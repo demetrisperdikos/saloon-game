@@ -40,6 +40,14 @@ struct StaffView: View {
                     }
                 }
             }
+            // Next steps toward achievements
+            let nextStep = nextAchievementStep(game.state)
+            if let step = nextStep {
+                Text(step)
+                    .font(.system(size: 12, design: .serif))
+                    .foregroundStyle(Color(red: 0.98, green: 0.96, blue: 0.85).opacity(0.75))
+                    .multilineTextAlignment(.center)
+            }
 
             // Staff wages
             WoodPanel(title: "Wages", content: {
