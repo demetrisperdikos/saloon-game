@@ -230,7 +230,7 @@ final class GameState: ObservableObject {
     func hire(role: StaffRole) {
         guard state.money >= role.hireCost else { return }
         state.money -= role.hireCost
-        state.staff.append(StaffMember(role: role, skill: 1, mood: 1.0, daysWorked: 0))
+        state.staff.append(StaffMember(id: UUID(), role: role, skill: 1, mood: 1.0, daysWorked: 0))
         message = "Hired a \(role.rawValue)!"
         save()
     }
