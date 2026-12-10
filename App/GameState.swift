@@ -149,6 +149,11 @@ final class GameState: ObservableObject {
         case 3...4: type = [.cowboy, .prospector].randomElement()!
         default: type = [CustomerType.cowboy, .prospector, .outlaw].randomElement()!
         }
+        // Rush hour event: extra customers flood in
+        if activeEvent?.type == .rush {
+            let extra = Customer(type: [.cowboy, .prospector, .outlaw].randomElement()!, order: MenuItem.all.randomElement()!, patience: 8)
+            customers.append(extra)
+        }
         // Menu grows with reputation AND kitchen level (a better kitchen unlocks fancier dishes).
         var menu = MenuItem.all.filter { $0.unlockLevel <= state.reputation && $0.unlockLevel <= state.kitchenLevel }
         if menu.isEmpty { menu = MenuItem.all.filter { $0.unlockLevel <= state.reputation } }
