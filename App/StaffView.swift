@@ -44,7 +44,7 @@ struct StaffView: View {
                 if member.skill < 5 {
                     SaloonButton(title: "Train ($\(Int(Double(member.skill) * 15)))", action: { game.train(role: member.role) })
                 }
-            }
+            })
         }
     }
 
