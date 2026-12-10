@@ -1,4 +1,4 @@
-status: todo
+status: done
 
 # Shop: upgrades, rooms, recipes
 ShopView.swift: three sections.

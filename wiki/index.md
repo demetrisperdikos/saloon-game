@@ -15,5 +15,5 @@ _Written by capyHub from the actual files after every change. Do not edit: it is
 - [[events]] (done) — Events
 - [[saloon-sim]] (done) — Saloon sim core
 - [[save]] (done) — Save progress
-- [[shop]] (todo) — Shop: upgrades, rooms, recipes
+- [[shop]] (done) — Shop: upgrades, rooms, recipes
 - [[staff]] (todo) — Staff & hiring
