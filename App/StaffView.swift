@@ -45,14 +45,18 @@ struct StaffView: View {
     }
 
     private func staffRow(_ member: StaffMember) -> some View {
-        WoodPanel(title: member.role.rawValue, content: {
-            VStack(spacing: 6) {
+        HStack(spacing: 12) {
+            StaffArt(role: member.role)
+            VStack(alignment: .leading, spacing: 6) {
+                Text(member.role.rawValue)
+                    .font(.system(size: 16, weight: .bold, design: .serif))
+                    .foregroundStyle(Color(red: 0.98, green: 0.96, blue: 0.85))
                 Text("Skill: \(member.skill)/5")
                     .font(.system(size: 14, design: .serif))
                     .foregroundStyle(Color(red: 0.98, green: 0.96, blue: 0.85).opacity(0.8))
                 Text("Mood: \(String(format: "%.0f%%", member.mood * 100))")
                     .font(.system(size: 14, design: .serif))
-                    .foregroundStyle(Color(red: 0.98, green: 0.96, blue: 0.85).opacity(0.8))
+                    .foregroundStyle(member.mood > 0.7 ? Color(red: 0.4, green: 0.7, blue: 0.3) : Color(red: 0.9, green: 0.7, blue: 0.2))
                 Text("Days worked: \(member.daysWorked)")
                     .font(.system(size: 12, design: .serif))
                     .foregroundStyle(Color(red: 0.98, green: 0.96, blue: 0.85).opacity(0.75))
@@ -63,7 +67,9 @@ struct StaffView: View {
                     SaloonButton(title: "Train ($\(Int(Double(member.skill) * 15)))", action: { game.train(role: member.role) })
                 }
             }
-        })
+        }
+        .padding(10)
+        .background(RoundedRectangle(cornerRadius: 8).fill(Color(red: 0.35, green: 0.22, blue: 0.12)))
     }
 
     private func hireRow(_ role: StaffRole) -> some View {
