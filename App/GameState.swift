@@ -144,6 +144,7 @@ final class GameState: ObservableObject {
         }
         // Menu grows with reputation AND kitchen level (a better kitchen unlocks fancier dishes).
         let menu = MenuItem.all.filter { $0.unlockLevel <= state.reputation && $0.unlockLevel <= state.kitchenLevel }
+        if menu.isEmpty { menu = MenuItem.all.filter { $0.unlockLevel <= state.reputation } }
         let order = menu.randomElement() ?? MenuItem.all[0]
         // Outlaws tip poorly but stay longer; prospectors tip well.
         let patience = type.patience + pianoPatience() + decorPatienceBonus()
