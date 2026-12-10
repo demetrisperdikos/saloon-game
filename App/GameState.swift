@@ -203,18 +203,7 @@ final class GameState: ObservableObject {
             state.reputation = min(state.reputation + 1, 6)
             message = "Reputation up to \(state.reputation)!"
         }
-        // Money milestones: the saloon gets famous (fires once per milestone)
-        let earned = Int(state.totalEarned)
-        if earned >= 100 && earned < 200 && !milestones.contains(100) {
-            milestones.insert(100)
-            message = "The saloon is making a name for itself! ($100 earned)"
-        } else if earned >= 500 && earned < 1000 && !milestones.contains(500) {
-            milestones.insert(500)
-            message = "Travelers hear of your saloon! ($500 earned)"
-        } else if earned >= 1000 && earned < 2000 && !milestones.contains(1000) {
-            milestones.insert(1000)
-            message = "Your saloon is the talk of the territory! ($1000 earned)"
-        }
+        checkMoneyMilestones()
         // Achievement announcements (fires once per new achievement)
         let unlocked = unlockedAchievements(state)
         if let newest = unlocked.last, newest != lastAchievement {
