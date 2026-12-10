@@ -43,15 +43,16 @@ struct PlankFloor: View {
 
 struct LogWall: View {
     var logHeight: CGFloat = 22
+    var night: Bool = false
     var body: some View {
         GeometryReader { geo in
             ZStack {
-                Palette.wall
+                night ? Palette.wallDark : Palette.wall
                 let count = Int(geo.size.height / logHeight) + 1
                 ForEach(0..<count, id: \.self) { i in
                     VStack(spacing: 0) {
-                        Rectangle().fill(Palette.wallDark.opacity(0.5)).frame(height: 3)
-                        Rectangle().fill(Palette.wall.opacity(0.9)).frame(height: logHeight - 3)
+                        Rectangle().fill(Palette.ink.opacity(0.4)).frame(height: 3)
+                        Rectangle().fill(night ? Palette.wallDark.opacity(0.8) : Palette.wall.opacity(0.9)).frame(height: logHeight - 3)
                     }
                     .position(y: CGFloat(i) * logHeight + logHeight / 2)
                 }

@@ -12,7 +12,7 @@ struct SaloonScene: View {
             let h = geo.size.height
             ZStack {
                 // --- room shell ---
-                LogWall().frame(height: h * 0.42)
+                LogWall(night: game.state.day % 2 == 0).frame(height: h * 0.42)
                 PlankFloor().frame(height: h * 0.58).offset(y: h * 0.21)
 
                 // --- wall decor ---
