@@ -156,4 +156,37 @@ struct TabButton: View {
     }
 }
 
+/// Achievement badge - shows a small icon and label for unlocked achievements
+struct AchievementBadge: View {
+    var title: String
+    var unlocked: Bool
+    var body: some View {
+        VStack(spacing: 4) {
+            ZStack {
+                Circle()
+                    .fill(unlocked ? Color(red: 0.92, green: 0.75, blue: 0.25) : Color(red: 0.3, green: 0.2, blue: 0.12))
+                    .frame(width: 50, height: 50)
+                Text(iconForAchievement(title))
+                    .font(.system(size: 24))
+                    .foregroundStyle(unlocked ? Color(red: 0.2, green: 0.12, blue: 0.06) : Color(red: 0.98, green: 0.96, blue: 0.85).opacity(0.3))
+            }
+            Text(title)
+                .font(.system(size: 11, design: .serif))
+                .foregroundStyle(unlocked ? Color(red: 0.98, green: 0.96, blue: 0.85) : Color(red: 0.98, green: 0.96, blue: 0.85).opacity(0.4))
+                .multilineTextAlignment(.center)
+        }
+        .frame(width: 80)
+    }
+    
+    private func iconForAchievement(_ title: String) -> String {
+        if title.contains("Drink") { return "🍺" }
+        if title.contains("Food") { return "🍖" }
+        if title.contains("Fight") { return "👊" }
+        if title.contains("Card") { return "🃏" }
+        if title.contains("Sheriff") { return "⭐" }
+        if title.contains("Rush") { return "⚡" }
+        return "🏆"
+    }
+}
+
 
