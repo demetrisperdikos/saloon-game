@@ -25,7 +25,7 @@
 6. Earn money ✓
 
 ## Not done yet
-- (Nothing — the pipeline hiccup resolved; the build succeeded and shipped to TestFlight.)
+- (Nothing — all features done; latest build shipped to TestFlight with staff mood shown in StaffView.)
 
 ## Next Steps
 - User will receive the app on their phone via TestFlight in a few minutes
