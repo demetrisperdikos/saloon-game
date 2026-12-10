@@ -156,25 +156,4 @@ struct TabButton: View {
     }
 }
 
-/// Small western-style icon button for tabs
-struct TabButton: View {
-    var title: String
-    var selected: Bool
-    var action: () -> Void
-    var body: some View {
-        Button(action: action) {
-            VStack(spacing: 4) {
-                Text(title)
-                    .font(.system(size: 14, weight: selected ? .bold : .medium, design: .serif))
-                    .foregroundStyle(selected ? Color("cream") : Color("cream").opacity(0.6))
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 8)
-                Rectangle()
-                    .fill(selected ? Color(red: 0.9, green: 0.7, blue: 0.3) : Color.clear)
-                    .frame(height: 3)
-            }
-        }
-    }
-}
-
 
