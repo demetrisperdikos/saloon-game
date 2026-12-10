@@ -11,7 +11,7 @@ struct WoodPanel<Content: View>: View {
             if let title {
                 Text(title)
                     .font(.system(size: 20, weight: .bold, design: .serif))
-                    .foregroundStyle(Color.cream)
+                    .foregroundStyle(Color("cream"))
             }
             content()
         }

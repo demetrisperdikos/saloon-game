@@ -42,7 +42,7 @@ struct ContentView: View {
         Button(action: { tab = index }) {
             Text(title)
                 .font(.system(size: 16, weight: tab == index ? .bold : .regular, design: .serif))
-                .foregroundStyle(tab == index ? Color.cream : Color.cream.opacity(0.5))
+                .foregroundStyle(tab == index ? Color("cream") : Color("cream").opacity(0.5))
                 .padding(.horizontal, 16)
                 .padding(.vertical, 8)
                 .background(
