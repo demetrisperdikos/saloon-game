@@ -12,7 +12,7 @@ struct SaloonView: View {
                 Spacer()
                 Text("Day \(game.state.day)")
                     .font(.system(size: 13, weight: .semibold, design: .serif))
-                    .foregroundStyle(Palette.cream.opacity(0.75))
+                    .foregroundStyle(Palette.cream.opacity(0.85))
                 Text("Rep \(game.state.reputation)")
                     .font(.system(size: 15, weight: .bold, design: .serif))
                     .foregroundStyle(Palette.cream)
