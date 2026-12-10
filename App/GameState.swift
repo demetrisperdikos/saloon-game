@@ -204,11 +204,6 @@ final class GameState: ObservableObject {
             state.reputation = min(state.reputation + 1, 6)
             message = "Reputation up to \(state.reputation)!"
         }
-        // Reputation grows
-        if state.totalServed % 10 == 0 {
-            state.reputation = min(state.reputation + 1, 6)
-            message = "Reputation up to \(state.reputation)!"
-        }
         checkMoneyMilestones()
         // Achievement announcements (fires once per new achievement)
         let unlocked = unlockedAchievements(state)
