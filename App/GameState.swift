@@ -188,6 +188,13 @@ final class GameState: ObservableObject {
         let total = state.staff.reduce(0) { $0 + $1.role.wage }
         guard total > 0 else { return }
         state.money -= total
+        // Staff gain a day of experience: skill slowly rises toward 5.
+        for i in state.staff.indices {
+            state.staff[i].daysWorked += 1
+            if Double.random(in: 0...1) < 0.25 {
+                state.staff[i].skill = min(state.staff[i].skill + 1, 5)
+            }
+        }
         message = "Paid staff wages: $\(Int(total))"
         save()
     }
