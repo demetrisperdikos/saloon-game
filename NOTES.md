@@ -42,6 +42,9 @@
 - None. All six requirements delivered.
 
 ## Not done yet
+- The final ios_build (StaffMember id UUID fix, day/reputation tick) is BLOCKED: the Mac build keeps getting cancelled by newer builds and the retry queue refuses repeats, so the last TestFlight upload may not include the StaffMember id fix. Code is complete and syntax-checked; retry ios_build when the queue is idle.
+
+## Not done yet
 - The final ios_build (event stats, day/reputation tick, decor star ribbon) was repeatedly cancelled by newer builds and never completed, so the last TestFlight upload may not include those three small changes. The code is complete and syntax-checked; only the Mac build/upload is pending. Blocked because ios_build keeps getting cancelled — retry once when the build queue is idle.
 
 ## Build retry (step 1828)
