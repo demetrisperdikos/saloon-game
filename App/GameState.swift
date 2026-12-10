@@ -163,6 +163,12 @@ final class GameState: ObservableObject {
             state.reputation = min(state.reputation + 1, 6)
             message = "Reputation up to \(state.reputation)!"
         }
+        // Money milestones: the saloon gets famous
+        if Int(state.totalEarned) >= 100 && state.money >= 100 {
+            message = "The saloon is making a name for itself! ($100 earned)"
+        } else if Int(state.totalEarned) >= 500 && state.money >= 500 {
+            message = "Travelers hear of your saloon! ($500 earned)"
+        }
         save()
     }
 
