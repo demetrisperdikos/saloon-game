@@ -151,7 +151,7 @@ final class GameState: ObservableObject {
         let order = menu.randomElement() ?? MenuItem.all[0]
         // Outlaws tip poorly but stay longer; prospectors tip well.
         let patience = type.patience + pianoPatience() + decorPatienceBonus()
-        customers.append(Customer(type: type, order: order, patience: patience))
+        customers.append(Customer(type: type, order: order, patience: patience, maxPatience: patience))
         message = "\(type.rawValue) wants \(order.name)"
     }
 
