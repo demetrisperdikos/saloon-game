@@ -1,0 +1,84 @@
+import SwiftUI
+
+struct ShopView: View {
+    @ObservedObject var game: GameState
+
+    var body: some View {
+        VStack(spacing: 12) {
+            Text("Shop")
+                .font(.system(size: 24, weight: .bold, design: .serif))
+                .foregroundStyle(Color.cream)
+
+            // Upgrades
+            WoodPanel(title: "Upgrades") {
+                VStack(spacing: 8) {
+                    upgradeRow("Bar", level: game.state.barLevel, cost: Double(game.state.barLevel) * 25) { game.upgrade(kind: "bar") }
+                    upgradeRow("Kitchen", level: game.state.kitchenLevel, cost: Double(game.state.kitchenLevel) * 30) { game.upgrade(kind: "kitchen") }
+                    upgradeRow("Decor", level: game.state.decorLevel, cost: Double(game.state.decorLevel) * 20) { game.upgrade(kind: "decor") }
+                }
+            }
+
+            // Rooms
+            WoodPanel(title: "Rooms") {
+                VStack(spacing: 8) {
+                    if !game.state.hasCardRoom {
+                        SaloonButton(title: "Card Room ($80)", enabled: game.state.money >= 80, action: { game.upgrade(kind: "cardRoom") })
+                    } else {
+                        Text("Card Room ✓")
+                            .font(.system(size: 14, design: .serif))
+                            .foregroundStyle(Color(red: 0.4, green: 0.7, blue: 0.3))
+                    }
+                    SaloonButton(title: "Guest Room ($\(Int(Double(game.state.guestRooms + 1) * 60)))", enabled: game.state.money >= Double(game.state.guestRooms + 1) * 60, action: { game.upgrade(kind: "guestRoom") })
+                    Text("Guest rooms: \(game.state.guestRooms)")
+                        .font(.system(size: 12, design: .serif))
+                        .foregroundStyle(Color.cream.opacity(0.6))
+                }
+            }
+
+            // Menu preview
+            WoodPanel(title: "Menu (unlocked recipes)") {
+                VStack(spacing: 4) {
+                    ForEach(MenuItem.all) { item in
+                        HStack {
+                            Text(item.name)
+                                .font(.system(size: 13, design: .serif))
+                                .foregroundStyle(Color.cream)
+                            Spacer()
+                            Text(item.isFood ? "Food" : "Drink")
+                                .font(.system(size: 11, design: .serif))
+                                .foregroundStyle(Color.cream.opacity(0.6))
+                            Text("$\(Int(item.price))")
+                                .font(.system(size: 13, design: .serif))
+                                .foregroundStyle(Color(red: 0.92, green: 0.75, blue: 0.25))
+                            if item.unlockLevel <= game.state.reputation {
+                                Text("✓")
+                                    .foregroundStyle(Color(red: 0.4, green: 0.7, blue: 0.3))
+                            } else {
+                                Text("Rep \(item.unlockLevel)")
+                                    .font(.system(size: 10, design: .serif))
+                                    .foregroundStyle(Color.cream.opacity(0.5))
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        .padding(.horizontal)
+        .padding(.vertical, 12)
+    }
+
+    private func upgradeRow(_ name: String, level: Int, cost: Double, action: () -> Void) -> some View {
+        HStack {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(name)
+                    .font(.system(size: 15, weight: .semibold, design: .serif))
+                    .foregroundStyle(Color.cream)
+                Text("Level \(level)")
+                    .font(.system(size: 12, design: .serif))
+                    .foregroundStyle(Color.cream.opacity(0.6))
+            }
+            Spacer()
+            SaloonButton(title: "Upgrade ($\(Int(cost)))", enabled: game.state.money >= cost, action: action)
+        }
+    }
+}

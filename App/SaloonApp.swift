@@ -2,19 +2,56 @@ import SwiftUI
 
 @main
 struct SaloonApp: App {
-    var body: some Scene {
-        WindowGroup { ContentView() }
+    @StateObject private var game = GameState()
+
+    var body: some View {
+        WindowGroup {
+            ContentView(game: game)
+        }
     }
 }
 
 struct ContentView: View {
+    @ObservedObject var game: GameState
+    @State private var tab = 0
+
     var body: some View {
         ZStack {
             Color(red: 0.36, green: 0.22, blue: 0.12).ignoresSafeArea()
-            VStack(spacing: 16) {
-                Text("Saloon").font(.system(size: 48, weight: .heavy, design: .serif)).foregroundStyle(.yellow)
-                Text("Build pipeline test. The game goes here.").foregroundStyle(.white.opacity(0.85))
+            VStack(spacing: 0) {
+                // Tab bar
+                HStack(spacing: 0) {
+                    tabButton("Saloon", 0)
+                    tabButton("Staff", 1)
+                    tabButton("Shop", 2)
+                }
+                .padding(.vertical, 8)
+                .background(Color(red: 0.25, green: 0.15, blue: 0.08))
+
+                // Content
+                TabView(selection: $tab) {
+                    SaloonView(game: game).tag(0)
+                    StaffView(game: game).tag(1)
+                    ShopView(game: game).tag(2)
+                }
+                .tabViewStyle(.page(indexDisplayMode: .never))
             }
+        }
+    }
+
+    private func tabButton(_ title: String, _ index: Int) -> some View {
+        Button(action: { tab = index }) {
+            Text(title)
+                .font(.system(size: 16, weight: tab == index ? .bold : .regular, design: .serif))
+                .foregroundStyle(tab == index ? Color.cream : Color.cream.opacity(0.5))
+                .padding(.horizontal, 16)
+                .padding(.vertical, 8)
+                .background(
+                    tab == index ? Color(red: 0.42, green: 0.27, blue: 0.15) : Color.clear
+                )
+                .overlay(
+                    tab == index ? RoundedRectangle(cornerRadius: 6).strokeBorder(Color(red: 0.2, green: 0.12, blue: 0.06), lineWidth: 2) : nil
+                )
         }
     }
 }

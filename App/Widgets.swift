@@ -3,16 +3,17 @@ import SwiftUI
 // MARK: - Hand-drawn western style helpers
 
 /// Wooden panel background with a rough border.
-struct WoodPanel: View {
+struct WoodPanel<Content: View>: View {
     var title: String? = nil
+    @ViewBuilder var content: Content
     var body: some View {
         VStack(spacing: 8) {
             if let title {
                 Text(title)
                     .font(.system(size: 20, weight: .bold, design: .serif))
-                    .foregroundStyle(Color("cream"))
+                    .foregroundStyle(Color.cream)
             }
-            VStack { $0 }
+            content
         }
         .padding(12)
         .background(
