@@ -57,6 +57,7 @@ enum StaffRole: String, Codable, CaseIterable {
         case .bartender: return 30
         case .cook: return 50
         case .piano: return 40
+        // (hire costs scale gently with reputation in GameState.hire)
         }
     }
 
