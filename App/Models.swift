@@ -1,0 +1,126 @@
+import Foundation
+
+// MARK: - Customer types
+
+enum CustomerType: String, Codable, CaseIterable {
+    case cowboy = "Cowboy"
+    case prospector = "Prospector"
+    case outlaw = "Outlaw"
+
+    var tipMultiplier: Double {
+        switch self {
+        case .cowboy: return 1.0
+        case .prospector: return 1.3
+        case .outlaw: return 0.8
+        }
+    }
+
+    var patience: Double {
+        switch self {
+        case .cowboy: return 20
+        case .prospector: return 30
+        case .outlaw: return 12
+        }
+    }
+}
+
+// MARK: - Menu items
+
+struct MenuItem: Identifiable, Codable {
+    let id: String
+    let name: String
+    let isFood: Bool
+    let price: Double
+    let unlockLevel: Int   // reputation level needed
+
+    static let all: [MenuItem] = [
+        MenuItem(id: "whiskey",   name: "Whiskey",        isFood: false, price: 3,  unlockLevel: 1),
+        MenuItem(id: "beer",      name: "Beer",           isFood: false, price: 2,  unlockLevel: 1),
+        MenuItem(id: "coffee",    name: "Coffee",         isFood: false, price: 1,  unlockLevel: 1),
+        MenuItem(id: "stew",      name: "Bean Stew",      isFood: true,  price: 4,  unlockLevel: 2),
+        MenuItem(id: "pie",       name: "Dust Bowl Pie",  isFood: true,  price: 5,  unlockLevel: 3),
+        MenuItem(id: "brandy",    name: "Brandy",         isFood: false, price: 6,  unlockLevel: 4),
+        MenuItem(id: "roast",     name: "Trail Roast",    isFood: true,  price: 8,  unlockLevel: 5),
+        MenuItem(id: "champagne", name: "Fine Champagne", isFood: false, price: 12, unlockLevel: 6),
+    ]
+}
+
+// MARK: - Staff
+
+enum StaffRole: String, Codable, CaseIterable {
+    case bartender = "Bartender"
+    case cook = "Cook"
+    case piano = "Piano Player"
+
+    var hireCost: Double {
+        switch self {
+        case .bartender: return 30
+        case .cook: return 50
+        case .piano: return 40
+        }
+    }
+
+    var wage: Double {
+        switch self {
+        case .bartender: return 4
+        case .cook: return 6
+        case .piano: return 3
+        }
+    }
+
+    var description: String {
+        switch self {
+        case .bartender: return "Speeds up drink service"
+        case .cook: return "Speeds up food & unlocks recipes"
+        case .piano: return "Raises patience and tips"
+        }
+    }
+}
+
+struct StaffMember: Identifiable, Codable {
+    let id: String
+    var role: StaffRole
+    var skill: Int   // 1...5
+    var daysWorked: Int = 0
+    var mood: Double = 1.0   // 0.5...1.2, drops when overworked
+
+    /// Effective speed: skill and mood both matter.
+    var serviceSpeed: Double {
+        return Double(skill) * 0.05 * mood
+    }
+
+    /// Piano player: patience bonus in seconds (skill 1 = +5 ... skill 5 = +25).
+    var patienceBonus: Double {
+        return Double(skill) * 5 * mood
+    }
+
+    /// Piano player: tip multiplier bonus (skill 1 = +10% ... skill 5 = +50%).
+    var tipBonus: Double {
+        return Double(skill) * 0.1 * mood
+    }
+}
+
+// MARK: - Customer instance
+
+struct Customer: Identifiable {
+    let id = UUID()
+    let type: CustomerType
+    var order: MenuItem
+    var patience: Double
+    var served: Bool = false
+}
+
+// MARK: - Saloon state (saved)
+
+struct SaloonState: Codable {
+    var money: Double = 20
+    var reputation: Int = 1
+    var staff: [StaffMember] = []
+    var barLevel: Int = 1
+    var kitchenLevel: Int = 1
+    var decorLevel: Int = 1
+    var hasCardRoom: Bool = false
+    var guestRooms: Int = 0
+    var totalServed: Int = 0
+    var totalEarned: Double = 0
+}
