@@ -4,7 +4,7 @@ _Written by capyHub from the actual files after every change. Do not edit: it is
 
 ## Files
 
-- `App/Assets.xcassets/AppIcon.appiconset/Contents.json` (14 lines)
+- `App/Assets.xcassets/AppIcon.appiconset/Contents.json` (15 lines)
 - `App/Assets.xcassets/Contents.json` (7 lines)
 - `project.yml` (24 lines)
 - `README.md` (3 lines)

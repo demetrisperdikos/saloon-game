@@ -34,7 +34,7 @@ struct ContentView: View {
                     Button(action: { showResetAlert = true }) {
                         Image(systemName: "arrow.counterclockwise")
                             .font(.system(size: 14))
-                            .foregroundStyle(Color.white.opacity(0.5))
+                            .foregroundStyle(Color(red: 0.98, green: 0.96, blue: 0.85).opacity(0.5))
                     }
                     .padding(.trailing, 12)
                 }
@@ -62,7 +62,7 @@ struct ContentView: View {
         Button(action: { tab = index }) {
             Text(title)
                 .font(.system(size: 16, weight: tab == index ? .bold : .regular, design: .serif))
-                .foregroundStyle(tab == index ? Color.white : Color.white.opacity(0.5))
+                .foregroundStyle(tab == index ? Color(red: 0.98, green: 0.96, blue: 0.85) : Color(red: 0.98, green: 0.96, blue: 0.85).opacity(0.5))
                 .padding(.horizontal, 16)
                 .padding(.vertical, 8)
                 .background(

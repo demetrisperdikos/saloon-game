@@ -7,7 +7,7 @@ struct ShopView: View {
         VStack(spacing: 12) {
             Text("Shop")
                 .font(.system(size: 24, weight: .bold, design: .serif))
-                .foregroundStyle(Color.white)
+                .foregroundStyle(Color(red: 0.98, green: 0.96, blue: 0.85))
 
             // Upgrades
             WoodPanel(title: "Upgrades", content: {
@@ -31,7 +31,7 @@ struct ShopView: View {
                     SaloonButton(title: "Guest Room ($\(Int(Double(game.state.guestRooms + 1) * 60)))", enabled: game.state.money >= Double(game.state.guestRooms + 1) * 60, action: { game.upgrade(kind: "guestRoom") })
                     Text("Guest rooms: \(game.state.guestRooms)")
                         .font(.system(size: 12, design: .serif))
-                        .foregroundStyle(Color.white.opacity(0.6))
+                        .foregroundStyle(Color(red: 0.98, green: 0.96, blue: 0.85).opacity(0.6))
                 }
             })
 
@@ -42,11 +42,11 @@ struct ShopView: View {
                         HStack {
                             Text(item.name)
                                 .font(.system(size: 13, design: .serif))
-                                .foregroundStyle(Color.white)
+                                .foregroundStyle(Color(red: 0.98, green: 0.96, blue: 0.85))
                             Spacer()
                             Text(item.isFood ? "Food" : "Drink")
                                 .font(.system(size: 11, design: .serif))
-                                .foregroundStyle(Color.white.opacity(0.6))
+                                .foregroundStyle(Color(red: 0.98, green: 0.96, blue: 0.85).opacity(0.6))
                             Text("$\(Int(item.price))")
                                 .font(.system(size: 13, design: .serif))
                                 .foregroundStyle(Color(red: 0.92, green: 0.75, blue: 0.25))
@@ -56,7 +56,7 @@ struct ShopView: View {
                             } else {
                                 Text("Rep \(item.unlockLevel)")
                                     .font(.system(size: 10, design: .serif))
-                                    .foregroundStyle(Color.white.opacity(0.5))
+                                    .foregroundStyle(Color(red: 0.98, green: 0.96, blue: 0.85).opacity(0.5))
                             }
                         }
                     }
@@ -72,10 +72,10 @@ struct ShopView: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(name)
                     .font(.system(size: 15, weight: .semibold, design: .serif))
-                    .foregroundStyle(Color.white)
+                    .foregroundStyle(Color(red: 0.98, green: 0.96, blue: 0.85))
                 Text("Level \(level)")
                     .font(.system(size: 12, design: .serif))
-                    .foregroundStyle(Color.white.opacity(0.6))
+                    .foregroundStyle(Color(red: 0.98, green: 0.96, blue: 0.85).opacity(0.6))
             }
             Spacer()
             SaloonButton(title: "Upgrade ($\(Int(cost)))", enabled: game.state.money >= cost, action: action)
