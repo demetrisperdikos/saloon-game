@@ -1,6 +1,5 @@
 import SwiftUI
 
-@main
 struct SaloonApp: App {
     @StateObject private var game = GameState()
     
