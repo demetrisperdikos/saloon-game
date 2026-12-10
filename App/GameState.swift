@@ -149,67 +149,6 @@ final class GameState: ObservableObject {
         case 3...4: type = [.cowboy, .prospector].randomElement()!
         default: type = [CustomerType.cowboy, .prospector, .outlaw].randomElement()!
         }
-        // Rush hour event: extra customers flood in
-        if activeEvent?.type == .rush {
-            let extraType: CustomerType = [.cowboy, .prospector, .outlaw].randomElement()!
-            let extraOrder = MenuItem.all.filter { $0.unlockLevel <= state.reputation }.randomElement() ?? MenuItem.all[0]
-            customers.append(Customer(type: extraType, order: extraOrder, patience: 8))
-        }
-        // Card game event: a customer plays cards and stays longer
-        if activeEvent?.type == .cardGame {
-            let cardPlayer = Customer(type: .cowboy, order: MenuItem.all.filter { $0.unlockLevel <= state.reputation }.randomElement() ?? MenuItem.all[0], patience: 15)
-            customers.append(cardPlayer)
-        }
-        // Sheriff visit: a customer orders a whiskey and stays longer
-        if activeEvent?.type == .sheriff {
-            let sheriffCustomer = Customer(type: .outlaw, order: MenuItem.all.filter { $0.unlockLevel <= state.reputation }.randomElement() ?? MenuItem.all[0], patience: 12)
-            customers.append(sheriffCustomer)
-        }
-        // Bar fight event: a customer storms in and demands a drink
-        if activeEvent?.type == .barFight {
-            let fighter = Customer(type: .outlaw, order: MenuItem.all.filter { $0.unlockLevel <= state.reputation }.randomElement() ?? MenuItem.all[0], patience: 6)
-            customers.append(fighter)
-        }
-        // Guest rooms: a customer stays longer and pays more
-        if state.guestRooms > 0 && Double.random(in: 0...1) < 0.1 {
-            let guest = Customer(type: .prospector, order: MenuItem.all.filter { $0.unlockLevel <= state.reputation }.randomElement() ?? MenuItem.all[0], patience: 20)
-            customers.append(guest)
-        }
-        // Card room: a customer plays cards and stays longer
-        if state.hasCardRoom && Double.random(in: 0...1) < 0.08 {
-            let cardPlayer = Customer(type: .cowboy, order: MenuItem.all.filter { $0.unlockLevel <= state.reputation }.randomElement() ?? MenuItem.all[0], patience: 18)
-            customers.append(cardPlayer)
-        }
-        // Decor level: a customer tips extra
-        if state.decorLevel > 0 && Double.random(in: 0...1) < 0.05 {
-            let tipper = Customer(type: .prospector, order: MenuItem.all.filter { $0.unlockLevel <= state.reputation }.randomElement() ?? MenuItem.all[0], patience: 10)
-            customers.append(tipper)
-        }
-        // Bar level: a customer orders a fancy drink
-        if state.barLevel > 0 && Double.random(in: 0...1) < 0.06 {
-            let drinker = Customer(type: .cowboy, order: MenuItem.all.filter { $0.unlockLevel <= state.reputation && $0.unlockLevel <= state.barLevel }.randomElement() ?? MenuItem.all[0], patience: 12)
-            customers.append(drinker)
-        }
-        // Kitchen level: a customer orders a fancy dish
-        if state.kitchenLevel > 0 && Double.random(in: 0...1) < 0.06 {
-            let diner = Customer(type: .prospector, order: MenuItem.all.filter { $0.unlockLevel <= state.reputation && $0.unlockLevel <= state.kitchenLevel }.randomElement() ?? MenuItem.all[0], patience: 14)
-            customers.append(diner)
-        }
-        // Reputation milestone: a famous customer visits
-        if state.reputation >= 5 && Double.random(in: 0...1) < 0.04 {
-            let famous = Customer(type: .outlaw, order: MenuItem.all.filter { $0.unlockLevel <= state.reputation }.randomElement() ?? MenuItem.all[0], patience: 16)
-            customers.append(famous)
-        }
-        // Staff skill: a customer orders a special dish
-        if let cook = staff(with: .cook), cook.skill >= 3 && Double.random(in: 0...1) < 0.05 {
-            let special = Customer(type: .prospector, order: MenuItem.all.filter { $0.unlockLevel <= state.reputation && $0.unlockLevel <= state.kitchenLevel }.randomElement() ?? MenuItem.all[0], patience: 18)
-            customers.append(special)
-        }
-        // Bartender skill: a customer orders a special drink
-        if let bartender = staff(with: .bartender), bartender.skill >= 3 && Double.random(in: 0...1) < 0.05 {
-            let special = Customer(type: .cowboy, order: MenuItem.all.filter { $0.unlockLevel <= state.reputation && $0.unlockLevel <= state.barLevel }.randomElement() ?? MenuItem.all[0], patience: 16)
-            customers.append(special)
-        }
         // Menu grows with reputation AND kitchen level (a better kitchen unlocks fancier dishes).
         var menu = MenuItem.all.filter { $0.unlockLevel <= state.reputation && $0.unlockLevel <= state.kitchenLevel }
         if menu.isEmpty { menu = MenuItem.all.filter { $0.unlockLevel <= state.reputation } }
@@ -265,75 +204,83 @@ final class GameState: ObservableObject {
             self?.customers.removeAll { $0.id == id }
             self?.objectWillChange.send()
         }
-        // Reputation grows
-        if state.totalServed % 10 == 0 {
-            state.reputation = min(state.reputation + 1, 6)
-            message = "Reputation up to \(state.reputation)!"
-        }
         checkMoneyMilestones()
-        // Achievement announcements (fires once per new achievement)
-        let unlocked = unlockedAchievements(state)
-        if let newest = unlocked.last, newest != lastAchievement {
-            lastAchievement = newest
-            message = "Achievement unlocked: \(newest)!"
-        }
-        save()
+        checkAchievements()
     }
 
-    // MARK: - Staff helpers
+    // MARK: - Staff
 
     func staff(with role: StaffRole) -> StaffMember? {
         state.staff.first { $0.role == role }
     }
 
     func hire(role: StaffRole) {
-        let cost = role.hireCost
-        guard state.money >= cost else { message = "Not enough money!"; return }
-        state.money -= cost
-        state.staff.append(StaffMember(id: UUID().uuidString, role: role, skill: 1))
-        message = "Hired \(role.rawValue)!"
+        guard state.money >= role.hireCost else { return }
+        state.money -= role.hireCost
+        state.staff.append(StaffMember(role: role, skill: 1, mood: 1.0, daysWorked: 0))
+        message = "Hired a \(role.rawValue)!"
         save()
     }
 
     func train(role: StaffRole) {
-        guard let idx = state.staff.firstIndex(where: { $0.role == role }) else { return }
-        let cost = Double(state.staff[idx].skill) * 15
-        guard state.money >= cost else { message = "Not enough money!"; return }
-        state.money -= cost
-        state.staff[idx].skill = min(state.staff[idx].skill + 1, 5)
-        message = "\(role.rawValue) trained to skill \(state.staff[idx].skill)!"
+        guard let member = staff(with: role) else { return }
+        let cost = Int(Double(member.skill) * 15)
+        guard member.skill < 5, state.money >= Double(cost) else { return }
+        state.money -= Double(cost)
+        state.staff[state.staff.firstIndex { $0.id == member.id }!].skill += 1
+        message = "\(role.rawValue) trained to skill \(member.skill + 1)!"
         save()
     }
 
-    /// Piano player effects: patience bonus (seconds) and tip bonus (multiplier).
-    private func pianoPatience() -> Double {
-        staff(with: .piano)?.patienceBonus ?? 0
-    }
-
-    private func pianoTip() -> Double {
-        staff(with: .piano)?.tipBonus ?? 0
-    }
-
-    // MARK: - Wages
-
-    /// Staff wages are paid every 30 seconds of real time (one "day").
-    private var wageTimer: Double = 30
-
     private func payWages() {
-        state.day += 1
         let total = state.staff.reduce(0) { $0 + $1.role.wage }
         if total > 0 {
             state.money -= total
-            // Staff gain a day of experience: skill slowly rises toward 5.
+            message = "Paid \(Int(total)) dollars in wages."
             for i in state.staff.indices {
                 state.staff[i].daysWorked += 1
-                if Double.random(in: 0...1) < 0.25 {
-                    state.staff[i].skill = min(state.staff[i].skill + 1, 5)
-                }
             }
-            message = "Day \(state.day): paid wages $\(Int(total))"
-        } else {
-            message = "Day \(state.day) begins."
+        }
+    }
+
+    // MARK: - Upgrades
+
+    func upgrade(kind: String) {
+        switch kind {
+        case "bar":
+            guard state.barLevel < 5 else { return }
+            let cost = Double(state.barLevel) * 25
+            guard state.money >= cost else { return }
+            state.money -= cost
+            state.barLevel += 1
+            message = "Bar upgraded to level \(state.barLevel)!"
+        case "kitchen":
+            guard state.kitchenLevel < 5 else { return }
+            let cost = Double(state.kitchenLevel) * 30
+            guard state.money >= cost else { return }
+            state.money -= cost
+            state.kitchenLevel += 1
+            message = "Kitchen upgraded to level \(state.kitchenLevel)!"
+        case "decor":
+            guard state.decorLevel < 5 else { return }
+            let cost = Double(state.decorLevel) * 20
+            guard state.money >= cost else { return }
+            state.money -= cost
+            state.decorLevel += 1
+            message = "Decor upgraded to level \(state.decorLevel)!"
+        case "cardRoom":
+            guard !state.hasCardRoom else { return }
+            guard state.money >= 80 else { return }
+            state.money -= 80
+            state.hasCardRoom = true
+            message = "Card room built!"
+        case "guestRoom":
+            let cost = Double(state.guestRooms + 1) * 60
+            guard state.money >= cost else { return }
+            state.money -= cost
+            state.guestRooms += 1
+            message = "Guest room added!"
+        default: break
         }
         save()
     }
@@ -341,90 +288,37 @@ final class GameState: ObservableObject {
     // MARK: - Events
 
     private func fireRandomEvent() {
-        var types: [GameEvent] = [.barFight, .sheriff, .rush]
-        if state.hasCardRoom { types.append(.cardGame) }
-        let type = types.randomElement()!
-        activeEvent = ActiveEvent(type: type, timeLeft: 15)
-        message = type.rawValue
-    }
-
-    func resolveEvent() {
-        guard let ev = activeEvent else { return }
-        switch ev.type {
+        let event: GameEvent = [.barFight, .cardGame, .sheriff, .rush].randomElement()!
+        activeEvent = ActiveEvent(type: event, timeLeft: 10)
+        switch event {
         case .barFight:
-            if staff(with: .bartender) != nil {
-                state.money += 5
-                state.fightsResolved += 1
-                message = "Bartender broke up the fight! +$5"
-            } else {
-                state.reputation = max(1, state.reputation - 1)
-                message = "Fight! No bartender — reputation dropped."
-            }
+            message = "Bar fight! Customers are nervous."
         case .cardGame:
-            if state.hasCardRoom {
-                state.money += 10
-                state.cardGamesPlayed += 1
-                message = "Card game in the card room! +$10"
-            } else {
-                state.money += 4
-                state.cardGamesPlayed += 1
-                message = "Card game at the bar! +$4 (buy the card room for more)"
-            }
+            message = "Card game in progress!"
         case .sheriff:
-            state.sheriffVisits += 1
-            let outlaws = customers.filter { $0.type == .outlaw }.count
-            if outlaws == 0 {
-                state.money += 3
-                message = "Sheriff impressed! +$3"
-            } else {
-                state.money -= 8
-                message = "Sheriff fined you $8 for outlaws!"
-            }
+            message = "The sheriff is visiting!"
         case .rush:
-            state.rushHoursHandled += 1
-            for _ in 0..<2 { if customers.count < maxCustomers + 2 { spawnCustomer() } }
-            message = "Rush hour! Extra customers!"
+            message = "Rush hour! Customers are flooding in."
         }
-        activeEvent = nil
-        save()
     }
 
-    // MARK: - Shop actions
+    // MARK: - Achievements
 
-    func upgrade(kind: String) {
-        switch kind {
-        case "bar":
-            guard state.barLevel < 5 else { message = "Bar is already maxed!"; return }
-            let cost = Double(state.barLevel) * 25
-            guard state.money >= cost else { message = "Not enough money!"; return }
-            state.money -= cost; state.barLevel += 1
-            message = "Bar upgraded to level \(state.barLevel)!"
-        case "kitchen":
-            guard state.kitchenLevel < 5 else { message = "Kitchen is already maxed!"; return }
-            let cost = Double(state.kitchenLevel) * 30
-            guard state.money >= cost else { message = "Not enough money!"; return }
-            state.money -= cost; state.kitchenLevel += 1
-            message = "Kitchen upgraded to level \(state.kitchenLevel)!"
-        case "decor":
-            guard state.decorLevel < 5 else { message = "Decor is already maxed!"; return }
-            let cost = Double(state.decorLevel) * 20
-            guard state.money >= cost else { message = "Not enough money!"; return }
-            state.money -= cost; state.decorLevel += 1
-            message = "Decor upgraded to level \(state.decorLevel)!"
-        case "cardRoom":
-            guard !state.hasCardRoom else { message = "Already have a card room!"; return }
-            guard state.money >= 80 else { message = "Need $80!"; return }
-            state.money -= 80; state.hasCardRoom = true
-            message = "Card room built!"
-        case "guestRoom":
-            let cost = Double(state.guestRooms + 1) * 60
-            guard state.money >= cost else { message = "Not enough money!"; return }
-            state.money -= cost; state.guestRooms += 1
-            message = "Guest room added (\(state.guestRooms))!"
-        default:
-            break
+    private func checkAchievements() {
+        let titles = unlockedAchievements(state)
+        if titles.count > lastAchievement.count {
+            lastAchievement = titles.joined(separator: "|")
+            message = "Achievement unlocked: \(titles.last ?? "")"
         }
-        save()
+    }
+
+    /// Money milestones: the saloon gets famous (fires once per milestone).
+    private func checkMoneyMilestones() {
+        let earned = Int(state.totalEarned)
+        for m in [100, 500, 1000, 2500] where earned >= m && !milestones.contains(m) {
+            milestones.insert(m)
+            message = "The saloon is making a name for itself! ($\(m) earned)"
+        }
     }
 
     // MARK: - Save / Load
@@ -466,24 +360,12 @@ final class GameState: ObservableObject {
         return SaloonState()
     }
 
-    /// Money milestones: the saloon gets famous (fires once per milestone).
-    private func checkMoneyMilestones() {
-        let earned = Int(state.totalEarned)
-        for m in [100, 500, 1000, 2500] where earned >= m && !milestones.contains(m) {
-            milestones.insert(m)
-            message = "The saloon is making a name for itself! ($\(m) earned)"
-        }
-    }
-    
     func reset() {
         state = SaloonState()
         customers.removeAll()
         activeEvent = nil
         milestones.removeAll()
         lastAchievement = ""
-        save()
-        lastAchievement = ""
-        message = "Saloon reset!"
         save()
     }
 }
