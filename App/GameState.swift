@@ -204,7 +204,7 @@ final class GameState: ObservableObject {
         var types: [GameEvent] = [.barFight, .sheriff, .rush]
         if state.hasCardRoom { types.append(.cardGame) }
         let type = types.randomElement()!
-        activeEvent = ActiveEvent(type: type, timeLeft: 10)
+        activeEvent = ActiveEvent(type: type, timeLeft: 15)
         message = type.rawValue
     }
 
