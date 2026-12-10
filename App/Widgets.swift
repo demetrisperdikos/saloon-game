@@ -1,0 +1,159 @@
+import SwiftUI
+
+// MARK: - Hand-drawn western style helpers
+
+/// Wooden panel background with a rough border.
+struct WoodPanel<Content: View>: View {
+    var title: String? = nil
+    @ViewBuilder var content: () -> Content
+    var body: some View {
+        VStack(spacing: 8) {
+            if let title {
+                Text(title)
+                    .font(.system(size: 20, weight: .bold, design: .serif))
+                    .foregroundStyle(Color(red: 0.98, green: 0.96, blue: 0.85))
+            }
+            content()
+        }
+        .padding(12)
+        .background(
+            RoundedRectangle(cornerRadius: 10)
+                .fill(Color(red: 0.42, green: 0.27, blue: 0.15))
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: 10)
+                .strokeBorder(Color(red: 0.25, green: 0.15, blue: 0.08), lineWidth: 3)
+        )
+    }
+}
+
+/// A coin badge showing money.
+struct CoinBadge: View {
+    var amount: Double
+    var body: some View {
+        HStack(spacing: 6) {
+            Circle()
+                .fill(Color(red: 0.92, green: 0.75, blue: 0.25))
+                .frame(width: 22, height: 22)
+                .overlay(
+                    Circle()
+                        .strokeBorder(Color(red: 0.6, green: 0.45, blue: 0.1), lineWidth: 2)
+                )
+            Text("$\(String(format: "%.0f", amount))")
+                .font(.system(size: 18, weight: .bold, design: .serif))
+                .foregroundStyle(Color(red: 0.98, green: 0.96, blue: 0.85))
+        }
+        .padding(.horizontal, 10)
+        .padding(.vertical, 6)
+        .background(Capsule().fill(Color(red: 0.3, green: 0.18, blue: 0.1)))
+    }
+}
+
+/// Simple hand-drawn customer art: a colored circle with a hat shape on top.
+struct CustomerArt: View {
+    var type: CustomerType
+    var body: some View {
+        ZStack {
+            Circle()
+                .fill(faceColor(type))
+                .frame(width: 44, height: 44)
+            // hat
+            VStack(spacing: 0) {
+                RoundedRectangle(cornerRadius: 3)
+                    .fill(hatColor(type))
+                    .frame(width: 30, height: 8)
+                RoundedRectangle(cornerRadius: 2)
+                    .fill(hatColor(type))
+                    .frame(width: 46, height: 6)
+            }
+            .offset(y: -26)
+        }
+        .frame(height: 56)
+    }
+    private func faceColor(_ t: CustomerType) -> Color {
+        switch t {
+        case .cowboy: return Color(red: 0.85, green: 0.6, blue: 0.4)
+        case .prospector: return Color(red: 0.7, green: 0.65, blue: 0.55)
+        case .outlaw: return Color(red: 0.55, green: 0.35, blue: 0.35)
+        }
+    }
+    private func hatColor(_ t: CustomerType) -> Color {
+        switch t {
+        case .cowboy: return Color(red: 0.5, green: 0.3, blue: 0.15)
+        case .prospector: return Color(red: 0.4, green: 0.4, blue: 0.45)
+        case .outlaw: return Color(red: 0.2, green: 0.15, blue: 0.15)
+        }
+    }
+}
+
+/// Patience bar under a customer.
+struct PatienceBar: View {
+    var patience: Double
+    var maxPatience: Double
+    var body: some View {
+        GeometryReader { geo in
+            ZStack(alignment: .leading) {
+                RoundedRectangle(cornerRadius: 4)
+                    .fill(Color(red: 0.2, green: 0.12, blue: 0.08))
+                RoundedRectangle(cornerRadius: 4)
+                    .fill(barColor())
+                    .frame(width: geo.size.width * max(0, min(1, patience / maxPatience)))
+            }
+        }
+        .frame(height: 8)
+    }
+    private func barColor() -> Color {
+        let ratio = patience / maxPatience
+        if ratio > 0.5 { return Color(red: 0.4, green: 0.7, blue: 0.3) }
+        if ratio > 0.25 { return Color(red: 0.9, green: 0.7, blue: 0.2) }
+        return Color(red: 0.8, green: 0.25, blue: 0.2)
+    }
+}
+
+/// A chunky western button.
+struct SaloonButton: View {
+    var title: String
+    var enabled: Bool = true
+    var action: () -> Void
+    var body: some View {
+        Button(action: action) {
+            Text(title)
+                .font(.system(size: 16, weight: .bold, design: .serif))
+                .foregroundStyle(enabled ? Color(red: 0.98, green: 0.96, blue: 0.85) : Color(red: 0.98, green: 0.96, blue: 0.85).opacity(0.4))
+                .padding(.horizontal, 14)
+                .padding(.vertical, 10)
+                .background(
+                    RoundedRectangle(cornerRadius: 8)
+                        .fill(enabled ? Color(red: 0.6, green: 0.35, blue: 0.15) : Color(red: 0.35, green: 0.25, blue: 0.18))
+                )
+                .overlay(
+                    RoundedRectangle(cornerRadius: 8)
+                        .strokeBorder(Color(red: 0.2, green: 0.12, blue: 0.06), lineWidth: 2)
+                )
+        }
+        .disabled(!enabled)
+    }
+}
+
+/// Small western-style icon button for tabs
+struct TabButton: View {
+    var title: String
+    var selected: Bool
+    var action: () -> Void
+    var body: some View {
+        Button(action: action) {
+            VStack(spacing: 4) {
+                Text(title)
+                    .font(.system(size: 14, weight: selected ? .bold : .medium, design: .serif))
+                    .foregroundStyle(selected ? Color(red: 0.98, green: 0.96, blue: 0.85) : Color(red: 0.98, green: 0.96, blue: 0.85).opacity(0.6))
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 8)
+                Rectangle()
+                    .fill(selected ? Color(red: 0.9, green: 0.7, blue: 0.3) : Color.clear)
+                    .frame(height: 3)
+            }
+        }
+    }
+}
+
+
