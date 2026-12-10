@@ -136,5 +136,5 @@ struct SaloonButton: View {
 }
 
 extension Color {
-    static let cream = Color(red: 0.95, green: 0.88, blue: 0.7)
+    static var cream: Color { Color(red: 0.95, green: 0.88, blue: 0.7) }
 }
