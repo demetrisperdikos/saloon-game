@@ -189,4 +189,41 @@ struct AchievementBadge: View {
     }
 }
 
+// MARK: - Staff art (hand-drawn style)
+struct StaffArt: View {
+    var role: StaffRole
+    var body: some View {
+        ZStack {
+            Circle()
+                .fill(roleColor(role))
+                .frame(width: 40, height: 40)
+            // hat or accessory
+            VStack(spacing: 0) {
+                RoundedRectangle(cornerRadius: 3)
+                    .fill(hatColor(role))
+                    .frame(width: 28, height: 7)
+                RoundedRectangle(cornerRadius: 2)
+                    .fill(hatColor(role))
+                    .frame(width: 42, height: 5)
+            }
+            .offset(y: -24)
+        }
+        .frame(height: 52)
+    }
+    private func roleColor(_ r: StaffRole) -> Color {
+        switch r {
+        case .bartender: return Color(red: 0.7, green: 0.5, blue: 0.3)
+        case .cook: return Color(red: 0.8, green: 0.7, blue: 0.6)
+        case .piano: return Color(red: 0.6, green: 0.55, blue: 0.7)
+        }
+    }
+    private func hatColor(_ r: StaffRole) -> Color {
+        switch r {
+        case .bartender: return Color(red: 0.4, green: 0.25, blue: 0.12)
+        case .cook: return Color(red: 0.9, green: 0.9, blue: 0.9)
+        case .piano: return Color(red: 0.3, green: 0.25, blue: 0.4)
+        }
+    }
+}
+
 
