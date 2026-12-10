@@ -34,7 +34,7 @@ struct StaffView: View {
                     Text("Staff wages are paid every 30 seconds (one saloon day).")
                         .font(.system(size: 12, design: .serif))
                         .foregroundStyle(Color(red: 0.98, green: 0.96, blue: 0.85).opacity(0.6))
-                    Text("Total daily wages: $\(Int(game.state.staff.reduce { $0.wage + $1.wage }))")
+                    Text("Total daily wages: $\(Int(game.state.staff.reduce(0) { $0 + $1.role.wage }))")
                         .font(.system(size: 14, weight: .semibold, design: .serif))
                         .foregroundStyle(Color(red: 0.92, green: 0.75, blue: 0.25))
                 }
