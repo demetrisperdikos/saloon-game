@@ -30,6 +30,7 @@
 ## Next Steps
 - User will receive the app on their phone via TestFlight in a few minutes
 - App is complete and ready to play
+- Latest build (contrast fixes) uploaded to TestFlight
 
 ## Technical Notes
 - The linker error was caused by missing @main attribute in SaloonApp.swift
