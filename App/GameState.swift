@@ -72,7 +72,7 @@ final class GameState: ObservableObject {
             state.totalLost += leaving.count
             state.customersLost += leaving.count
             state.reputation = max(1, state.reputation - 1)
-            message = "A customer stormed out! Reputation dropped."
+            message = "\(leaving.count) customer\(leaving.count > 1 ? "s" : "") stormed out! Reputation dropped."
         }
 
         // Staff serve customers on their own (bartender for drinks, cook for food).
@@ -197,6 +197,12 @@ final class GameState: ObservableObject {
         // Remove served after a moment
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) { [weak self] in
             self?.customers.removeAll { $0.id == id }
+            self?.objectWillChange.send()
+        }
+        // Reputation grows
+        if state.totalServed % 10 == 0 {
+            state.reputation = min(state.reputation + 1, 6)
+            message = "Reputation up to \(state.reputation)!"
         }
         // Reputation grows
         if state.totalServed % 10 == 0 {
