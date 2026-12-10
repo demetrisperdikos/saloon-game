@@ -59,7 +59,7 @@ final class GameState: ObservableObject {
             if !customers[i].served && customers[i].patience > 0 {
                 let speed = serviceSpeed(for: customers[i].order.isFood)
                 if Double.random(in: 0...1) < speed {
-                    serveCustomer(at: i)
+                    serveCustomer(id: customers[i].id)
                 }
             }
         }
@@ -94,7 +94,7 @@ final class GameState: ObservableObject {
         switch state.reputation {
         case 1...2: type = .cowboy
         case 3...4: type = [.cowboy, .prospector].randomElement()!
-        default: type = CustomerType.all.randomElement()!
+        default: type = [CustomerType.cowboy, .prospector, .outlaw].randomElement()!
         }
         let menu = MenuItem.all.filter { $0.unlockLevel <= state.reputation }
         let order = menu.randomElement() ?? MenuItem.all[0]
@@ -239,6 +239,8 @@ final class GameState: ObservableObject {
             guard state.money >= cost else { message = "Not enough money!"; return }
             state.money -= cost; state.guestRooms += 1
             message = "Guest room added (\(state.guestRooms))!"
+        default:
+            break
         }
         save()
     }

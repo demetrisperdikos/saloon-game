@@ -67,7 +67,7 @@ struct ShopView: View {
         .padding(.vertical, 12)
     }
 
-    private func upgradeRow(_ name: String, level: Int, cost: Double, action: () -> Void) -> some View {
+    private func upgradeRow(_ name: String, level: Int, cost: Double, action: @escaping () -> Void) -> some View {
         HStack {
             VStack(alignment: .leading, spacing: 2) {
                 Text(name)
