@@ -171,6 +171,23 @@ func unlockedAchievements(_ s: SaloonState) -> [String] {
     return titles
 }
 
+/// Every achievement title with its unlocked state, so the UI can show locked ones too.
+func allAchievements(_ s: SaloonState) -> [(String, Bool)] {
+    let unlocked = Set(unlockedAchievements(s))
+    let all: [String] = [
+        "First Drink", "10 Drinks", "50 Drinks",
+        "First Food", "10 Foods", "50 Foods",
+        "First Fight", "10 Fights",
+        "First Card Game", "10 Card Games",
+        "First Sheriff", "10 Sheriffs",
+        "First Rush", "10 Rushes",
+        "100 Customers Served", "500 Customers Served",
+        "$1000 Earned", "$2500 Earned",
+        "30 Days of Business", "Reputation 6",
+    ]
+    return all.map { ($0, unlocked.contains($0)) }
+}
+
 /// The next achievement the player is working toward, or nil if all are done.
 func nextAchievementStep(_ s: SaloonState) -> String? {
     let steps: [(String, Bool)] = [

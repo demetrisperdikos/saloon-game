@@ -17,3 +17,4 @@ Each bug, what was tried, what fixed it. Read this before fixing anything.
 - 2026-12-10 12:12 14 steps without changing the project. Last actions: read_file App/Widgets.swift | read_file App/SaloonApp.swift | read_file App/Models.swift | read_file App/AchievementsView.swift
 - 2026-12-10 12:20 12 steps without changing the project. Last actions: read_file App/ShopView.swift | run cd /work && grep -n "AchievementsView\|struct \|func \|enum | read_file App/AchievementsView.swift | read_file App/SaloonView.swift
 - 2026-12-10 12:32 12 steps without changing the project. Last actions: read_file App/SaloonApp.swift | read_file App/Widgets.swift | run cd /work && grep -n "func \|struct \|enum \|@Published" App/ | edit_file App/GameState.swift
+- 2026-12-10 12:45 13 steps without changing the project. Last actions: read_file App/GameState.swift | read_file App/Models.swift | read_file App/ShopView.swift | read_file App/AchievementsView.swift

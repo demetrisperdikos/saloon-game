@@ -9,13 +9,12 @@ struct AchievementsView: View {
                 .font(.system(size: 24, weight: .bold, design: .serif))
                 .foregroundStyle(Color(red: 0.98, green: 0.96, blue: 0.85))
             
-            // All badges come from unlockedAchievements() so the list and the
-            // announcement logic can never drift apart.
-            let titles = unlockedAchievements(game.state)
+            // Every badge, unlocked or locked, from allAchievements().
+            let badges = allAchievements(game.state)
             ScrollView(.vertical, showsIndicators: false) {
                 VStack(spacing: 10) {
-                    ForEach(titles, id: \.self) { title in
-                        AchievementBadge(title: title, unlocked: true)
+                    ForEach(badges, id: \.0) { title, unlocked in
+                        AchievementBadge(title: title, unlocked: unlocked)
                     }
                 }
                 .padding(.horizontal)

@@ -12,9 +12,9 @@ struct ShopView: View {
             // Upgrades
             WoodPanel(title: "Upgrades", content: {
                 VStack(spacing: 8) {
-                    upgradeRow("Bar", level: game.state.barLevel, cost: Double(game.state.barLevel) * 25) { game.upgrade(kind: "bar") }
-                    upgradeRow("Kitchen", level: game.state.kitchenLevel, cost: Double(game.state.kitchenLevel) * 30) { game.upgrade(kind: "kitchen") }
-                    upgradeRow("Decor", level: game.state.decorLevel, cost: Double(game.state.decorLevel) * 20) { game.upgrade(kind: "decor") }
+                    upgradeRow("Bar", level: game.state.barLevel, maxLevel: 5, cost: Double(game.state.barLevel) * 25) { game.upgrade(kind: "bar") }
+                    upgradeRow("Kitchen", level: game.state.kitchenLevel, maxLevel: 5, cost: Double(game.state.kitchenLevel) * 30) { game.upgrade(kind: "kitchen") }
+                    upgradeRow("Decor", level: game.state.decorLevel, maxLevel: 5, cost: Double(game.state.decorLevel) * 20) { game.upgrade(kind: "decor") }
                 }
             })
 
@@ -87,18 +87,24 @@ struct ShopView: View {
         .padding(.vertical, 12)
     }
 
-    private func upgradeRow(_ name: String, level: Int, cost: Double, action: @escaping () -> Void) -> some View {
+    private func upgradeRow(_ name: String, level: Int, maxLevel: Int, cost: Double, action: @escaping () -> Void) -> some View {
         HStack {
             VStack(alignment: .leading, spacing: 2) {
                 Text(name)
                     .font(.system(size: 15, weight: .semibold, design: .serif))
                     .foregroundStyle(Color(red: 0.98, green: 0.96, blue: 0.85))
-                Text("Level \(level)")
+                Text("Level \(level) of \(maxLevel)")
                     .font(.system(size: 12, design: .serif))
                     .foregroundStyle(Color(red: 0.98, green: 0.96, blue: 0.85).opacity(0.75))
             }
             Spacer()
-            SaloonButton(title: "Upgrade ($\(Int(cost)))", enabled: game.state.money >= cost, action: action)
+            if level >= maxLevel {
+                Text("Maxed ✓")
+                    .font(.system(size: 13, weight: .semibold, design: .serif))
+                    .foregroundStyle(Color(red: 0.4, green: 0.7, blue: 0.3))
+            } else {
+                SaloonButton(title: "Upgrade ($\(Int(cost)))", enabled: game.state.money >= cost, action: action)
+            }
         }
     }
 }
