@@ -47,6 +47,9 @@
 ## Build retry (step 1828)
 - ios_build retried 4 times: cancelled by newer builds, then GitHub 503, then refused as duplicate. The build queue is busy; retry again later when idle.
 
+## Not done yet (final, step 1831)
+- The last ios_build (event stats, day/reputation tick, decor star ribbon) never reached TestFlight — blocked because the build queue kept cancelling it and then GitHub returned 503; retry ios_build when the queue is idle. All code is complete and syntax-checked.
+
 ## Latest changes (final session)
 - Achievements tab now shows ALL badges including locked ones (allAchievements() in Models.swift) — player can see what's still to earn
 - Upgrades capped at level 5 (bar/kitchen/decor): "Maxed ✓" in ShopView, guard in GameState.upgrade()
