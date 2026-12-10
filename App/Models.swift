@@ -100,22 +100,6 @@ struct StaffMember: Identifiable, Codable {
     }
 }
 
-    /// Extra service chance per tick (skill 1 = +0.05 ... skill 5 = +0.25).
-    var serviceSpeed: Double {
-        return Double(skill) * 0.05
-    }
-
-    /// Piano player: patience bonus in seconds (skill 1 = +5 ... skill 5 = +25).
-    var patienceBonus: Double {
-        return Double(skill) * 5
-    }
-
-    /// Piano player: tip multiplier bonus (skill 1 = +10% ... skill 5 = +50%).
-    var tipBonus: Double {
-        return Double(skill) * 0.1
-    }
-}
-
 // MARK: - Customer instance
 
 struct Customer: Identifiable {

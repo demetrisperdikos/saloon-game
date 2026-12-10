@@ -101,7 +101,6 @@ final class GameState: ObservableObject {
         switch state.reputation {
         case 1...2: type = .cowboy
         case 3...4: type = [.cowboy, .prospector].randomElement()!
-        default: type = [.cowboy, .prospector, .outlaw].randomElement()!
         default: type = [CustomerType.cowboy, .prospector, .outlaw].randomElement()!
         }
         let menu = MenuItem.all.filter { $0.unlockLevel <= state.reputation }
