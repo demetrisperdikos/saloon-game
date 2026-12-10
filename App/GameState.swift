@@ -150,6 +150,8 @@ final class GameState: ObservableObject {
         // Outlaws tip poorly but stay longer; prospectors tip well.
         let patience = type.patience + pianoPatience() + decorPatienceBonus()
         customers.append(Customer(type: type, order: order, patience: patience))
+        message = "\(type.rawValue) wants \(order.name)"
+        customers.append(Customer(type: type, order: order, patience: patience))
     }
 
     // MARK: - Serve
