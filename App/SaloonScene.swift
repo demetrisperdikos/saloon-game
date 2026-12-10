@@ -54,7 +54,7 @@ struct SaloonScene: View {
                 .frame(width: w * 0.86)
                 .offset(y: h * 0.02)
 
-                // --- customers standing at the bar ---
+                // --- customers standing at the bar (drawn above the doors) ---
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(alignment: .top, spacing: 16) {
                         ForEach(game.customers) { c in
@@ -73,8 +73,9 @@ struct SaloonScene: View {
                 .frame(height: 190)
                 .offset(y: h * 0.20)
 
-                // --- entrance doors, bottom corner ---
-                SaloonDoors().offset(x: -w * 0.36, y: h * 0.34)
+                // --- entrance doors, tucked into the bottom corner, drawn BEFORE the
+                // customers so the Serve buttons are never covered ---
+                SaloonDoors().offset(x: -w * 0.30, y: h * 0.30)
             }
             .frame(width: w, height: h)
         }
