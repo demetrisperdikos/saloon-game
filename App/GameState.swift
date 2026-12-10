@@ -138,7 +138,12 @@ final class GameState: ObservableObject {
     func serveCustomer(id: UUID) {
         guard let idx = customers.firstIndex(where: { $0.id == id && !$0.served }) else { return }
         let c = customers[idx]
-        let tip = c.order.price * 0.2 * c.type.tipMultiplier * (1 + pianoTip())
+        // Staff speed bonus: a skilled bartender/cook serves faster (bigger tip)
+        let staffBonus: Double = {
+            if c.order.isFood { return staff(with: .cook)?.serviceSpeed ?? 0 }
+            return staff(with: .bartender)?.serviceSpeed ?? 0
+        }()
+        let tip = c.order.price * 0.2 * c.type.tipMultiplier * (1 + pianoTip() + staffBonus)
         let earned = c.order.price + tip
         state.money += earned
         state.totalEarned += earned
