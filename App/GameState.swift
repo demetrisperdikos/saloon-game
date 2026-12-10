@@ -411,6 +411,8 @@ final class GameState: ObservableObject {
         state = SaloonState()
         customers.removeAll()
         activeEvent = nil
+        milestones.removeAll()
+        lastAchievement = ""
         message = "Saloon reset!"
         save()
     }
