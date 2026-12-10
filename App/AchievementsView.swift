@@ -9,31 +9,18 @@ struct AchievementsView: View {
                 .font(.system(size: 24, weight: .bold, design: .serif))
                 .foregroundStyle(Color(red: 0.98, green: 0.96, blue: 0.85))
             
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 12) {
-                    AchievementBadge(title: "First Drink", unlocked: game.state.drinksServed >= 1)
-                    AchievementBadge(title: "10 Drinks", unlocked: game.state.drinksServed >= 10)
-                    AchievementBadge(title: "50 Drinks", unlocked: game.state.drinksServed >= 50)
-                    AchievementBadge(title: "First Food", unlocked: game.state.foodServed >= 1)
-                    AchievementBadge(title: "10 Foods", unlocked: game.state.foodServed >= 10)
-                    AchievementBadge(title: "50 Foods", unlocked: game.state.foodServed >= 50)
+            // All badges come from unlockedAchievements() so the list and the
+            // announcement logic can never drift apart.
+            let titles = unlockedAchievements(game.state)
+            ScrollView(.vertical, showsIndicators: false) {
+                VStack(spacing: 10) {
+                    ForEach(titles, id: \.self) { title in
+                        AchievementBadge(title: title, unlocked: true)
+                    }
                 }
                 .padding(.horizontal)
             }
-            
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 12) {
-                    AchievementBadge(title: "First Fight", unlocked: game.state.fightsResolved >= 1)
-                    AchievementBadge(title: "10 Fights", unlocked: game.state.fightsResolved >= 10)
-                    AchievementBadge(title: "First Card Game", unlocked: game.state.cardGamesPlayed >= 1)
-                    AchievementBadge(title: "10 Card Games", unlocked: game.state.cardGamesPlayed >= 10)
-                    AchievementBadge(title: "First Sheriff", unlocked: game.state.sheriffVisits >= 1)
-                    AchievementBadge(title: "10 Sheriffs", unlocked: game.state.sheriffVisits >= 10)
-                    AchievementBadge(title: "First Rush", unlocked: game.state.rushHoursHandled >= 1)
-                    AchievementBadge(title: "10 Rushes", unlocked: game.state.rushHoursHandled >= 10)
-                }
-                .padding(.horizontal)
-            }
+            .frame(maxHeight: 180)
             
             WoodPanel(title: "Statistics", content: {
                 VStack(spacing: 8) {
