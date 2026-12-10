@@ -141,4 +141,5 @@ struct SaloonState: Codable {
     var cardGamesPlayed: Int = 0
     var sheriffVisits: Int = 0
     var rushHoursHandled: Int = 0
+    var customersLost: Int = 0
 }

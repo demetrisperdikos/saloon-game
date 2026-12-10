@@ -56,6 +56,7 @@ final class GameState: ObservableObject {
         if !leaving.isEmpty {
             customers.removeAll { $0.patience <= 0 && !$0.served }
             state.totalLost += leaving.count
+            state.customersLost += leaving.count
             state.reputation = max(1, state.reputation - 1)
             message = "A customer stormed out! Reputation dropped."
         }
