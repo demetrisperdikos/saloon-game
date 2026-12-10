@@ -106,7 +106,7 @@ final class GameState: ObservableObject {
     // MARK: - Spawn
 
     private var maxCustomers: Int { 4 + state.guestRooms }
-    private var spawnChance: Double { 0.3 + Double(state.reputation) * 0.05 }
+    private var spawnChance: Double { min(0.3 + Double(state.reputation) * 0.05, 0.6) }
 
     private func spawnCustomer() {
         let type: CustomerType
