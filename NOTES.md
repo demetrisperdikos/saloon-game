@@ -32,6 +32,7 @@
 - Milestones set + lastAchievement persisted to UserDefaults (array/string keys) so they survive relaunch
 - Train button gated by money
 - Reset button now clears milestones and lastAchievement (fresh start)
+- Achievements tab now renders ALL titles from unlockedAchievements() (was a hardcoded subset missing the money/day milestones) — single source of truth, no drift
 - BUILD OK — uploaded to TestFlight
 
 ## Next Steps
