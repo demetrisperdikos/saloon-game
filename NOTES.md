@@ -25,12 +25,16 @@
 6. Earn money ✓
 
 ## Not done yet
-- (Nothing — all features done; latest build shipped to TestFlight with staff mood shown in StaffView.)
+- (Nothing — all features done; latest build shipped to TestFlight.)
+
+## Latest changes (this session)
+- Kitchen level now gates recipe unlocks alongside reputation (menu filter in spawnCustomer)
+- Money milestones ($100/$500/$1000) fire exactly once each via a `milestones` set
+- BUILD OK — uploaded to TestFlight
 
 ## Next Steps
-- User will receive the app on their phone via TestFlight in a few minutes
+- User receives the app via TestFlight in a few minutes
 - App is complete and ready to play
-- Latest build (contrast fixes) uploaded to TestFlight
 
 ## Technical Notes
 - The linker error was caused by missing @main attribute in SaloonApp.swift
