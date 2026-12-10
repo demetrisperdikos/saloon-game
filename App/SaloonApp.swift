@@ -2,10 +2,16 @@ import SwiftUI
 
 struct SaloonApp: App {
     @StateObject private var game = GameState()
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some Scene {
         WindowGroup {
             ContentView(game: game)
+                .onChange(of: scenePhase) { _, newPhase in
+                    if newPhase == .background {
+                        game.save()
+                    }
+                }
         }
     }
 }
@@ -13,6 +19,7 @@ struct SaloonApp: App {
 struct ContentView: View {
     @ObservedObject var game: GameState
     @State private var tab: Int = 0
+    @State private var showResetAlert = false
 
     var body: some View {
         ZStack {
@@ -23,6 +30,13 @@ struct ContentView: View {
                     tabButton("Saloon", 0)
                     tabButton("Staff", 1)
                     tabButton("Shop", 2)
+                    Spacer()
+                    Button(action: { showResetAlert = true }) {
+                        Image(systemName: "arrow.counterclockwise")
+                            .font(.system(size: 14))
+                            .foregroundStyle(Color("cream").opacity(0.5))
+                    }
+                    .padding(.trailing, 12)
                 }
                 .padding(.vertical, 8)
                 .background(Color(red: 0.25, green: 0.15, blue: 0.08))
@@ -35,6 +49,12 @@ struct ContentView: View {
                 }
                 .tabViewStyle(.page(indexDisplayMode: .never))
             }
+        }
+        .alert("Reset Saloon?", isPresented: $showResetAlert) {
+            Button("Reset", role: .destructive, action: { game.reset() })
+            Button("Cancel", role: .cancel, action: {})
+        } message: {
+            Text("This will erase all progress and start fresh.")
         }
     }
 

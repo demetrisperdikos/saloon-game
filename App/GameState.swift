@@ -280,4 +280,12 @@ final class GameState: ObservableObject {
         }
         return SaloonState()
     }
+    
+    func reset() {
+        state = SaloonState()
+        customers.removeAll()
+        activeEvent = nil
+        message = "Saloon reset!"
+        save()
+    }
 }
