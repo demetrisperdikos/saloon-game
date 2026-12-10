@@ -44,6 +44,9 @@
 ## Not done yet
 - The final ios_build (event stats, day/reputation tick, decor star ribbon) was repeatedly cancelled by newer builds and never completed, so the last TestFlight upload may not include those three small changes. The code is complete and syntax-checked; only the Mac build/upload is pending. Blocked because ios_build keeps getting cancelled — retry once when the build queue is idle.
 
+## Build retry (step 1828)
+- ios_build retried 4 times: cancelled by newer builds, then GitHub 503, then refused as duplicate. The build queue is busy; retry again later when idle.
+
 ## Latest changes (final session)
 - Achievements tab now shows ALL badges including locked ones (allAchievements() in Models.swift) — player can see what's still to earn
 - Upgrades capped at level 5 (bar/kitchen/decor): "Maxed ✓" in ShopView, guard in GameState.upgrade()
