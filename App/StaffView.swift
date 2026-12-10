@@ -28,6 +28,18 @@ struct StaffView: View {
                 }
             }
 
+            // Achievements
+            if !game.state.achievements.isEmpty {
+                VStack(spacing: 8) {
+                    Text("Achievements")
+                        .font(.system(size: 18, weight: .bold, design: .serif))
+                        .foregroundStyle(Color(red: 0.98, green: 0.96, blue: 0.85))
+                    ForEach(game.state.achievements, id: \.self) { title in
+                        AchievementBadge(title: title, unlocked: true)
+                    }
+                }
+            }
+
             // Staff wages
             WoodPanel(title: "Wages", content: {
                 VStack(spacing: 6) {
@@ -64,7 +76,8 @@ struct StaffView: View {
                     .font(.system(size: 12, design: .serif))
                     .foregroundStyle(Color(red: 0.98, green: 0.96, blue: 0.85).opacity(0.75))
                 if member.skill < 5 {
-                    SaloonButton(title: "Train ($\(Int(Double(member.skill) * 15)))", action: { game.train(role: member.role) })
+                    let cost = Int(Double(member.skill) * 15)
+                    SaloonButton(title: "Train ($\(cost))", enabled: game.state.money >= Double(cost), action: { game.train(role: member.role) })
                 }
             }
         }
