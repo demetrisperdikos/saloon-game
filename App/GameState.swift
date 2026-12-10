@@ -152,6 +152,7 @@ final class GameState: ObservableObject {
         let earned = c.order.price + tip
         state.money += earned
         state.totalEarned += earned
+        if state.money > state.bestMoney { state.bestMoney = state.money }
         state.totalServed += 1
         if c.order.isFood {
             state.foodServed += 1

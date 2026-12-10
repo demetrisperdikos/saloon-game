@@ -133,6 +133,7 @@ struct SaloonState: Codable {
     var totalEarned: Double = 0
     var totalLost: Int = 0
     var day: Int = 1
+    var bestMoney: Double = 20   // richest the saloon has ever been
     
     // Achievement tracking
     var drinksServed: Int = 0
