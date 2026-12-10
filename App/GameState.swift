@@ -247,9 +247,15 @@ final class GameState: ObservableObject {
                 message = "Fight! No bartender — reputation dropped."
             }
         case .cardGame:
-            state.money += 10
-            state.cardGamesPlayed += 1
-            message = "Card game in the card room! +$10"
+            if state.hasCardRoom {
+                state.money += 10
+                state.cardGamesPlayed += 1
+                message = "Card game in the card room! +$10"
+            } else {
+                state.money += 4
+                state.cardGamesPlayed += 1
+                message = "Card game at the bar! +$4 (buy the card room for more)"
+            }
         case .sheriff:
             state.sheriffVisits += 1
             let outlaws = customers.filter { $0.type == .outlaw }.count
