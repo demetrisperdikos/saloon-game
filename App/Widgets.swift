@@ -5,7 +5,7 @@ import SwiftUI
 /// Wooden panel background with a rough border.
 struct WoodPanel<Content: View>: View {
     var title: String? = nil
-    @ViewBuilder var content: () -> Content
+    var content: Content
     var body: some View {
         VStack(spacing: 8) {
             if let title {
@@ -13,7 +13,7 @@ struct WoodPanel<Content: View>: View {
                     .font(.system(size: 20, weight: .bold, design: .serif))
                     .foregroundStyle(Color.cream)
             }
-            content()
+            content
         }
         .padding(12)
         .background(
