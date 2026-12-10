@@ -170,3 +170,20 @@ func unlockedAchievements(_ s: SaloonState) -> [String] {
     if s.reputation >= 6 { titles.append("Reputation 6") }
     return titles
 }
+
+/// The next achievement the player is working toward, or nil if all are done.
+func nextAchievementStep(_ s: SaloonState) -> String? {
+    let steps: [(String, Bool)] = [
+        ("Serve 10 customers", s.totalServed >= 10),
+        ("Earn $500", s.totalEarned >= 500),
+        ("Resolve 3 fights", s.fightsResolved >= 3),
+        ("Play 5 card games", s.cardGamesPlayed >= 5),
+        ("Serve 100 customers", s.totalServed >= 100),
+        ("Earn $1000", s.totalEarned >= 1000),
+        ("Survive 30 days", s.day >= 30),
+        ("Earn $2500", s.totalEarned >= 2500),
+        ("Serve 500 customers", s.totalServed >= 500),
+        ("Reach reputation 6", s.reputation >= 6),
+    ]
+    return steps.first(where: { !$0.1 })?.0
+}
