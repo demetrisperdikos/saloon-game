@@ -4,13 +4,13 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-concurrency: { group: testflight, cancel-in-progress: true }
 jobs:
   build:
     # only when the agent says a chunk is ready (ios_build) or someone starts it by hand - not on every save
     if: github.event_name == 'workflow_dispatch' || startsWith(github.event.head_commit.message, 'ios_build:')
     runs-on: macos-15
     timeout-minutes: 40
+    concurrency: { group: testflight-build, cancel-in-progress: false }
     env:
       PROFILE_UUID: dcb044ea-9984-487f-aea4-300719fc35ec
       BUNDLE_ID: com.demetrisperdikos.saloon
@@ -73,6 +73,7 @@ jobs:
     if: github.event_name == 'workflow_dispatch' || startsWith(github.event.head_commit.message, 'ios_build:')
     runs-on: macos-15
     timeout-minutes: 30
+    concurrency: { group: testflight-preview, cancel-in-progress: false }
     steps:
       - uses: actions/checkout@v4
       - name: Xcode 26
