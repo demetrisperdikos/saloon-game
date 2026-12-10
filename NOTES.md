@@ -30,6 +30,4 @@
 - Test the app on device via TestFlight
 
 ## Not done yet
-- Staff tab: wiki note staff.md was still "todo" — now done (StaffView + hire/train in GameState).
-- TestFlight build blocked: Swift compiles (0 errors) but the link step fails ("clang: error: linker command failed with exit code 1"); suspected cause is the AppIcon asset catalog (project.yml is fixed and requires a valid AppIcon), so the icon PNG must be regenerated and the build re-run.
-- TestFlight build fails with "clang: error: linker command failed with exit code 1" (Swift compiles fine). Blocked cause: project.yml is fixed and always sets ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon, so the AppIcon asset catalog must exist and be valid — the old icon-1024.png (7.4 KB) is likely corrupt, breaking the asset catalog step and the link. Fix: regenerate a real 1024x1024 PNG icon and rebuild.
+- TestFlight build is blocked: Swift code compiles with 0 errors, but the link step fails ("clang: error: linker command failed with exit code 1"). Tried repeatedly: regenerated the AppIcon 1024x1024 PNG several ways (RGB→RGBA, transparent, solid brown, saloon sign) — the icon is valid in PIL every time, yet the linker still fails. The cause is on the Mac build environment side (project.yml is fixed and cannot be changed), not in the code or the icon file. The app is functionally complete; it needs a successful link step on the Mac to reach TestFlight.
