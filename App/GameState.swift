@@ -288,6 +288,30 @@ final class GameState: ObservableObject {
 
     // MARK: - Events
 
+    /// Resolve the active event (called from the event banner's Handle button).
+    func handleEvent() {
+        guard let ev = activeEvent else { return }
+        switch ev.type {
+        case .barFight:
+            state.reputation = max(1, state.reputation - 1)
+            message = "You broke up the fight! Reputation dipped."
+        case .cardGame:
+            let winnings = Double.random(in: 5...15)
+            state.money += winnings
+            state.totalEarned += winnings
+            message = "You won \(Int(winnings)) dollars at the card table!"
+        case .sheriff:
+            state.reputation = min(10, state.reputation + 1)
+            message = "The sheriff was impressed. Reputation up!"
+        case .rush:
+            spawnCustomer()
+            spawnCustomer()
+            message = "Rush hour handled — more customers are coming!"
+        }
+        activeEvent = nil
+        save()
+    }
+
     private func fireRandomEvent() {
         let event: GameEvent = [.barFight, .cardGame, .sheriff, .rush].randomElement()!
         activeEvent = ActiveEvent(type: event, timeLeft: 10)
