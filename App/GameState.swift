@@ -41,6 +41,11 @@ final class GameState: ObservableObject {
         timer = Timer.scheduledTimer(withTimeInterval: 0.5, repeats: true) { [weak self] _ in
             self?.tick()
         }
+        // Auto-save every 15 seconds so progress survives a force-quit.
+        Timer.scheduledTimer(withTimeInterval: 15, repeats: true) { [weak self] _ in
+            guard let self = self else { return }
+            self.save()
+        }
     }
 
     private func tick() {
