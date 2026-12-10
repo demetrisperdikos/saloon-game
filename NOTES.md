@@ -31,6 +31,7 @@
 - Achievements: derived from stats (drinks/food/fights/card games/sheriffs/rushes + money milestones); unlocked titles shown in StaffView; announcements in serveCustomer
 - Milestones set + lastAchievement persisted to UserDefaults (array/string keys) so they survive relaunch
 - Train button gated by money
+- Reset button now clears milestones and lastAchievement (fresh start)
 - BUILD OK — uploaded to TestFlight
 
 ## Next Steps
