@@ -1,4 +1,4 @@
-status: todo
+status: done
 
 # Staff & hiring
 StaffView.swift: list of roles (bartender, cook, piano player) with hire cost + daily wage.
