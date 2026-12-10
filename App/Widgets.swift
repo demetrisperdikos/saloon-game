@@ -13,7 +13,7 @@ struct WoodPanel<Content: View>: View {
                     .font(.system(size: 20, weight: .bold, design: .serif))
                     .foregroundStyle(Color.cream)
             }
-            content
+            content()
         }
         .padding(12)
         .background(
