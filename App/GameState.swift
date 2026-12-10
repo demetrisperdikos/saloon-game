@@ -129,6 +129,11 @@ final class GameState: ObservableObject {
         }
     }
 
+    /// Decor bonus: higher decor level means customers are more patient.
+    private func decorPatienceBonus() -> Double {
+        return Double(state.decorLevel) * 2.0
+    }
+
     func serveCustomer(id: UUID) {
         guard let idx = customers.firstIndex(where: { $0.id == id && !$0.served }) else { return }
         let c = customers[idx]

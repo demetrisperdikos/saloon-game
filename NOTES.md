@@ -33,3 +33,8 @@
 - All Swift code compiles successfully (0 errors)
 - App saves progress automatically to UserDefaults
 - Game loop runs on 0.5s timer for customer spawning, patience decay, and event firing
+- Customer struct now has maxPatience field for accurate patience bar display
+- Piano player provides patience bonus (skill × 5 seconds) and tip bonus (skill × 10%)
+- Staff wages paid every 30 seconds (one "day"), staff gain experience over time
+- Events: bar fight (bartender breaks it up or reputation drops), card game (+$10), sheriff visit (outlaws cost $8 fine), rush hour (extra customers)
+- Shop upgrades: bar, kitchen, decor (level-based costs), card room ($80), guest rooms (increases max customers)
