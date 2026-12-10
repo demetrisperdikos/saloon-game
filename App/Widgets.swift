@@ -213,6 +213,12 @@ struct StaffArt: View {
                     .frame(width: 42, height: 5)
             }
             .offset(y: -24)
+            // eyes
+            HStack(spacing: 7) {
+                Circle().fill(Color.black).frame(width: 5, height: 5)
+                Circle().fill(Color.black).frame(width: 5, height: 5)
+            }
+            .offset(y: -7)
         }
         .frame(height: 52)
     }
