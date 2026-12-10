@@ -84,6 +84,13 @@ final class GameState: ObservableObject {
             message = "Staff served \(servedThisTick) customer\(servedThisTick > 1 ? "s" : "")!"
         }
 
+        // Staff mood recovery: idle staff regain mood slowly
+        for i in state.staff.indices {
+            if state.staff[i].mood < 1.0 && Double.random(in: 0...1) < 0.1 {
+                state.staff[i].mood = min(1.0, state.staff[i].mood + 0.01)
+            }
+        }
+
         // Event cooldown
         eventCooldown -= 0.5
         if eventCooldown <= 0 {
