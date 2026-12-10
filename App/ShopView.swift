@@ -35,6 +35,21 @@ struct ShopView: View {
                 }
             })
 
+            // Decor preview
+            WoodPanel(title: "Saloon Decor", content: {
+                VStack(spacing: 6) {
+                    Text("Decor level \(game.state.decorLevel) adds tips and patience.")
+                        .font(.system(size: 12, design: .serif))
+                        .foregroundStyle(Color(red: 0.98, green: 0.96, blue: 0.85).opacity(0.6))
+                    Text("Bar level \(game.state.barLevel) speeds up drink service.")
+                        .font(.system(size: 12, design: .serif))
+                        .foregroundStyle(Color(red: 0.98, green: 0.96, blue: 0.85).opacity(0.6))
+                    Text("Kitchen level \(game.state.kitchenLevel) speeds up food service.")
+                        .font(.system(size: 12, design: .serif))
+                        .foregroundStyle(Color(red: 0.98, green: 0.96, blue: 0.85).opacity(0.6))
+                }
+            })
+
             // Menu preview
             WoodPanel(title: "Menu (unlocked recipes)") {
                 VStack(spacing: 4) {
