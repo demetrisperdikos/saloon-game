@@ -54,13 +54,13 @@ final class GameState: ObservableObject {
         // Remove impatient customers
         customers.removeAll { $0.patience <= 0 && !$0.served }
 
-        // Auto-serve customers (staff speed)
+        // Staff serve customers on their own (bartender for drinks, cook for food).
+        // With no staff, the player taps customers to serve them.
         for i in customers.indices {
-            if !customers[i].served && customers[i].patience > 0 {
-                let speed = serviceSpeed(for: customers[i].order.isFood)
-                if Double.random(in: 0...1) < speed {
-                    serveCustomer(id: customers[i].id)
-                }
+            guard !customers[i].served, customers[i].patience > 0 else { continue }
+            let speed = serviceSpeed(for: customers[i].order.isFood)
+            if speed > 0 && Double.random(in: 0...1) < speed {
+                serveCustomer(id: customers[i].id)
             }
         }
 
@@ -111,16 +111,16 @@ final class GameState: ObservableObject {
 
     // MARK: - Serve
 
+    /// Chance per tick that a staff member handles this order. 0 when the role is
+    /// not hired, so the player must tap to serve.
     private func serviceSpeed(for food: Bool) -> Double {
-        var base = 0.15
         if food {
-            base += Double(state.kitchenLevel) * 0.05
-            if let cook = staff(with: .cook) { base += cook.serviceSpeed }
+            guard let cook = staff(with: .cook) else { return 0 }
+            return min(0.1 + Double(state.kitchenLevel) * 0.05 + cook.serviceSpeed, 0.6)
         } else {
-            base += Double(state.barLevel) * 0.05
-            if let bartender = staff(with: .bartender) { base += bartender.serviceSpeed }
+            guard let bartender = staff(with: .bartender) else { return 0 }
+            return min(0.1 + Double(state.barLevel) * 0.05 + bartender.serviceSpeed, 0.6)
         }
-        return min(base, 0.6)
     }
 
     func serveCustomer(id: UUID) {
