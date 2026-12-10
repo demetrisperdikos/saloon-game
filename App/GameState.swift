@@ -111,7 +111,7 @@ final class GameState: ObservableObject {
         }
         let menu = MenuItem.all.filter { $0.unlockLevel <= state.reputation }
         let order = menu.randomElement() ?? MenuItem.all[0]
-        let patience = type.patience + pianoPatience()
+        let patience = type.patience + pianoPatience() + decorPatienceBonus()
         customers.append(Customer(type: type, order: order, patience: patience))
     }
 
