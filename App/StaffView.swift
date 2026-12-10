@@ -28,13 +28,14 @@ struct StaffView: View {
                 }
             }
 
-            // Achievements
-            if !game.state.achievements.isEmpty {
+            // Achievements (unlocked ones shown here)
+            let unlockedTitles = unlockedAchievements(game.state)
+            if !unlockedTitles.isEmpty {
                 VStack(spacing: 8) {
                     Text("Achievements")
                         .font(.system(size: 18, weight: .bold, design: .serif))
                         .foregroundStyle(Color(red: 0.98, green: 0.96, blue: 0.85))
-                    ForEach(game.state.achievements, id: \.self) { title in
+                    ForEach(unlockedTitles, id: \.self) { title in
                         AchievementBadge(title: title, unlocked: true)
                     }
                 }
