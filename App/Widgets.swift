@@ -210,7 +210,7 @@ struct DecorItem: View {
                     .foregroundStyle(Color(red: 0.98, green: 0.96, blue: 0.85))
                 // A little ribbon of stars showing how fancy the room is
                 HStack(spacing: 2) {
-                    ForEach(0..<max(1, level), id: \.self) { _ in
+                    ForEach(Array(0..<max(1, level)), id: \.self) { _ in
                         Text("⭐").font(.system(size: 8))
                     }
                 }
