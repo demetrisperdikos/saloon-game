@@ -56,7 +56,7 @@ struct SaloonView: View {
                 .font(.system(size: 18, weight: .bold, design: .serif))
                 .foregroundStyle(Color(red: 0.98, green: 0.96, blue: 0.85))
             Spacer()
-            SaloonButton(title: "Handle", action: { game.resolveEvent() })
+            SaloonButton(title: "Handle", action: { game.handleEvent() })
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 8)
