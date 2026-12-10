@@ -75,6 +75,19 @@ struct SaloonScene: View {
 
                 // --- entrance doors, tucked into the bottom corner ---
                 SaloonDoors().offset(x: -w * 0.30, y: h * 0.30)
+
+                // --- guest rooms: beds peeking from the right wall ---
+                if game.state.guestRooms > 0 {
+                    VStack(spacing: 6) {
+                        ForEach(0..<min(game.state.guestRooms, 3), id: \.self) { _ in
+                            GuestBed()
+                        }
+                        Text("Guest Rooms ×\(game.state.guestRooms)")
+                            .font(.system(size: 10, weight: .semibold, design: .serif))
+                            .foregroundStyle(Palette.cream)
+                    }
+                    .offset(x: w * 0.30, y: -h * 0.05)
+                }
             }
             .frame(width: w, height: h)
         }

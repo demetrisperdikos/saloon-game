@@ -326,6 +326,30 @@ struct StaffCharacter: View {
     }
 }
 
+// MARK: - Guest bed (guest rooms upgrade)
+
+struct GuestBed: View {
+    var body: some View {
+        VStack(spacing: 0) {
+            // pillow
+            RoundedRectangle(cornerRadius: 4).fill(Palette.cream).frame(width: 18, height: 8)
+                .overlay(RoundedRectangle(cornerRadius: 4).stroke(Palette.ink.opacity(0.4), lineWidth: 1))
+            // mattress with blanket
+            ZStack(alignment: .bottom) {
+                Palette.woodLight
+                Rectangle().fill(Palette.red.opacity(0.8)).frame(height: 10)
+            }
+            .frame(width: 44, height: 16)
+            .overlay(Rectangle().stroke(Palette.ink.opacity(0.5), lineWidth: 1))
+            // legs
+            HStack(spacing: 30) {
+                Rectangle().fill(Palette.woodDark).frame(width: 4, height: 6)
+                Rectangle().fill(Palette.woodDark).frame(width: 4, height: 6)
+            }
+        }
+    }
+}
+
 // MARK: - Order bubble above a customer
 
 struct OrderBubble: View {
