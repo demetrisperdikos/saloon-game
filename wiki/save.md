@@ -1,4 +1,4 @@
-status: todo
+status: building
 
 # Save progress
 GameState.swift encodes SaloonState to JSON in UserDefaults ("saloon.save").

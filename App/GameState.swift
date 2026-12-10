@@ -269,6 +269,7 @@ final class GameState: ObservableObject {
     func save() {
         if let data = try? JSONEncoder().encode(state) {
             UserDefaults.standard.set(data, forKey: GameState.saveKey)
+            UserDefaults.standard.synchronize()
         }
     }
 
