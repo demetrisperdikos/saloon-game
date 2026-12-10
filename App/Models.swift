@@ -78,7 +78,7 @@ enum StaffRole: String, Codable, CaseIterable {
 }
 
 struct StaffMember: Identifiable, Codable {
-    let id: String
+    let id: UUID
     var role: StaffRole
     var skill: Int   // 1...5
     var daysWorked: Int = 0
