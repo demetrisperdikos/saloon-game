@@ -51,8 +51,14 @@ final class GameState: ObservableObject {
                 customers[i].patience -= 0.5
             }
         }
-        // Remove impatient customers
-        customers.removeAll { $0.patience <= 0 && !$0.served }
+        // Remove impatient customers (they storm out — reputation suffers)
+        let leaving = customers.filter { $0.patience <= 0 && !$0.served }
+        if !leaving.isEmpty {
+            customers.removeAll { $0.patience <= 0 && !$0.served }
+            state.totalLost += leaving.count
+            state.reputation = max(1, state.reputation - 1)
+            message = "A customer stormed out! Reputation dropped."
+        }
 
         // Staff serve customers on their own (bartender for drinks, cook for food).
         // With no staff, the player taps customers to serve them.

@@ -123,4 +123,6 @@ struct SaloonState: Codable {
     var guestRooms: Int = 0
     var totalServed: Int = 0
     var totalEarned: Double = 0
+    var totalLost: Int = 0
+    var day: Int = 1
 }
