@@ -10,7 +10,7 @@ struct ShopView: View {
                 .foregroundStyle(Color.cream)
 
             // Upgrades
-            WoodPanel(title: "Upgrades") {
+            WoodPanel(title: "Upgrades", content: {
                 VStack(spacing: 8) {
                     upgradeRow("Bar", level: game.state.barLevel, cost: Double(game.state.barLevel) * 25) { game.upgrade(kind: "bar") }
                     upgradeRow("Kitchen", level: game.state.kitchenLevel, cost: Double(game.state.kitchenLevel) * 30) { game.upgrade(kind: "kitchen") }
@@ -19,7 +19,7 @@ struct ShopView: View {
             }
 
             // Rooms
-            WoodPanel(title: "Rooms") {
+            WoodPanel(title: "Rooms", content: {
                 VStack(spacing: 8) {
                     if !game.state.hasCardRoom {
                         SaloonButton(title: "Card Room ($80)", enabled: game.state.money >= 80, action: { game.upgrade(kind: "cardRoom") })
