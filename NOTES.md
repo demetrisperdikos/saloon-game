@@ -35,8 +35,11 @@
 - Achievements tab now renders ALL titles from unlockedAchievements() (was a hardcoded subset missing the money/day milestones) — single source of truth, no drift
 - BUILD OK — uploaded to TestFlight
 
+## Not done yet
+- The event banner's "Handle" button was calling `game.resolveEvent()`, which does not exist in GameState — blocked until `handleEvent()` is added and wired.
+
 ## Next Steps
-- None. App is complete: all six requirements delivered, last build uploaded to TestFlight.
+- Add `handleEvent()` to GameState and wire it to the event banner's Handle button in SaloonView.
 
 ## Latest changes (final session)
 - Achievements tab now shows ALL badges including locked ones (allAchievements() in Models.swift) — player can see what's still to earn
