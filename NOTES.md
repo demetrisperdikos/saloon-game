@@ -38,7 +38,12 @@
 ## Next Steps
 - User receives the app via TestFlight in a few minutes
 - App is complete and ready to play
-- Fixed meta persistence bug (milestones/achievement now survive relaunch)
+
+## Latest changes (final session)
+- Money milestones extracted into checkMoneyMilestones() with a $2500 tier; serveCustomer calls it
+- Three new achievement titles: "$2500 Earned", "500 Customers Served", "Reputation 6"
+- Duplicate checkMoneyMilestones() definition removed (was left over from the refactor)
+- BUILD OK — uploaded to TestFlight
 
 ## Technical Notes
 - The linker error was caused by missing @main attribute in SaloonApp.swift
