@@ -173,10 +173,24 @@ final class GameState: ObservableObject {
         staff(with: .piano)?.serviceSpeed ?? 0
     }
 
+    // MARK: - Wages
+
+    /// Staff wages are paid every 30 seconds of real time (one "day").
+    private var wageTimer: Double = 30
+
+    private func payWages() {
+        let total = state.staff.reduce(0) { $0 + $1.role.wage }
+        guard total > 0 else { return }
+        state.money -= total
+        message = "Paid staff wages: $\(Int(total))"
+        save()
+    }
+
     // MARK: - Events
 
     private func fireRandomEvent() {
-        let types: [GameEvent] = [.barFight, .cardGame, .sheriff, .rush]
+        var types: [GameEvent] = [.barFight, .sheriff, .rush]
+        if state.hasCardRoom { types.append(.cardGame) }
         let type = types.randomElement()!
         activeEvent = ActiveEvent(type: type, timeLeft: 10)
         message = type.rawValue
@@ -194,12 +208,8 @@ final class GameState: ObservableObject {
                 message = "Fight! No bartender — reputation dropped."
             }
         case .cardGame:
-            if state.hasCardRoom {
-                state.money += 10
-                message = "Card game! +$10"
-            } else {
-                message = "No card room — players left."
-            }
+            state.money += 10
+            message = "Card game in the card room! +$10"
         case .sheriff:
             let outlaws = customers.filter { $0.type == .outlaw }.count
             if outlaws == 0 {
