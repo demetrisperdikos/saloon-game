@@ -49,6 +49,14 @@ final class GameState: ObservableObject {
         for i in customers.indices {
             if !customers[i].served {
                 customers[i].patience -= 0.5
+                // Staff mood drops when busy serving customers
+                if Double.random(in: 0...1) < 0.15 {
+                    if let cook = staff(with: .cook), customers[i].order.isFood {
+                        state.staff[state.staff.firstIndex { $0.id == cook.id }!].mood = max(0.5, state.staff[state.staff.firstIndex { $0.id == cook.id }!].mood - 0.02)
+                    } else if let bartender = staff(with: .bartender), !customers[i].order.isFood {
+                        state.staff[state.staff.firstIndex { $0.id == bartender.id }!].mood = max(0.5, state.staff[state.staff.firstIndex { $0.id == bartender.id }!].mood - 0.02)
+                    }
+                }
             }
         }
         // Remove impatient customers (they storm out — reputation suffers)
