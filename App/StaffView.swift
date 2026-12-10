@@ -33,7 +33,7 @@ struct StaffView: View {
     }
 
     private func staffRow(_ member: StaffMember) -> some View {
-        WoodPanel(title: member.role.rawValue) {
+        WoodPanel(title: member.role.rawValue, content: {
             VStack(spacing: 6) {
                 Text("Skill: \(member.skill)/5")
                     .font(.system(size: 14, design: .serif))
