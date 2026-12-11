@@ -34,7 +34,7 @@ struct SaloonView: View {
 
             // The 3D saloon room (SceneKit, real .usdz model) - the big main part
             SaloonScene3D(game: game)
-                .frame(height: 600)
+                .frame(height: 650)
                 .padding(.horizontal, 8)
 
             // Customers at the bar: tap to serve them
