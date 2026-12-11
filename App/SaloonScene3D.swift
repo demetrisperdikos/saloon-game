@@ -63,19 +63,19 @@ struct SceneKitView: UIViewRepresentable {
             }
         }
 
-        // Warm saloon lighting tuned to avoid washed-out appearance
+        // Warm but not washed-out saloon lighting: gentle ambient + one warm lamp
         let ambient = SCNLight()
         ambient.type = .ambient
-        ambient.intensity = 300
-        ambient.color = UIColor(red: 1.0, green: 0.85, blue: 0.65, alpha: 1)
+        ambient.intensity = 140
+        ambient.color = UIColor(red: 0.95, green: 0.90, blue: 0.82, alpha: 1)
         let ambientNode = SCNNode()
         ambientNode.light = ambient
         scene.rootNode.addChildNode(ambientNode)
 
         let lamp = SCNLight()
         lamp.type = .omni
-        lamp.intensity = 500
-        lamp.color = UIColor(red: 1.0, green: 0.70, blue: 0.40, alpha: 1)
+        lamp.intensity = 350
+        lamp.color = UIColor(red: 1.0, green: 0.82, blue: 0.60, alpha: 1)
         let lampNode = SCNNode()
         lampNode.light = lamp
         lampNode.position = SCNVector3(0, 2.6, 0.5)
