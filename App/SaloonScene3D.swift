@@ -82,6 +82,13 @@ struct SceneKitView: UIViewRepresentable {
         camera.look(at: SCNVector3(0, 1, 0))
         scene.rootNode.addChildNode(camera)
 
+        // Add a ceiling to fill the black void at the top
+        let ceiling = SCNNode(geometry: SCNPlane(width: 14, height: 12))
+        ceiling.geometry?.firstMaterial?.diffuse.contents = UIColor(red: 0.35, green: 0.22, blue: 0.12, alpha: 1)
+        ceiling.eulerAngles.x = .pi / 2   // face down
+        ceiling.position = SCNVector3(0, 3.5, 0)
+        scene.rootNode.addChildNode(ceiling)
+
         view.scene = scene
         context.coordinator.cameraNode = camera
         syncCustomers(view: view, game: game, coordinator: context.coordinator)
