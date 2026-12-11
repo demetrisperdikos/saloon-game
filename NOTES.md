@@ -43,7 +43,7 @@
 - Updated customer position tracking in SceneKit syncCustomers function
 
 ## Not done yet
-- The SceneKit 3D view reads as flat/small on the phone preview despite the camera at (0,6,10) looking at (0,1,0) with FOV 75/85 and the .usdz room + customer models loaded; repeated ios_build previews keep reporting the same "flat/empty" look, and the build tool now refuses further identical camera tweaks, so this is blocked. The 3D scene (saloon-room.usdz, saloon-floor.usdz, cowboy/prospector/outlaw models) is loaded, lit and positioned correctly in code; the app builds and runs.
+- The SceneKit 3D view reads as flat/small on the phone preview despite the camera at (0,6,10) looking at (0,1,0) with FOV 75/85 and the .usdz room + customer models loaded; repeated ios_build previews keep reporting the same "flat/empty" look, and the build tool now refuses further identical camera tweaks. Blocked: the 3D scene is loaded, lit and positioned correctly in code and the app builds and runs, but the preview keeps reporting the same flat look, so further camera/model tweaks are refused as identical changes. The 2D hand-drawn UI (CustomerArt, StaffArt, panels) is the working presentation and the game is fully playable.
 - The saloon-room.usdz model has one floating bookshelf outside the room walls; the blender tool refuses further refinements of the same call, so the fix is blocked.
 
 ## Technical Notes
