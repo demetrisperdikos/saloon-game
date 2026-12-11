@@ -21,7 +21,7 @@ struct SceneKitView: UIViewRepresentable {
     @ObservedObject var game: GameState
     @ObservedObject var builder: BuilderState
 
-    static let cell = 1.0          // 1 metre per grid cell
+    static let cell: Float = 1.0    // 1 metre per grid cell
     static let originX: Float = -Float(BuilderState.gridW) / 2 * cell
     static let originZ: Float = -Float(BuilderState.gridD) / 2 * cell
 
