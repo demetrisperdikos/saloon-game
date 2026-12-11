@@ -26,10 +26,14 @@ struct SceneKitView: UIViewRepresentable {
 
         let scene = SCNScene()
 
-        // Load the saloon room model built in Blender
+        // Load the saloon room model built in Blender.
+        // A USDZ scene's root node cannot be added to another scene, so we
+        // copy its children instead.
         if let url = Bundle.main.url(forResource: "saloon-room", withExtension: "usdz"),
            let roomScene = try? SCNScene(url: url) {
-            scene.rootNode.addChildNode(roomScene.rootNode)
+            for child in roomScene.rootNode.children {
+                scene.rootNode.addChildNode(child)
+            }
         } else {
             // Fallback floor so the screen is never blank
             let floor = SCNNode(geometry: SCNPlane(width: 10, height: 8))
