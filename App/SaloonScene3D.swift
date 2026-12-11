@@ -38,10 +38,13 @@ struct SceneKitView: UIViewRepresentable {
             scene.rootNode.addChildNode(floor)
         }
         
-        // Add a visible floor plane so the room doesn't look empty
-        let floorPlane = SCNNode(geometry: SCNPlane(width: 12, height: 10))
-        floorPlane.geometry?.firstMaterial?.diffuse.contents = UIColor(red: 0.55, green: 0.35, blue: 0.20, alpha: 1)
-        floorPlane.position = SCNVector3(0, 0, 0)
+        // Add a visible floor plane so the room doesn't look empty.
+        // SCNPlane is vertical by default - rotate it flat and put it just
+        // below the model's floor to avoid z-fighting.
+        let floorPlane = SCNNode(geometry: SCNPlane(width: 14, height: 12))
+        floorPlane.geometry?.firstMaterial?.diffuse.contents = UIColor(red: 0.45, green: 0.28, blue: 0.16, alpha: 1)
+        floorPlane.eulerAngles.x = -.pi / 2   // lay it flat
+        floorPlane.position = SCNVector3(0, -0.02, 0)
         scene.rootNode.addChildNode(floorPlane)
 
         // Load the wooden floor model on top so the floor is not black
