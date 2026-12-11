@@ -119,17 +119,17 @@ struct SceneKitView: UIViewRepresentable {
             if coordinator.customerNodes[customer.id.uuidString] == nil {
                 let node = customerNode(customer)
                 if let node = node {
-                    let x = Float(-3.0 + Double(index) * 1.2)
+                    // Room is 8m wide, so customers should be within x=-3 to x=3
+                    // 6 customers, 1m apart: x = -2.5, -1.5, -0.5, 0.5, 1.5, 2.5
+                    let x = Float(-2.5 + Double(index) * 1.0)
                     node.position = SCNVector3(x, 0, barY)
                     node.eulerAngles.y = Float.pi   // face the bar
-                    // Scale customers to be more visible
-                    node.scale = SCNVector3(1.2, 1.2, 1.2)
                     scene.rootNode.addChildNode(node)
                     coordinator.customerNodes[customer.id.uuidString] = node
                 }
             } else if let existing = coordinator.customerNodes[customer.id.uuidString] {
                 // Update position if customer moved
-                let x = Float(-3.0 + Double(index) * 1.2)
+                let x = Float(-2.5 + Double(index) * 1.0)
                 existing.position = SCNVector3(x, 0, barY)
             }
         }
