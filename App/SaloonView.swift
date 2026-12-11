@@ -3,6 +3,7 @@ import SwiftUI
 /// The saloon tab: header stats, event banner, and the drawn Tavern-Master-style room.
 struct SaloonView: View {
     @ObservedObject var game: GameState
+    @ObservedObject var builder: BuilderState
 
     var body: some View {
         VStack(spacing: 8) {
@@ -33,7 +34,7 @@ struct SaloonView: View {
             }
 
             // The 3D saloon room (SceneKit, real .usdz model) - fills the screen
-            SaloonScene3D(game: game)
+            SaloonScene3D(game: game, builder: builder)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .padding(.horizontal, 0)
 

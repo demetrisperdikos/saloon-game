@@ -2,116 +2,149 @@ import SwiftUI
 import SceneKit
 
 /// The main game screen: a real 3D saloon rendered with SceneKit.
-/// Loads App/Models/saloon-room.usdz (built with Blender), the wooden floor,
-/// and a 3D model for every customer standing at the bar. The player can
-/// orbit around the room.
+/// The player builds their own saloon on an empty desert plot: tap a cell
+/// to place the selected piece (floor, wall, bar, piano, ...), drag to orbit,
+/// pinch to zoom. Customers walk in once there is a bar.
 struct SaloonScene3D: View {
     @ObservedObject var game: GameState
+    @ObservedObject var builder: BuilderState
 
     var body: some View {
-        SceneKitView(game: game)
+        SceneKitView(game: game, builder: builder)
             .background(Palette.woodDark)
             .clipShape(RoundedRectangle(cornerRadius: 10))
     }
 }
 
-/// UIViewRepresentable wrapping an SCNView with the saloon room model.
+/// UIViewRepresentable wrapping an SCNView with the buildable plot.
 struct SceneKitView: UIViewRepresentable {
     @ObservedObject var game: GameState
+    @ObservedObject var builder: BuilderState
+
+    static let cell = 1.0          // 1 metre per grid cell
+    static let originX: Float = -Float(BuilderState.gridW) / 2 * cell
+    static let originZ: Float = -Float(BuilderState.gridD) / 2 * cell
 
     func makeUIView(context: Context) -> SCNView {
         let view = SCNView()
         view.backgroundColor = UIColor(red: 0.16, green: 0.10, blue: 0.06, alpha: 1)
-        view.allowsCameraControl = true          // drag to orbit, pinch to zoom
+        view.allowsCameraControl = true
         view.autoenablesDefaultLighting = false
 
-        var scene = SCNScene()
+        let scene = SCNScene()
 
-        // Load the saloon room model built in Blender (walls, bar, piano,
-        // tables, stools, shelves, lamps).
-        if let url = Bundle.main.url(forResource: "saloon-room", withExtension: "usdz"),
-           let roomScene = try? SCNScene(url: url) {
-            scene = roomScene
+        // Desert ground under the plot
+        if let url = Bundle.main.url(forResource: "plot-ground", withExtension: "usdz"),
+           let ground = try? SCNScene(url: url) {
+            scene.rootNode.addChildNode(ground.rootNode)
         } else {
-            let floor = SCNNode(geometry: SCNPlane(width: 10, height: 8))
-            floor.geometry?.firstMaterial?.diffuse.contents = UIColor(red: 0.66, green: 0.47, blue: 0.30, alpha: 1)
-            scene.rootNode.addChildNode(floor)
-        }
-        
-        // Add a visible floor plane so the room doesn't look empty.
-        // SCNPlane is vertical by default - rotate it flat and put it just
-        // below the model's floor to avoid z-fighting.
-        let floorPlane = SCNNode(geometry: SCNPlane(width: 14, height: 12))
-        floorPlane.geometry?.firstMaterial?.diffuse.contents = UIColor(red: 0.45, green: 0.28, blue: 0.16, alpha: 1)
-        floorPlane.eulerAngles.x = -.pi / 2   // lay it flat
-        floorPlane.position = SCNVector3(0, -0.02, 0)
-        scene.rootNode.addChildNode(floorPlane)
-
-        // Load the wooden floor model on top so the floor is not black
-        if let floorUrl = Bundle.main.url(forResource: "saloon-floor", withExtension: "usdz"),
-           let floorScene = try? SCNScene(url: floorUrl) {
-            for child in floorScene.rootNode.childNodes {
-                scene.rootNode.addChildNode(child)
-            }
+            let ground = SCNNode(geometry: SCNPlane(width: 20, height: 20))
+            ground.geometry?.firstMaterial?.diffuse.contents = UIColor(red: 0.72, green: 0.60, blue: 0.42, alpha: 1)
+            ground.eulerAngles.x = -.pi / 2
+            scene.rootNode.addChildNode(ground)
         }
 
-        // Load the back wall with shelves and bottles
-        if let wallUrl = Bundle.main.url(forResource: "saloon-wall-back", withExtension: "usdz"),
-           let wallScene = try? SCNScene(url: wallUrl) {
-            for child in wallScene.rootNode.childNodes {
-                scene.rootNode.addChildNode(child)
-            }
+        // Grid helper lines so the player sees the cells
+        let gridNode = SCNNode()
+        for i in 0...BuilderState.gridW {
+            let line = SCNNode(geometry: SCNBox(width: 0.02, height: 0.02, length: CGFloat(BuilderState.gridD) * cell))
+            line.geometry?.firstMaterial?.diffuse.contents = UIColor(red: 0.9, green: 0.8, blue: 0.6, alpha: 0.5)
+            line.position = SCNVector3(originX + Float(i) * cell, 0.01, 0)
+            gridNode.addChildNode(line)
         }
+        for j in 0...BuilderState.gridD {
+            let line = SCNNode(geometry: SCNBox(width: CGFloat(BuilderState.gridW) * cell, height: 0.02, length: 0.02))
+            line.geometry?.firstMaterial?.diffuse.contents = UIColor(red: 0.9, green: 0.8, blue: 0.6, alpha: 0.5)
+            line.position = SCNVector3(0, 0.01, originZ + Float(j) * cell)
+            gridNode.addChildNode(line)
+        }
+        scene.rootNode.addChildNode(gridNode)
 
-        // Warm but not washed-out saloon lighting: gentle ambient + one warm lamp
+        // Lighting: warm sunset over the desert
         let ambient = SCNLight()
         ambient.type = .ambient
-        ambient.intensity = 140
-        ambient.color = UIColor(red: 0.95, green: 0.90, blue: 0.82, alpha: 1)
+        ambient.intensity = 200
+        ambient.color = UIColor(red: 0.95, green: 0.88, blue: 0.78, alpha: 1)
         let ambientNode = SCNNode()
         ambientNode.light = ambient
         scene.rootNode.addChildNode(ambientNode)
 
-        let lamp = SCNLight()
-        lamp.type = .omni
-        lamp.intensity = 350
-        lamp.color = UIColor(red: 1.0, green: 0.82, blue: 0.60, alpha: 1)
-        let lampNode = SCNNode()
-        lampNode.light = lamp
-        lampNode.position = SCNVector3(0, 2.6, 0.5)
-        scene.rootNode.addChildNode(lampNode)
+        let sun = SCNLight()
+        sun.type = .directional
+        sun.intensity = 500
+        sun.color = UIColor(red: 1.0, green: 0.85, blue: 0.65, alpha: 1)
+        let sunNode = SCNNode()
+        sunNode.light = sun
+        sunNode.eulerAngles = SCNVector3(-Float.pi / 4, Float.pi / 5, 0)
+        scene.rootNode.addChildNode(sunNode)
 
-        // Camera positioned to see the whole room clearly - back and higher to see everything
+        // Camera: angled view of the whole plot
         let camera = SCNNode()
         let cam = SCNCamera()
-        cam.fieldOfView = 75
+        cam.fieldOfView = 60
         camera.camera = cam
-        camera.position = SCNVector3(0, 6, 10)
-        camera.look(at: SCNVector3(0, 1, 0))
+        camera.position = SCNVector3(0, 8, 10)
+        camera.look(at: SCNVector3(0, 0, 0))
         scene.rootNode.addChildNode(camera)
 
-        // Add a ceiling to fill the black void at the top
-        let ceiling = SCNNode(geometry: SCNPlane(width: 14, height: 12))
-        ceiling.geometry?.firstMaterial?.diffuse.contents = UIColor(red: 0.35, green: 0.22, blue: 0.12, alpha: 1)
-        ceiling.eulerAngles.x = .pi / 2   // face down
-        ceiling.position = SCNVector3(0, 3.5, 0)
-        scene.rootNode.addChildNode(ceiling)
-
         view.scene = scene
+        context.coordinator.scene = scene
+        context.coordinator.gridNode = gridNode
         context.coordinator.cameraNode = camera
+
+        // Tap to place pieces
+        let tap = UITapGestureRecognizer(target: context.coordinator, action: #selector(Coordinator.handleTap(_:)))
+        view.addGestureRecognizer(tap)
+        context.coordinator.view = view
+
+        syncPieces(view: view, builder: builder)
         syncCustomers(view: view, game: game, coordinator: context.coordinator)
         return view
     }
 
     func updateUIView(_ uiView: SCNView, context: Context) {
+        syncPieces(view: uiView, builder: builder)
         syncCustomers(view: uiView, game: game, coordinator: context.coordinator)
+    }
+
+    /// Rebuild the piece nodes from the builder state.
+    func syncPieces(view: SCNView, builder: BuilderState) {
+        guard let scene = view.scene, let coordinator = context.coordinator else { return }
+        // Remove old piece nodes
+        for node in coordinator.pieceNodes { node.removeFromParentNode() }
+        coordinator.pieceNodes.removeAll()
+
+        for piece in builder.pieces {
+            guard let url = Bundle.main.url(forResource: modelFor(piece.kind), withExtension: "usdz"),
+                  let modelScene = try? SCNScene(url: url) else { continue }
+            let node = SCNNode()
+            for child in modelScene.rootNode.childNodes {
+                node.addChildNode(child)
+            }
+            let x = originX + (Float(piece.gx) + 0.5) * cell
+            let z = originZ + (Float(piece.gz) + 0.5) * cell
+            let stack = builder.stackCount(gx: piece.gx, gz: piece.gz)
+            var y: Float = 0
+            if piece.kind == "floor" { y = 0 }
+            else if piece.kind == "wall" || piece.kind == "door" || piece.kind == "window" {
+                // walls stack upward
+                y = Float(max(0, stack - 1)) * 1.2
+            }
+            node.position = SCNVector3(x, y, z)
+            node.eulerAngles.y = Float(piece.turn) * .pi / 180
+            scene.rootNode.addChildNode(node)
+            coordinator.pieceNodes.append(node)
+        }
+    }
+
+    func modelFor(_ kind: String) -> String {
+        buildCatalog.first { $0.kind == kind }?.model ?? kind
     }
 
     /// Add a 3D model node for every customer, remove nodes for customers
     /// that have left. Customers stand along the bar facing it.
     func syncCustomers(view: SCNView, game: GameState, coordinator: Coordinator) {
         guard let scene = view.scene else { return }
-        let barY: Float = 1.6          // in front of the bar counter
         var liveIDs = Set<String>()
 
         for (index, customer) in game.customers.prefix(6).enumerated() {
@@ -119,22 +152,18 @@ struct SceneKitView: UIViewRepresentable {
             if coordinator.customerNodes[customer.id.uuidString] == nil {
                 let node = customerNode(customer)
                 if let node = node {
-                    // Room is 8m wide, so customers should be within x=-3 to x=3
-                    // 6 customers, 1m apart: x = -2.5, -1.5, -0.5, 0.5, 1.5, 2.5
-                    let x = Float(-2.5 + Double(index) * 1.0)
-                    node.position = SCNVector3(x, 0, barY)
-                    node.eulerAngles.y = Float.pi   // face the bar
+                    let x = originX + Float(1 + index) * cell
+                    node.position = SCNVector3(x, 0, originZ + 2.5 * cell)
+                    node.eulerAngles.y = Float.pi
                     scene.rootNode.addChildNode(node)
                     coordinator.customerNodes[customer.id.uuidString] = node
                 }
             } else if let existing = coordinator.customerNodes[customer.id.uuidString] {
-                // Update position if customer moved
-                let x = Float(-2.5 + Double(index) * 1.0)
-                existing.position = SCNVector3(x, 0, barY)
+                let x = originX + Float(1 + index) * cell
+                existing.position = SCNVector3(x, 0, originZ + 2.5 * cell)
             }
         }
 
-        // Remove nodes for customers that are gone
         for (id, node) in coordinator.customerNodes where !liveIDs.contains(id) {
             node.removeFromParentNode()
             coordinator.customerNodes.removeValue(forKey: id)
@@ -160,8 +189,34 @@ struct SceneKitView: UIViewRepresentable {
 
     func makeCoordinator() -> Coordinator { Coordinator() }
 
-    class Coordinator {
+    class Coordinator: NSObject {
+        var scene: SCNScene?
+        var view: SCNView?
+        var gridNode: SCNNode?
         var cameraNode: SCNNode?
+        var pieceNodes: [SCNNode] = []
         var customerNodes: [String: SCNNode] = [:]
+
+        @objc func handleTap(_ gesture: UITapGestureRecognizer) {
+            guard let view = gesture.view as? SCNView, let scene = view.scene else { return }
+            let point = gesture.location(in: view)
+            let results = view.hitTest(point, nil)
+            guard let hit = results.first else { return }
+
+            // Convert hit point to grid cell
+            let p = hit.worldPosition
+            let gx = Int((p.x - originX) / cell)
+            let gz = Int((p.z - originZ) / cell)
+            guard gx >= 0, gx < BuilderState.gridW, gz >= 0, gz < BuilderState.gridD else { return }
+
+            // If tapping an existing piece, remove it (long press style: tap on piece removes)
+            if let node = hit.node, pieceNodes.contains(node) {
+                builder.removeAt(gx: gx, gz: gz)
+                return
+            }
+
+            let ok = builder.place(gx: gx, gz: gz, money: game.state.money)
+            if ok { game.state.money -= buildCatalog.first { $0.kind == builder.selected }?.price ?? 0 }
+        }
     }
 }
