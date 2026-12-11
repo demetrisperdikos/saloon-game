@@ -57,8 +57,9 @@ struct SceneKitView: UIViewRepresentable {
 
         // Camera in front of the room, looking at the bar
         let camera = SCNNode()
-        camera.camera = SCNCamera()
-        camera.camera.fieldOfView = 55
+        let cam = SCNCamera()
+        cam.fieldOfView = 55
+        camera.camera = cam
         camera.position = SCNVector3(0, 3.2, -9.5)
         camera.look(at: SCNVector3(0, 1.2, 0.5))
         scene.rootNode.addChildNode(camera)
