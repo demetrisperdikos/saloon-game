@@ -399,6 +399,21 @@ final class GameState: ObservableObject {
         UserDefaults.standard.synchronize()
     }
 
+    /// Save the built saloon layout so it survives restarts.
+    func savePieces(_ pieces: [PlacedPiece]) {
+        if let data = try? JSONEncoder().encode(pieces) {
+            UserDefaults.standard.set(data, forKey: "saloonPieces")
+        }
+    }
+
+    func loadPieces() -> [PlacedPiece] {
+        if let data = UserDefaults.standard.data(forKey: "saloonPieces"),
+           let pieces = try? JSONDecoder().decode([PlacedPiece].self, from: data) {
+            return pieces
+        }
+        return []
+    }
+
     private static func load() -> SaloonState {
         if let data = UserDefaults.standard.data(forKey: saveKey),
            let s = try? JSONDecoder().decode(SaloonState.self, from: data) {
@@ -413,6 +428,7 @@ final class GameState: ObservableObject {
         activeEvent = nil
         milestones.removeAll()
         lastAchievement = ""
+        UserDefaults.standard.removeObject(forKey: "saloonPieces")
         save()
     }
 }

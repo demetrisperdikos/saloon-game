@@ -5,6 +5,7 @@ struct SaloonApp: App {
     @StateObject private var game = GameState()
     @StateObject private var builder = BuilderState()
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some Scene {
         WindowGroup {
