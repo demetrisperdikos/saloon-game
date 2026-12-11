@@ -32,10 +32,29 @@ struct SaloonView: View {
                     .padding(.horizontal)
             }
 
-            // The drawn room
-            SaloonScene(game: game)
-                .frame(height: 420)
+            // The 3D saloon room (SceneKit, real .usdz model)
+            SaloonScene3D(game: game)
+                .frame(height: 300)
                 .padding(.horizontal, 8)
+
+            // Customers at the bar: tap to serve them
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(alignment: .top, spacing: 14) {
+                    ForEach(game.customers) { c in
+                        CustomerAtBar(customer: c, game: game)
+                    }
+                    if game.customers.isEmpty {
+                        Text("The saloon is quiet...")
+                            .font(.system(size: 15, design: .serif))
+                            .foregroundStyle(Palette.cream.opacity(0.6))
+                            .padding(.top, 20)
+                    }
+                }
+                .padding(.horizontal, 12)
+                .padding(.vertical, 6)
+            }
+            .frame(height: 200)
+            .padding(.horizontal, 8)
         }
         .padding(.vertical, 8)
     }
