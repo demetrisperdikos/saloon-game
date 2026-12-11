@@ -31,7 +31,7 @@ struct SceneKitView: UIViewRepresentable {
         // copy its children instead.
         if let url = Bundle.main.url(forResource: "saloon-room", withExtension: "usdz"),
            let roomScene = try? SCNScene(url: url) {
-            for child in roomScene.rootNode.children {
+            for child in roomScene.rootNode.childNodes {
                 scene.rootNode.addChildNode(child)
             }
         } else {
