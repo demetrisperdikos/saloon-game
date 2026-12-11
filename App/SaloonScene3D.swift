@@ -97,7 +97,7 @@ struct SceneKitView: UIViewRepresentable {
                 if let node = node {
                     let x = Float(-3.0 + Double(index) * 1.2)
                     node.position = SCNVector3(x, 0, barY)
-                    node.eulerAngles.y = CGFloat.pi   // face the bar
+                    node.eulerAngles.y = Float.pi   // face the bar
                     scene.rootNode.addChildNode(node)
                     coordinator.customerNodes[customer.id.uuidString] = node
                 }
