@@ -33,10 +33,26 @@ struct SaloonView: View {
                     .padding(.horizontal)
             }
 
-            // The 3D saloon room (SceneKit, real .usdz model) - fills the screen
+            // The 3D buildable saloon plot (SceneKit, real .usdz models)
             SaloonScene3D(game: game, builder: builder)
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .padding(.horizontal, 0)
+                .frame(height: 380)
+                .padding(.horizontal, 8)
+
+            // Build toolbar: pick a piece, rotate, tap the plot to place
+            HStack(spacing: 8) {
+                Picker("Piece", selection: $builder.selected) {
+                    ForEach(buildCatalog) { item in
+                        Text("\(item.label) $\(Int(item.price))").tag(item.kind)
+                    }
+                }
+                .pickerStyle(.menu)
+                .font(.system(size: 14, design: .serif))
+                .foregroundStyle(Palette.cream)
+
+                SaloonButton(title: "Rotate", action: { builder.rotate() })
+            }
+            .padding(.horizontal, 12)
+            .padding(.vertical, 4)
 
             // Customers at the bar: tap to serve them
             ScrollView(.horizontal, showsIndicators: false) {

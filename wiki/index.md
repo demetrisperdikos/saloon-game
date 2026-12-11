@@ -10,10 +10,10 @@ _Written by capyHub from the actual files after every change. Do not edit: it is
 - `App/Builder.swift` (84 lines) — defines: PlacedPiece, BuildItem, BuilderState, occupied, stackCount, canPlace, place, removeAt, rotate
 - `App/GameState.swift` (418 lines) — defines: GameEvent, ActiveEvent, GameState, startTimer, tick, spawnCustomer, serviceSpeed, decorPatienceBonus, serveCustomer, staff, hire, train, payWages, upgrade — notes: [[bugs]] [[saloon-sim]] [[save]]
 - `App/Models.swift` (206 lines) — defines: CustomerType, MenuItem, StaffRole, StaffMember, Customer, SaloonState, unlockedAchievements, allAchievements, nextAchievementStep — notes: [[bugs]] [[saloon-sim]]
-- `App/SaloonApp.swift` (80 lines) — defines: SaloonApp, ContentView, tabButton — notes: [[bugs]] [[save]]
+- `App/SaloonApp.swift` (81 lines) — defines: SaloonApp, ContentView, tabButton — notes: [[bugs]] [[save]]
 - `App/SaloonArt.swift` (372 lines) — defines: Palette, PlankFloor, LogWall, BarCounter, BottleShelf, Bottle, Piano, CardTable, Lantern, WantedPoster, SaloonDoors, DoorPanel, CustomerCharacter, StaffCharacter
 - `App/SaloonScene3D.swift` (222 lines) — defines: SaloonScene3D, SceneKitView, makeUIView, updateUIView, syncPieces, modelFor, syncCustomers, customerNode, makeCoordinator, Coordinator, handleTap
-- `App/SaloonView.swift` (98 lines) — defines: SaloonView, CustomerAtBar, eventBanner — notes: [[bugs]] [[events]] [[saloon-sim]]
+- `App/SaloonView.swift` (114 lines) — defines: SaloonView, CustomerAtBar, eventBanner — notes: [[bugs]] [[events]] [[saloon-sim]]
 - `App/ShopView.swift` (111 lines) — defines: ShopView, upgradeRow — notes: [[bugs]] [[saloon-sim]] [[shop]]
 - `App/StaffView.swift` (120 lines) — defines: StaffView, staffRow, hireRow — notes: [[bugs]] [[saloon-sim]] [[staff]]
 - `App/Widgets.swift` (283 lines) — defines: WoodPanel, CoinBadge, CustomerArt, faceColor, hatColor, PatienceBar, barColor, SaloonButton, TabButton, AchievementBadge, iconForAchievement, DecorItem, iconForDecor, StaffArt — notes: [[bugs]]
