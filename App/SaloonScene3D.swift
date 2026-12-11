@@ -46,41 +46,31 @@ struct SceneKitView: UIViewRepresentable {
             }
         }
 
-        // Moody Old West lighting: dim warm ambient, strong hanging-lamp glow,
-        // plus a cool fill light so shadows keep some character
+        // Warm saloon lighting tuned to avoid washed-out appearance
         let ambient = SCNLight()
         ambient.type = .ambient
-        ambient.intensity = 120
-        ambient.color = UIColor(red: 0.9, green: 0.75, blue: 0.55, alpha: 1)
+        ambient.intensity = 260
+        ambient.color = UIColor(red: 1.0, green: 0.85, blue: 0.65, alpha: 1)
         let ambientNode = SCNNode()
         ambientNode.light = ambient
         scene.rootNode.addChildNode(ambientNode)
 
         let lamp = SCNLight()
         lamp.type = .omni
-        lamp.intensity = 500
-        lamp.color = UIColor(red: 1.0, green: 0.68, blue: 0.35, alpha: 1)
+        lamp.intensity = 450
+        lamp.color = UIColor(red: 1.0, green: 0.70, blue: 0.40, alpha: 1)
         let lampNode = SCNNode()
         lampNode.light = lamp
         lampNode.position = SCNVector3(0, 2.6, 0.5)
         scene.rootNode.addChildNode(lampNode)
 
-        let fill = SCNLight()
-        fill.type = .omni
-        fill.intensity = 150
-        fill.color = UIColor(red: 0.55, green: 0.65, blue: 0.9, alpha: 1)
-        let fillNode = SCNNode()
-        fillNode.light = fill
-        fillNode.position = SCNVector3(-4, 3, 6)
-        scene.rootNode.addChildNode(fillNode)
-
-        // Camera close so the room fills the portrait screen
+        // Camera positioned to see the whole room clearly
         let camera = SCNNode()
         let cam = SCNCamera()
-        cam.fieldOfView = 55
+        cam.fieldOfView = 60
         camera.camera = cam
-        camera.position = SCNVector3(0, 5, 9)
-        camera.look(at: SCNVector3(0, 1.2, 0))
+        camera.position = SCNVector3(0, 6, 10)
+        camera.look(at: SCNVector3(0, 1, 0))
         scene.rootNode.addChildNode(camera)
 
         view.scene = scene
