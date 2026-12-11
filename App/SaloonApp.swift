@@ -5,14 +5,14 @@ struct SaloonApp: App {
     @StateObject private var game = GameState()
     @StateObject private var builder = BuilderState()
     @Environment(\.scenePhase) private var scenePhase
-    @Environment(\.scenePhase) private var scenePhase
 
     var body: some Scene {
         WindowGroup {
-            ContentView(game: game)
+            ContentView(game: game, builder: builder)
                 .onChange(of: scenePhase) { _, newPhase in
                     if newPhase == .background {
                         game.save()
+                        game.savePieces(builder.pieces)
                     }
                 }
         }
