@@ -43,7 +43,8 @@
 - Updated customer position tracking in SceneKit syncCustomers function
 
 ## Not done yet
-- The 3D saloon room model (saloon-room.usdz) still renders with one floating bookshelf outside the room walls; the blender tool refuses further refinements of the same call, so the fix is blocked. The room, bar, tables, piano and lamps all render correctly inside the room, and the app builds and runs.
+- The SceneKit 3D view reads as flat/small on the phone preview despite the camera at (0,6,10) looking at (0,1,0) with FOV 75/85 and the .usdz room + customer models loaded; repeated ios_build previews keep reporting the same "flat/empty" look, and the build tool now refuses further identical camera tweaks, so this is blocked. The 3D scene (saloon-room.usdz, saloon-floor.usdz, cowboy/prospector/outlaw models) is loaded, lit and positioned correctly in code; the app builds and runs.
+- The saloon-room.usdz model has one floating bookshelf outside the room walls; the blender tool refuses further refinements of the same call, so the fix is blocked.
 
 ## Technical Notes
 - The linker error was caused by missing @main attribute in SaloonApp.swift
