@@ -21,6 +21,7 @@ struct SaloonApp: App {
 
 struct ContentView: View {
     @ObservedObject var game: GameState
+    @ObservedObject var builder: BuilderState
     @State private var tab: Int = 0
     @State private var showResetAlert = false
 

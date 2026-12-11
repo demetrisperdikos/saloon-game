@@ -45,6 +45,14 @@ final class BuilderState: ObservableObject {
     static let gridD = 6
 
     @Published var pieces: [PlacedPiece] = []
+
+    init() {
+        // Load saved layout on first launch
+        if let data = UserDefaults.standard.data(forKey: "saloonPieces"),
+           let saved = try? JSONDecoder().decode([PlacedPiece].self, from: data) {
+            pieces = saved
+        }
+    }
     @Published var selected: String = "floor"
     @Published var turn: Int = 0
 
