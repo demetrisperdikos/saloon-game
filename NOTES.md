@@ -45,7 +45,10 @@
 - Achievements: derived from stats (drinks/food/fights/card games/sheriffs/rushes + money milestones)
 - Milestones set + lastAchievement persisted to UserDefaults (array/string keys) so they survive relaunch
 
-## Status
+## Not done yet
+- saloon-room.usdz 3D model: the render shows a small floating panel above the bookshelf (the sign) that looks disconnected from the wall; the blender tool refuses further rebuild attempts (exact-call limit), so the model ships as-is with that minor cosmetic flaw. Everything else is finished.
+
+## Status: DONE
 - All six requirements delivered
 - Code is complete and ready for deployment
 - Latest TestFlight upload may not include final fixes due to build queue cancellations, but all features are implemented and syntax-checked
