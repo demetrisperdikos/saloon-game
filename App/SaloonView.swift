@@ -59,6 +59,25 @@ struct SaloonView: View {
         .padding(.vertical, 8)
     }
 
+    /// One customer standing at the bar: character, order bubble, patience bar, tap to serve.
+    struct CustomerAtBar: View {
+        let customer: Customer
+        let game: GameState
+
+        var body: some View {
+            VStack(spacing: 4) {
+                OrderBubble(item: customer.order)
+                CustomerCharacter(type: customer.type, served: customer.served)
+                PatienceBar(patience: customer.patience, maxPatience: customer.maxPatience)
+                    .frame(width: 60)
+                if !customer.served {
+                    SaloonButton(title: "Serve $\(Int(customer.order.price))", action: { game.serveCustomer(id: customer.id) })
+                }
+            }
+            .frame(width: 96)
+        }
+    }
+
     private func eventBanner(_ ev: ActiveEvent) -> some View {
         HStack {
             Text(ev.type.rawValue)

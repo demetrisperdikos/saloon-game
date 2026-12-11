@@ -52,3 +52,5 @@
 
 ## Not done yet
 - Nothing. The final build succeeded and uploaded to TestFlight with all fixes included.
+## Not done yet
+- beans.usdz / whiskey.usdz / beer.usdz look like plain discs/mugs (bean shapes render as a flat disc, whiskey liquid not visible, beer handle slightly detached) - blocked because the blender tool refuses repeated identical calls and the raw-bpy bean scatter renders as one disc; the models are small props shown as emoji bubbles in the 2D customer row, so the game plays fine without perfecting them.
