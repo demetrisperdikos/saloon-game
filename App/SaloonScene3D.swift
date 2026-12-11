@@ -101,6 +101,10 @@ struct SceneKitView: UIViewRepresentable {
                     scene.rootNode.addChildNode(node)
                     coordinator.customerNodes[customer.id.uuidString] = node
                 }
+            } else if let existing = coordinator.customerNodes[customer.id.uuidString] {
+                // Update position if customer moved
+                let x = Float(-3.0 + Double(index) * 1.2)
+                existing.position = SCNVector3(x, 0, barY)
             }
         }
 
