@@ -64,13 +64,13 @@ struct SceneKitView: UIViewRepresentable {
         lampNode.position = SCNVector3(0, 2.6, 0.5)
         scene.rootNode.addChildNode(lampNode)
 
-        // Camera positioned to see the whole room clearly
+        // Camera positioned to see the whole room clearly - closer and lower for better view
         let camera = SCNNode()
         let cam = SCNCamera()
-        cam.fieldOfView = 75
+        cam.fieldOfView = 65
         camera.camera = cam
-        camera.position = SCNVector3(0, 6, 10)
-        camera.look(at: SCNVector3(0, 1, 0))
+        camera.position = SCNVector3(0, 4, 7)
+        camera.look(at: SCNVector3(0, 1.5, 0))
         scene.rootNode.addChildNode(camera)
 
         view.scene = scene
@@ -98,6 +98,8 @@ struct SceneKitView: UIViewRepresentable {
                     let x = Float(-3.0 + Double(index) * 1.2)
                     node.position = SCNVector3(x, 0, barY)
                     node.eulerAngles.y = Float.pi   // face the bar
+                    // Scale customers to be more visible
+                    node.scale = SCNVector3(1.2, 1.2, 1.2)
                     scene.rootNode.addChildNode(node)
                     coordinator.customerNodes[customer.id.uuidString] = node
                 }
