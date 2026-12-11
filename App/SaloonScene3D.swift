@@ -2,8 +2,9 @@ import SwiftUI
 import SceneKit
 
 /// The main game screen: a real 3D saloon rendered with SceneKit.
-/// Loads App/Models/saloon-room.usdz (built with Blender) and lets the
-/// player orbit around the room.
+/// Loads App/Models/saloon-room.usdz (built with Blender), the wooden floor,
+/// and a 3D model for every customer standing at the bar. The player can
+/// orbit around the room.
 struct SaloonScene3D: View {
     @ObservedObject var game: GameState
 
@@ -26,19 +27,18 @@ struct SceneKitView: UIViewRepresentable {
 
         var scene = SCNScene()
 
-        // Load the saloon room model built in Blender.
-        // USDZ scenes have their own root node, so we use the loaded scene directly.
+        // Load the saloon room model built in Blender (walls, bar, piano,
+        // tables, stools, shelves, lamps).
         if let url = Bundle.main.url(forResource: "saloon-room", withExtension: "usdz"),
            let roomScene = try? SCNScene(url: url) {
             scene = roomScene
         } else {
-            // Fallback floor so the screen is never blank
             let floor = SCNNode(geometry: SCNPlane(width: 10, height: 8))
             floor.geometry?.firstMaterial?.diffuse.contents = UIColor(red: 0.66, green: 0.47, blue: 0.30, alpha: 1)
             scene.rootNode.addChildNode(floor)
         }
 
-        // Load the wooden floor model
+        // Load the wooden floor model on top so the floor is not black
         if let floorUrl = Bundle.main.url(forResource: "saloon-floor", withExtension: "usdz"),
            let floorScene = try? SCNScene(url: floorUrl) {
             for child in floorScene.rootNode.childNodes {
@@ -75,16 +75,63 @@ struct SceneKitView: UIViewRepresentable {
 
         view.scene = scene
         context.coordinator.cameraNode = camera
+        syncCustomers(view: view, game: game, coordinator: context.coordinator)
         return view
     }
 
     func updateUIView(_ uiView: SCNView, context: Context) {
-        // Keep the camera aimed at the room centre when the player orbits back
+        syncCustomers(view: uiView, game: game, coordinator: context.coordinator)
+    }
+
+    /// Add a 3D model node for every customer, remove nodes for customers
+    /// that have left. Customers stand along the bar facing it.
+    func syncCustomers(view: SCNView, game: GameState, coordinator: Coordinator) {
+        guard let scene = view.scene else { return }
+        let barY: Float = 1.6          // in front of the bar counter
+        var liveIDs = Set<String>()
+
+        for (index, customer) in game.customers.prefix(6).enumerated() {
+            liveIDs.insert(customer.id.uuidString)
+            if coordinator.customerNodes[customer.id.uuidString] == nil {
+                let node = customerNode(customer)
+                if let node = node {
+                    let x = Float(-3.0 + Double(index) * 1.2)
+                    node.position = SCNVector3(x, 0, barY)
+                    node.eulerAngles.y = CGFloat.pi   // face the bar
+                    scene.rootNode.addChildNode(node)
+                    coordinator.customerNodes[customer.id.uuidString] = node
+                }
+            }
+        }
+
+        // Remove nodes for customers that are gone
+        for (id, node) in coordinator.customerNodes where !liveIDs.contains(id) {
+            node.removeFromParentNode()
+            coordinator.customerNodes.removeValue(forKey: id)
+        }
+    }
+
+    /// Load the right 3D model for a customer type.
+    func customerNode(_ customer: Customer) -> SCNNode? {
+        let name: String
+        switch customer.type {
+        case .cowboy:    name = "cowboy"
+        case .prospector: name = "prospectors"
+        case .outlaw:    name = "outlaw"
+        }
+        guard let url = Bundle.main.url(forResource: name, withExtension: "usdz"),
+              let modelScene = try? SCNScene(url: url) else { return nil }
+        let node = SCNNode()
+        for child in modelScene.rootNode.childNodes {
+            node.addChildNode(child)
+        }
+        return node
     }
 
     func makeCoordinator() -> Coordinator { Coordinator() }
 
     class Coordinator {
         var cameraNode: SCNNode?
+        var customerNodes: [String: SCNNode] = [:]
     }
 }
