@@ -55,6 +55,14 @@ struct SceneKitView: UIViewRepresentable {
             }
         }
 
+        // Load the back wall with shelves and bottles
+        if let wallUrl = Bundle.main.url(forResource: "saloon-wall-back", withExtension: "usdz"),
+           let wallScene = try? SCNScene(url: wallUrl) {
+            for child in wallScene.rootNode.childNodes {
+                scene.rootNode.addChildNode(child)
+            }
+        }
+
         // Warm saloon lighting tuned to avoid washed-out appearance
         let ambient = SCNLight()
         ambient.type = .ambient
