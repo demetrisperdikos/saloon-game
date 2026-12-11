@@ -46,10 +46,10 @@ struct SceneKitView: UIViewRepresentable {
             }
         }
 
-        // Warm saloon lighting: softer ambient + a hanging-lamp point light
+        // Warm saloon lighting: brighter ambient + a hanging-lamp point light
         let ambient = SCNLight()
         ambient.type = .ambient
-        ambient.intensity = 180
+        ambient.intensity = 260
         ambient.color = UIColor(red: 1.0, green: 0.85, blue: 0.65, alpha: 1)
         let ambientNode = SCNNode()
         ambientNode.light = ambient
@@ -57,7 +57,7 @@ struct SceneKitView: UIViewRepresentable {
 
         let lamp = SCNLight()
         lamp.type = .omni
-        lamp.intensity = 350
+        lamp.intensity = 450
         lamp.color = UIColor(red: 1.0, green: 0.70, blue: 0.40, alpha: 1)
         let lampNode = SCNNode()
         lampNode.light = lamp
