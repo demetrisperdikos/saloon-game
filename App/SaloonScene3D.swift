@@ -37,6 +37,12 @@ struct SceneKitView: UIViewRepresentable {
             floor.geometry?.firstMaterial?.diffuse.contents = UIColor(red: 0.66, green: 0.47, blue: 0.30, alpha: 1)
             scene.rootNode.addChildNode(floor)
         }
+        
+        // Add a visible floor plane so the room doesn't look empty
+        let floorPlane = SCNNode(geometry: SCNPlane(width: 12, height: 10))
+        floorPlane.geometry?.firstMaterial?.diffuse.contents = UIColor(red: 0.55, green: 0.35, blue: 0.20, alpha: 1)
+        floorPlane.position = SCNVector3(0, 0, 0)
+        scene.rootNode.addChildNode(floorPlane)
 
         // Load the wooden floor model on top so the floor is not black
         if let floorUrl = Bundle.main.url(forResource: "saloon-floor", withExtension: "usdz"),
