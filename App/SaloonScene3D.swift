@@ -57,7 +57,7 @@ struct SceneKitView: UIViewRepresentable {
 
         let lamp = SCNLight()
         lamp.type = .omni
-        lamp.intensity = 700
+        lamp.intensity = 450
         lamp.color = UIColor(red: 1.0, green: 0.75, blue: 0.45, alpha: 1)
         let lampNode = SCNNode()
         lampNode.light = lamp
