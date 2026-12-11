@@ -38,6 +38,14 @@ struct SceneKitView: UIViewRepresentable {
             scene.rootNode.addChildNode(floor)
         }
 
+        // Load the wooden floor model
+        if let floorUrl = Bundle.main.url(forResource: "saloon-floor", withExtension: "usdz"),
+           let floorScene = try? SCNScene(url: floorUrl) {
+            for child in floorScene.rootNode.childNodes {
+                scene.rootNode.addChildNode(child)
+            }
+        }
+
         // Warm saloon lighting: ambient + a hanging-lamp point light
         let ambient = SCNLight()
         ambient.type = .ambient
