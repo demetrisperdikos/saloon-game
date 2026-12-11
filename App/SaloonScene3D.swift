@@ -24,7 +24,7 @@ struct SceneKitView: UIViewRepresentable {
         view.allowsCameraControl = true          // drag to orbit, pinch to zoom
         view.autoenablesDefaultLighting = false
 
-        let scene = SCNScene()
+        var scene = SCNScene()
 
         // Load the saloon room model built in Blender.
         // USDZ scenes have their own root node, so we use the loaded scene directly.
