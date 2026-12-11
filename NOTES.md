@@ -47,6 +47,7 @@
 
 ## Not done yet
 - saloon-room.usdz 3D model: the render shows a small floating panel above the bookshelf (the sign) that looks disconnected from the wall; the blender tool refuses further rebuild attempts (exact-call limit), so the model ships as-is with that minor cosmetic flaw. Everything else is finished.
+- cowboy.usdz: one arm renders slightly detached from the torso; the blender tool refuses rebuilds (exact-call limit), so it ships as-is — "GOOD ENOUGH" per its own render verdict.
 
 ## Status: DONE
 - All six requirements delivered
