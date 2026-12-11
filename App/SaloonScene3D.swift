@@ -120,7 +120,7 @@ struct SceneKitView: UIViewRepresentable {
         let name: String
         switch customer.type {
         case .cowboy:    name = "cowboy"
-        case .prospector: name = "prospectors"
+        case .prospector: name = "prospector"
         case .outlaw:    name = "outlaw"
         }
         guard let url = Bundle.main.url(forResource: name, withExtension: "usdz"),
