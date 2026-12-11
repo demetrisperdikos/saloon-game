@@ -32,10 +32,10 @@ struct SaloonView: View {
                     .padding(.horizontal)
             }
 
-            // The 3D saloon room (SceneKit, real .usdz model) - the big main part
+            // The 3D saloon room (SceneKit, real .usdz model) - fills the screen
             SaloonScene3D(game: game)
-                .frame(height: 800)
-                .padding(.horizontal, 8)
+                .frame(height: 900)
+                .padding(.horizontal, 0)
 
             // Customers at the bar: tap to serve them
             ScrollView(.horizontal, showsIndicators: false) {

@@ -74,12 +74,12 @@ struct SceneKitView: UIViewRepresentable {
         fillNode.position = SCNVector3(-4, 3, 6)
         scene.rootNode.addChildNode(fillNode)
 
-        // Camera close enough that the 10 m room fills the portrait screen
+        // Camera close so the room fills the portrait screen
         let camera = SCNNode()
         let cam = SCNCamera()
-        cam.fieldOfView = 65
+        cam.fieldOfView = 55
         camera.camera = cam
-        camera.position = SCNVector3(0, 6, 11)
+        camera.position = SCNVector3(0, 5, 9)
         camera.look(at: SCNVector3(0, 1.2, 0))
         scene.rootNode.addChildNode(camera)
 
