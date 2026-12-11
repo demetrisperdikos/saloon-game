@@ -64,10 +64,10 @@ struct SceneKitView: UIViewRepresentable {
         lampNode.position = SCNVector3(0, 2.6, 0.5)
         scene.rootNode.addChildNode(lampNode)
 
-        // Camera positioned to see the whole room clearly
+        // Camera far enough back to see the whole room
         let camera = SCNNode()
         let cam = SCNCamera()
-        cam.fieldOfView = 85
+        cam.fieldOfView = 60
         camera.camera = cam
         camera.position = SCNVector3(0, 6, 10)
         camera.look(at: SCNVector3(0, 1, 0))
