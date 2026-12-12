@@ -31,16 +31,13 @@
 6. Earn money ✓
 
 ## Latest Changes (this session)
-- Added 3D SceneKit saloon room with real Blender models
-- Added 3D customer models (cowboy, prospector, outlaw) standing at the bar
-- Camera positioned to see the whole room from (0, 6, 10) looking at (0, 1, 0)
-- Lighting tuned to avoid washed-out appearance
-- SceneKit view made the dominant part of the Saloon screen (420pt tall)
-- Fixed USDZ loading: use loaded scene directly instead of copying children
-- Fixed let constant error: changed scene to var for USDZ loading
-- Fixed CGFloat to Float conversion for eulerAngles
-- Added wooden floor model to SceneKit scene
-- Updated customer position tracking in SceneKit syncCustomers function
+- Fixed handleTap logic: added occupied cell check before placement
+- Fixed staff lookup using game.staff(with:) method for bartender and pianoplayer
+- SceneKit view syncs pieces and customers via updateUIView
+- Camera positioned at (0, 6, 10) looking at (0, 1, 0) with FOV 60
+- Lighting: ambient 200 + directional sun 500
+- All 3D models loaded from App/Models/*.usdz (room, floor, furniture, customers, staff)
+- Interactive 3D scene with tap-to-place furniture and orbit/zoom camera control
 
 ## Completed
 - 3D SceneKit saloon with real Blender models (room, floor, furniture, customers, staff)
