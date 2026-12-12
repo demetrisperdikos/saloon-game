@@ -271,6 +271,7 @@ struct SceneKitView: UIViewRepresentable {
             if builder.placeAndCharge(gx: gx, gz: gz, money: game.state.money) {
                 game.state.money -= buildCatalog.first { $0.kind == builder.selected }?.price ?? 0
                 builder.save()
+                game.save()
                 showHighlight(gx: gx, gz: gz)
             }
         }
