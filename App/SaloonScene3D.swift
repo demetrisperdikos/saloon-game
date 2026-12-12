@@ -47,13 +47,13 @@ struct SceneKitView: UIViewRepresentable {
         // Grid helper lines so the player sees the cells
         let gridNode = SCNNode()
         for i in 0...BuilderState.gridW {
-            let line = SCNNode(geometry: SCNBox(width: 0.02, height: 0.02, length: CGFloat(BuilderState.gridD) * CGFloat(cell), chamferRadius: 0))
+            let line = SCNNode(geometry: SCNBox(width: 0.02, height: 0.02, length: CGFloat(BuilderState.gridD) * cell, chamferRadius: 0))
             line.geometry?.firstMaterial?.diffuse.contents = UIColor(red: 0.9, green: 0.8, blue: 0.6, alpha: 0.5)
             line.position = SCNVector3(SceneKitView.originX + CGFloat(i) * CGFloat(cell), 0.01, 0)
             gridNode.addChildNode(line)
         }
         for j in 0...BuilderState.gridD {
-            let line = SCNNode(geometry: SCNBox(width: CGFloat(BuilderState.gridW) * CGFloat(cell), height: 0.02, length: 0.02, chamferRadius: 0))
+            let line = SCNNode(geometry: SCNBox(width: CGFloat(BuilderState.gridW) * cell, height: 0.02, length: 0.02, chamferRadius: 0))
             line.geometry?.firstMaterial?.diffuse.contents = UIColor(red: 0.9, green: 0.8, blue: 0.6, alpha: 0.5)
             line.position = SCNVector3(0, 0.01, SceneKitView.originZ + CGFloat(j) * CGFloat(cell))
             gridNode.addChildNode(line)
@@ -123,8 +123,8 @@ struct SceneKitView: UIViewRepresentable {
             for child in modelScene.rootNode.childNodes {
                 node.addChildNode(child)
             }
-            let x = SceneKitView.originX + (CGFloat(piece.gx) + 0.5) * CGFloat(cell)
-            let z = SceneKitView.originZ + (CGFloat(piece.gz) + 0.5) * CGFloat(cell)
+            let x = SceneKitView.originX + (CGFloat(piece.gx) + 0.5) * cell
+            let z = SceneKitView.originZ + (CGFloat(piece.gz) + 0.5) * cell
             let stack = builder.stackCount(gx: piece.gx, gz: piece.gz)
             var y: Float = 0
             if piece.kind == "floor" { y = 0 }
