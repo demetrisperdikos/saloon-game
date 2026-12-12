@@ -12,11 +12,11 @@ _Written by capyHub from the actual files after every change. Do not edit: it is
 - `App/Models.swift` (206 lines) — defines: CustomerType, MenuItem, StaffRole, StaffMember, Customer, SaloonState, unlockedAchievements, allAchievements, nextAchievementStep — notes: [[bugs]] [[saloon-sim]]
 - `App/SaloonApp.swift` (83 lines) — defines: SaloonApp, ContentView, tabButton — notes: [[bugs]] [[save]]
 - `App/SaloonArt.swift` (249 lines) — defines: Palette, PlankFloor, LogWall, BarCounter, BottleShelf, Bottle, Piano, CardTable, Lantern, WantedPoster, SaloonDoors, DoorPanel, OrderBubble — notes: [[bugs]]
-- `App/SaloonScene3D.swift` (386 lines) — defines: SaloonScene3D, SceneKitView, makeUIView, updateUIView, syncPieces, modelFor, addStaffNode, syncCustomers, customerNode, makeCoordinator, Coordinator, handleTap, showHighlight — notes: [[bugs]]
+- `App/SaloonScene3D.swift` (386 lines) — defines: SaloonScene3D, SceneKitView, makeUIView, updateUIView, syncPieces, modelFor, addStaffNode, syncCustomers, customerNode, makeCoordinator, Coordinator, handleTap, showHighlight — notes: [[bugs]] [[style-polish]]
 - `App/SaloonView.swift` (329 lines) — defines: SaloonView, eventBanner, iconName, CustomerAtBar, Customer3DModel, SceneKitCustomerView, makeUIView, updateUIView, makeCoordinator, Coordinator — notes: [[bugs]] [[events]] [[saloon-sim]]
 - `App/ShopView.swift` (111 lines) — defines: ShopView, upgradeRow — notes: [[bugs]] [[saloon-sim]] [[shop]]
 - `App/StaffView.swift` (120 lines) — defines: StaffView, staffRow, hireRow — notes: [[bugs]] [[saloon-sim]] [[staff]]
-- `App/Widgets.swift` (253 lines) — defines: WoodPanel, CoinBadge, PatienceBar, barColor, SaloonButton, TabButton, AchievementBadge, iconForAchievement, DecorItem, iconForDecor, StaffArt, roleColor, hatColor — notes: [[bugs]]
+- `App/Widgets.swift` (253 lines) — defines: WoodPanel, CoinBadge, PatienceBar, barColor, SaloonButton, TabButton, AchievementBadge, iconForAchievement, DecorItem, iconForDecor, StaffArt, roleColor, hatColor — notes: [[bugs]] [[style-polish]]
 - `preview/index.html` (1 lines)
 - `preview/log.txt` (0 lines)
 - `project.yml` (24 lines)
@@ -32,3 +32,4 @@ Assets: App/Assets.xcassets/AppIcon.appiconset/ 1 files, App/Models/ 24 files, m
 - [[save]] (done) — Save progress
 - [[shop]] (done) — Shop: upgrades, rooms, recipes
 - [[staff]] (done) — Staff & hiring
+- [[style-polish]] (done) — Style polish (this session)
