@@ -85,7 +85,7 @@ struct CustomerAtBar: View {
                 OrderBubble(item: customer.order)
                 
                 // Patience bar
-                PatienceBar(value: customer.patience, max: customer.maxPatience)
+                PatienceBar(patience: customer.patience, maxPatience: customer.maxPatience)
             }
             
             Spacer()
