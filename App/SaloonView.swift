@@ -185,13 +185,16 @@ struct SceneKitCustomerView: UIViewRepresentable {
         cameraNode.look(at: SCNVector3(0, 1.0, 0))
         scene.rootNode.addChildNode(cameraNode)
         
-        // Scale to fit the view nicely
+        // Scale to fit the view nicely and center the model
         let bbox = scene.rootNode.boundingBox
         let height = bbox.max.y - bbox.min.y
         if height > 0 {
             let scale = 1.8 / height
             scene.rootNode.scale = SCNVector3(scale, scale, scale)
         }
+        // Center the model horizontally and place feet on the ground
+        let centerX = (bbox.min.x + bbox.max.x) / 2
+        scene.rootNode.position = SCNVector3(-centerX, -bbox.min.y, 0)
         
         return view
     }
