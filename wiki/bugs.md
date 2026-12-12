@@ -32,3 +32,4 @@ Each bug, what was tried, what fixed it. Read this before fixing anything.
 - 2026-12-12 18:21 run cd /work && ls App/ && echo "---" && ls App/Models/ | head -30 -> the same result 3 times with no change in between: exit=1 VM is not running LOOP: this is the 3th time you got exactly this result since the project last changed. Running it again (under any name or wi
 - 2026-12-12 18:22 run cd /work && ls App/Models/ | sort -> the same result 3 times with no change in between: exit=1 VM is not running LOOP: this is the 3th time you got exactly this result since the project last changed. Running it again (under any name or wi
 - 2026-12-12 18:36 12 steps without changing the project. Last actions: read_file App/Widgets.swift | read_file App/SaloonArt.swift | search | read_file App/SaloonArt.swift
+- 2026-12-12 19:11 12 steps without changing the project. Last actions: read_file App/SaloonView.swift | todo | search | read_file App/SaloonScene3D.swift

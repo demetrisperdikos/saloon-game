@@ -3,6 +3,7 @@ import SceneKit
 
 struct SaloonView: View {
     @ObservedObject var game: GameState
+    @ObservedObject var builder: BuilderState
     
     var body: some View {
         VStack(spacing: 12) {
@@ -20,6 +21,11 @@ struct SaloonView: View {
             if let event = game.activeEvent {
                 eventBanner(event)
             }
+            
+            // 3D saloon scene (the main visual)
+            SaloonScene3D(game: game, builder: builder)
+                .frame(height: 280)
+                .padding(.horizontal)
             
             // Customer list with order bubbles
             ScrollView {
@@ -71,11 +77,13 @@ struct CustomerAtBar: View {
     
     var body: some View {
         HStack(spacing: 12) {
-            // Customer icon
+            // Customer icon (bigger, more charming)
             Customer3DModel(type: customer.type, served: customer.served)
-                .frame(width: 60, height: 60)
+                .frame(width: 80, height: 80)
+                .background(Palette.woodDark.opacity(0.4))
+                .cornerRadius(8)
             
-            VStack(alignment: .leading, spacing: 4) {
+            VStack(alignment: .leading, spacing: 6) {
                 Text(customer.type.rawValue)
                     .font(.subheadline)
                     .fontWeight(.semibold)
@@ -100,9 +108,13 @@ struct CustomerAtBar: View {
             }
         }
         .padding(.horizontal, 12)
-        .padding(.vertical, 8)
+        .padding(.vertical, 10)
         .background(Palette.woodLight.opacity(0.25))
-        .cornerRadius(8)
+        .cornerRadius(10)
+        .overlay(
+            RoundedRectangle(cornerRadius: 10)
+                .strokeBorder(Palette.woodDark.opacity(0.5), lineWidth: 1)
+        )
     }
 }
 

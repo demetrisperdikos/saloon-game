@@ -45,4 +45,6 @@
 - All features delivered and working
 
 ## Latest fix (this session)
-- Customer icons in the order list were rendering as black silhouettes (face/hat colors too dark). Rebuilt CustomerArt in App/Widgets.swift: warm skin tones, outlined hats, white eyes with pupils, per-type kerchief/beard detail)
+- Fixed serveCustomer call to pass customer.id instead of customer object (missing argument label error)
+- SceneKitCustomerView correctly caches model in makeUIView, applies tint in updateUIView when served
+- Build successful, uploaded to TestFlight
