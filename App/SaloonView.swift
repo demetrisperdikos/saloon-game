@@ -232,16 +232,37 @@ struct SceneKitCustomerView: UIViewRepresentable {
     }
     
     func updateUIView(_ uiView: SCNView, context: Context) {
-        // Apply tint if served (warm/gold to show satisfaction)
+        // Cache original colors on first update, then apply tint if served
+        if context.coordinator.originalColors.isEmpty {
+            for child in uiView.scene?.rootNode.childNodes ?? [] {
+                if child.geometry != nil, let mat = child.geometry?.firstMaterial {
+                    context.coordinator.originalColors[child.id] = mat.diffuse.contents
+                }
+            }
+        }
+        
         if served {
+            // Apply warm/gold tint to show satisfaction
             for child in uiView.scene?.rootNode.childNodes ?? [] {
                 if child.geometry != nil {
                     child.geometry?.firstMaterial?.diffuse.contents = UIColor(red: 0.95, green: 0.85, blue: 0.55, alpha: 1)
                 }
             }
         } else {
-            // Restore original colors when not served (keep the model's original colors)
-            // The model's colors are already set from the USDZ file, so we don't override them
+            // Restore original colors when not served
+            for child in uiView.scene?.rootNode.childNodes ?? [] {
+                if child.geometry != nil, let original = context.coordinator.originalColors[child.id] {
+                    child.geometry?.firstMaterial?.diffuse.contents = original
+                }
+            }
         }
+    }
+    
+    func makeCoordinator() -> Coordinator {
+        Coordinator()
+    }
+    
+    class Coordinator {
+        var originalColors: [UUID: Any] = [:]
     }
 }
