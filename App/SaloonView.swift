@@ -92,7 +92,7 @@ struct CustomerAtBar: View {
             
             // Serve button
             if !customer.served {
-                SaloonButton(title: "Serve", action: { game.serveCustomer(customer.id) })
+                SaloonButton(title: "Serve", action: { game.serveCustomer(id: customer.id) })
             } else {
                 Text("✓ Served")
                     .font(.caption)
