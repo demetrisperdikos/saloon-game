@@ -236,7 +236,7 @@ struct SceneKitCustomerView: UIViewRepresentable {
         if context.coordinator.originalColors.isEmpty {
             for child in uiView.scene?.rootNode.childNodes ?? [] {
                 if child.geometry != nil, let mat = child.geometry?.firstMaterial {
-                    context.coordinator.originalColors[child.id] = mat.diffuse.contents
+                    context.coordinator.originalColors[ObjectIdentifier(child)] = mat.diffuse.contents
                 }
             }
         }
@@ -251,7 +251,7 @@ struct SceneKitCustomerView: UIViewRepresentable {
         } else {
             // Restore original colors when not served
             for child in uiView.scene?.rootNode.childNodes ?? [] {
-                if child.geometry != nil, let original = context.coordinator.originalColors[child.id] {
+                if child.geometry != nil, let original = context.coordinator.originalColors[ObjectIdentifier(child)] {
                     child.geometry?.firstMaterial?.diffuse.contents = original
                 }
             }
@@ -263,6 +263,6 @@ struct SceneKitCustomerView: UIViewRepresentable {
     }
     
     class Coordinator {
-        var originalColors: [UUID: Any] = [:]
+        var originalColors: [ObjectIdentifier: Any] = [:]
     }
 }
