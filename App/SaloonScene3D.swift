@@ -27,7 +27,7 @@ struct SceneKitView: UIViewRepresentable {
 
     func makeUIView(context: Context) -> SCNView {
         let view = SCNView()
-        view.backgroundColor = UIColor(red: 0.45, green: 0.35, blue: 0.25, alpha: 1)
+        view.backgroundColor = UIColor(red: 0.32, green: 0.24, blue: 0.17, alpha: 1)
         view.allowsCameraControl = true
         view.autoenablesDefaultLighting = false
 
@@ -67,7 +67,7 @@ struct SceneKitView: UIViewRepresentable {
         // Moderate ambient to preserve wood tones without washing out
         let ambient = SCNLight()
         ambient.type = .ambient
-        ambient.intensity = 80
+        ambient.intensity = 100
         ambient.color = UIColor(red: 0.92, green: 0.85, blue: 0.72, alpha: 1)
         let ambientNode = SCNNode()
         ambientNode.light = ambient
@@ -76,7 +76,7 @@ struct SceneKitView: UIViewRepresentable {
         // Key light from above-front (warm sun through windows)
         let sun = SCNLight()
         sun.type = .directional
-        sun.intensity = 120
+        sun.intensity = 160
         sun.color = UIColor(red: 0.95, green: 0.88, blue: 0.75, alpha: 1)
         let sunNode = SCNNode()
         sunNode.light = sun
@@ -86,7 +86,7 @@ struct SceneKitView: UIViewRepresentable {
         // Warm lantern lights for atmosphere (softer, less glow)
         let lantern1 = SCNLight()
         lantern1.type = .omni
-        lantern1.intensity = 90
+        lantern1.intensity = 120
         lantern1.color = UIColor(red: 0.95, green: 0.75, blue: 0.45, alpha: 1)
         let lantern1Node = SCNNode()
         lantern1Node.light = lantern1
@@ -95,7 +95,7 @@ struct SceneKitView: UIViewRepresentable {
 
         let lantern2 = SCNLight()
         lantern2.type = .omni
-        lantern2.intensity = 70
+        lantern2.intensity = 100
         lantern2.color = UIColor(red: 0.9, green: 0.7, blue: 0.45, alpha: 1)
         let lantern2Node = SCNNode()
         lantern2Node.light = lantern2
