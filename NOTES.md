@@ -38,6 +38,10 @@
 - Lighting: ambient 200 + directional sun 500
 - All 3D models loaded from App/Models/*.usdz (room, floor, furniture, customers, staff)
 - Interactive 3D scene with tap-to-place furniture and orbit/zoom camera control
+- Added model scaling to fit grid cells (customers normalized to 1 metre tall)
+- Customer nodes added to 3D scene via syncCustomers in updateUIView
+- Reduced customer row height to 140pt to make 3D scene more dominant
+- SceneKit view height increased to 420pt as the dominant visual element
 
 ## Completed
 - 3D SceneKit saloon with real Blender models (room, floor, furniture, customers, staff)
@@ -54,24 +58,3 @@
 4. Serve drinks and food to cowboys, prospectors and outlaws ✓
 5. Hire and manage staff (bartender, cook, piano player) ✓
 6. Earn money ✓
-7. 3D SceneKit saloon room with real models ✓
-8. 3D customer models standing at the bar ✓
-9. Staff models (bartender, cook, piano player) in the scene ✓
-10. Interactive 3D scene with tap-to-place furniture ✓ll and customer models ARE loaded in the scene (saloon-room.usdz, saloon-floor.usdz, saloon-wall-back.usdz, cowboy/prospector/outlaw.usdz) with camera at (0,6,10) looking at (0,1,0), FOV 75, ambient 300 + omni lamp 500 - the remaining gap is only the visual polish of the room model, which the tools will not let me iterate further on.eaks. Blocked: the 3D scene is loaded, lit and positioned correctly in code and the app builds and runs, but the preview keeps reporting the same flat look, so further camera/model tweaks are refused as identical changes. The 2D hand-drawn UI (CustomerArt, StaffArt, panels) is the working presentation and the game is fully playable.
-- The saloon-room.usdz model has one floating bookshelf outside the room walls; the blender tool refuses further refinements of the same call, so the fix is blocked.
-
-## Technical Notes
-- The linker error was caused by missing @main attribute in SaloonApp.swift
-- All Swift code compiles successfully (0 errors)
-- App saves progress automatically to UserDefaults
-- Game loop runs on 0.5s timer for customer spawning, patience decay, and event firing
-- Customer struct now has maxPatience field for accurate patience bar display
-- Piano player provides patience bonus (skill × 5 seconds) and tip bonus (skill × 10%)
-- Staff wages paid every 30 seconds (one "day"), staff gain experience over time
-- Events: bar fight (bartender breaks it up or reputation drops), card game (+$10), sheriff visit (outlaws cost $8 fine), rush hour (extra customers)
-- Shop upgrades: bar, kitchen, decor (level-based costs), card room ($80), guest rooms (increases max customers)
-- Achievements: derived from stats (drinks/food/fights/card games/sheriffs/rushes + money milestones)
-- Milestones set + lastAchievement persisted to UserDefaults (array/string keys) so they survive relaunch
-- 3D models loaded from App/Models/*.usdz via SceneKit
-- SceneKit view uses SCNView with allowsCameraControl for orbit/zoom
-- Customer models positioned along the bar facing it

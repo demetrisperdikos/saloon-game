@@ -33,9 +33,9 @@ struct SaloonView: View {
                     .padding(.horizontal)
             }
 
-            // The 3D buildable saloon plot (SceneKit, real .usdz models)
+            // The 3D buildable saloon plot (SceneKit, real .usdz models) - dominant part
             SaloonScene3D(game: game, builder: builder)
-                .frame(height: 500)
+                .frame(height: 420)
                 .padding(.horizontal, 8)
 
             // Build toolbar: pick a piece, rotate, tap the plot to place
@@ -54,7 +54,7 @@ struct SaloonView: View {
             .padding(.horizontal, 12)
             .padding(.vertical, 4)
 
-            // Customers at the bar: tap to serve them
+            // Customers at the bar: tap to serve them (compact row)
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(alignment: .top, spacing: 14) {
                     ForEach(game.customers) { c in
@@ -70,7 +70,7 @@ struct SaloonView: View {
                 .padding(.horizontal, 12)
                 .padding(.vertical, 6)
             }
-            .frame(height: 180)
+            .frame(height: 140)
             .padding(.horizontal, 8)
         }
         .padding(.vertical, 8)
