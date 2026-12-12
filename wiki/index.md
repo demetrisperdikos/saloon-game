@@ -22,7 +22,7 @@ _Written by capyHub from the actual files after every change. Do not edit: it is
 - `project.yml` (24 lines)
 - `README.md` (3 lines)
 
-Assets: App/Assets.xcassets/AppIcon.appiconset/ 1 files, App/Models/ 40 files, models_preview/ 40 files, preview/ 3 files
+Assets: App/Assets.xcassets/AppIcon.appiconset/ 1 files, App/Models/ 42 files, models_preview/ 42 files, preview/ 3 files
 
 ## Notes
 

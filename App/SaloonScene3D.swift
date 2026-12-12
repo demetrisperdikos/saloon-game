@@ -65,8 +65,8 @@ struct SceneKitView: UIViewRepresentable {
         // Lighting: warm sunset over the desert with lanterns (reduced intensity to avoid overexposure)
         let ambient = SCNLight()
         ambient.type = .ambient
-        ambient.intensity = 120
-        ambient.color = UIColor(red: 0.75, green: 0.65, blue: 0.55, alpha: 1)
+        ambient.intensity = 150
+        ambient.color = UIColor(red: 0.80, green: 0.70, blue: 0.60, alpha: 1)
         let ambientNode = SCNNode()
         ambientNode.light = ambient
         scene.rootNode.addChildNode(ambientNode)
