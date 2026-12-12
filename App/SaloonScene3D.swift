@@ -227,9 +227,9 @@ struct SceneKitView: UIViewRepresentable {
     func customerNode(_ customer: Customer) -> SCNNode? {
         let name: String
         switch customer.type {
-        case .cowboy:    name = "cowboy"
-        case .prospector: name = "prospector"
-        case .outlaw:    name = "outlaw"
+        case .cowboy:    name = "cowboy-standing"
+        case .prospector: name = "prospector-standing"
+        case .outlaw:    name = "outlaw-standing"
         }
         guard let url = Bundle.main.url(forResource: name, withExtension: "usdz"),
               let modelScene = try? SCNScene(url: url) else { return nil }

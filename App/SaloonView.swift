@@ -1,4 +1,5 @@
 import SwiftUI
+import SceneKit
 
 /// The saloon tab: header stats, event banner, and the drawn Tavern-Master-style room.
 struct SaloonView: View {
@@ -84,7 +85,8 @@ struct SaloonView: View {
         var body: some View {
             VStack(spacing: 4) {
                 OrderBubble(item: customer.order)
-                CustomerCharacter(type: customer.type, served: customer.served)
+                // Use the 3D model for the customer character
+                Customer3DModel(type: customer.type, served: customer.served)
                 PatienceBar(patience: customer.patience, maxPatience: customer.maxPatience)
                     .frame(width: 60)
                 if !customer.served {
@@ -111,5 +113,70 @@ struct SaloonView: View {
         .overlay(RoundedRectangle(cornerRadius: 8).stroke(Palette.ink.opacity(0.5), lineWidth: 1))
         .clipShape(RoundedRectangle(cornerRadius: 8))
         .padding(.horizontal)
+    }
+}
+
+/// A 3D model view for a customer character (cowboy/prospector/outlaw)
+struct Customer3DModel: View {
+    var type: CustomerType
+    var served: Bool
+    
+    var body: some View {
+        SceneKitCustomerView(type: type, served: served)
+            .frame(height: 100)
+    }
+}
+
+struct SceneKitCustomerView: UIViewRepresentable {
+    var type: CustomerType
+    var served: Bool
+    
+    func makeUIView(context: Context) -> SCNView {
+        let view = SCNView()
+        view.backgroundColor = .clear
+        view.allowsCameraControl = false
+        view.autoenablesDefaultLighting = true
+        
+        let scene = SCNScene()
+        view.scene = scene
+        
+        // Load the 3D model for this customer type
+        let name: String
+        switch type {
+        case .cowboy: name = "cowboy-standing"
+        case .prospector: name = "prospector-standing"
+        case .outlaw: name = "outlaw-standing"
+        }
+        
+        guard let url = Bundle.main.url(forResource: name, withExtension: "usdz"),
+              let modelScene = try? SCNScene(url: url) else {
+            return view
+        }
+        
+        // Add the model to the scene
+        for child in modelScene.rootNode.childNodes {
+            scene.rootNode.addChildNode(child)
+        }
+        
+        // Position camera to view the character
+        let cameraNode = SCNNode()
+        cameraNode.camera = SCNCamera()
+        cameraNode.position = SCNVector3(0, 1.2, 2.5)
+        cameraNode.look(at: SCNVector3(0, 1.0, 0))
+        scene.rootNode.addChildNode(cameraNode)
+        
+        // Scale to fit the view nicely
+        let bbox = scene.rootNode.boundingBox
+        let height = bbox.max.y - bbox.min.y
+        if height > 0 {
+            let scale = 1.8 / height
+            scene.rootNode.scale = SCNVector3(scale, scale, scale)
+        }
+        
+        return view
+    }
+    
+    func updateUIView(_ uiView: SCNView, context: Context) {
+        // No updates needed for static character display
     }
 }
