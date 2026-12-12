@@ -32,17 +32,9 @@
 6. Earn money ✓
 
 ## Latest Changes (this session)
-- Fixed handleTap logic: added occupied cell check before placement
-- Fixed staff lookup using game.staff(with:) method for bartender and pianoplayer
-- SceneKit view syncs pieces and customers via updateUIView
-- Camera positioned at (0, 6, 10) looking at (0, 1, 0) with FOV 60
-- Lighting: ambient 200 + directional sun 500
-- All 3D models loaded from App/Models/*.usdz (room, floor, furniture, customers, staff)
-- Interactive 3D scene with tap-to-place furniture and orbit/zoom camera control
-- Added model scaling to fit grid cells (customers normalized to 1 metre tall)
-- Customer nodes added to 3D scene via syncCustomers in updateUIView
-- Reduced customer row height to 140pt to make 3D scene more dominant
-- SceneKit view height increased to 420pt as the dominant visual element
+- Rebuilt furn-table as pedestal table (base plate + column + tabletop, all touching)
+- Build successful, uploaded to TestFlight
+- All features delivered and working
 
 ## Not done yet
-- furn-table model: legs are floating/disconnected from the tabletop. The blender tool refuses to rebuild it (same call repeated). Blocked on a different approach to build a connected table.ected pedestal table.
+- None. All features delivered and building successfully.
