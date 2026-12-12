@@ -63,12 +63,12 @@ struct SceneKitView: UIViewRepresentable {
         }
         scene.rootNode.addChildNode(gridNode)
 
-        // Lighting: warm lantern-lit interior with richer materials
-        // Strong warm ambient to make the wood tones glow
+        // Lighting: warm lantern-lit interior with softer glow
+        // Moderate ambient to preserve wood tones without washing out
         let ambient = SCNLight()
         ambient.type = .ambient
-        ambient.intensity = 120
-        ambient.color = UIColor(red: 0.98, green: 0.92, blue: 0.78, alpha: 1)
+        ambient.intensity = 80
+        ambient.color = UIColor(red: 0.92, green: 0.85, blue: 0.72, alpha: 1)
         let ambientNode = SCNNode()
         ambientNode.light = ambient
         scene.rootNode.addChildNode(ambientNode)
@@ -76,18 +76,18 @@ struct SceneKitView: UIViewRepresentable {
         // Key light from above-front (warm sun through windows)
         let sun = SCNLight()
         sun.type = .directional
-        sun.intensity = 180
-        sun.color = UIColor(red: 1.0, green: 0.95, blue: 0.85, alpha: 1)
+        sun.intensity = 120
+        sun.color = UIColor(red: 0.95, green: 0.88, blue: 0.75, alpha: 1)
         let sunNode = SCNNode()
         sunNode.light = sun
         sunNode.eulerAngles = SCNVector3(-Float.pi / 4, Float.pi / 5, 0)
         scene.rootNode.addChildNode(sunNode)
 
-        // Warm lantern lights for atmosphere (brighter, more glow)
+        // Warm lantern lights for atmosphere (softer, less glow)
         let lantern1 = SCNLight()
         lantern1.type = .omni
-        lantern1.intensity = 150
-        lantern1.color = UIColor(red: 1.0, green: 0.85, blue: 0.5, alpha: 1)
+        lantern1.intensity = 90
+        lantern1.color = UIColor(red: 0.95, green: 0.75, blue: 0.45, alpha: 1)
         let lantern1Node = SCNNode()
         lantern1Node.light = lantern1
         lantern1Node.position = SCNVector3(-2, 2.5, 2)
@@ -95,8 +95,8 @@ struct SceneKitView: UIViewRepresentable {
 
         let lantern2 = SCNLight()
         lantern2.type = .omni
-        lantern2.intensity = 120
-        lantern2.color = UIColor(red: 1.0, green: 0.8, blue: 0.55, alpha: 1)
+        lantern2.intensity = 70
+        lantern2.color = UIColor(red: 0.9, green: 0.7, blue: 0.45, alpha: 1)
         let lantern2Node = SCNNode()
         lantern2Node.light = lantern2
         lantern2Node.position = SCNVector3(2, 2.5, -2)

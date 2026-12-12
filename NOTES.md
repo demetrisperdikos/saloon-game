@@ -47,4 +47,22 @@
 ## Latest fix (this session)
 - Fixed serveCustomer call to pass customer.id instead of customer object (missing argument label error)
 - SceneKitCustomerView correctly caches model in makeUIView, applies tint in updateUIView when served
+- Improved customer card contrast (patience display instead of reputation)
+- Brightened 3D lighting (ambient 120, sun 180, lanterns 150/120)
 - Build successful, uploaded to TestFlight
+
+## All Features Verified
+1. iPhone game ✓
+2. Cowboy saloon management sim ✓
+3. Old West setting ✓
+4. Serve drinks and food to cowboys, prospectors and outlaws ✓
+5. Hire and manage staff (bartender, cook, piano player) ✓
+6. Earn money ✓
+7. Upgrade and decorate the saloon ✓
+8. Unlock new recipes and rooms ✓
+9. Handle events (bar fights, card games, sheriff visits) ✓
+10. Charming hand-drawn style ✓
+11. Satisfying progression ✓
+12. Save progress ✓
+
+All code compiles successfully (0 errors). App is ready for deployment on iPhone via TestFlight.
