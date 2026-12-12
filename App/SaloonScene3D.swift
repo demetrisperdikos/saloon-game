@@ -142,7 +142,7 @@ struct SceneKitView: UIViewRepresentable {
             if piece.kind == "bar" && game.staff.first(where: { $0.role == StaffRole.bartender }) != nil {
                 addStaffNode(view: view, name: "bartender", x: Float(x), z: Float(z) + 0.9, turn: 180, coordinator: coordinator)
             }
-            if piece.kind == "piano" && game.staff.contains(where: { $0.role == StaffRole.piano }) {
+            if piece.kind == "piano" && game.staff.first(where: { $0.role == StaffRole.piano }) != nil {
                 addStaffNode(view: view, name: "pianoplayer", x: Float(x) + 0.9, z: Float(z), turn: 270, coordinator: coordinator)
             }
         }
