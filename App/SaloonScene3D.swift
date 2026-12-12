@@ -237,7 +237,7 @@ struct SceneKitView: UIViewRepresentable {
             guard gx >= 0, gx < BuilderState.gridW, gz >= 0, gz < BuilderState.gridD else { return }
 
             // If tapping an existing piece, remove it (long press style: tap on piece removes)
-            if let node = hit.node {
+            if let node = hit.node, pieceNodes.contains(node) {
                 builder.removeAt(gx: gx, gz: gz)
                 return
             }
