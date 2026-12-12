@@ -62,31 +62,50 @@ struct SceneKitView: UIViewRepresentable {
         }
         scene.rootNode.addChildNode(gridNode)
 
-        // Lighting: warm sunset over the desert
+        // Lighting: warm sunset over the desert with lanterns
         let ambient = SCNLight()
         ambient.type = .ambient
-        ambient.intensity = 300
-        ambient.color = UIColor(red: 0.95, green: 0.88, blue: 0.78, alpha: 1)
+        ambient.intensity = 250
+        ambient.color = UIColor(red: 0.85, green: 0.75, blue: 0.65, alpha: 1)
         let ambientNode = SCNNode()
         ambientNode.light = ambient
         scene.rootNode.addChildNode(ambientNode)
 
         let sun = SCNLight()
         sun.type = .directional
-        sun.intensity = 800
-        sun.color = UIColor(red: 1.0, green: 0.85, blue: 0.65, alpha: 1)
+        sun.intensity = 600
+        sun.color = UIColor(red: 1.0, green: 0.75, blue: 0.55, alpha: 1)
         let sunNode = SCNNode()
         sunNode.light = sun
         sunNode.eulerAngles = SCNVector3(-Float.pi / 4, Float.pi / 5, 0)
         scene.rootNode.addChildNode(sunNode)
 
-        // Camera: angled view of the whole plot (further back and higher)
+        // Add warm lantern lights for atmosphere
+        let lantern1 = SCNLight()
+        lantern1.type = .omni
+        lantern1.intensity = 400
+        lantern1.color = UIColor(red: 1.0, green: 0.85, blue: 0.60, alpha: 1)
+        let lantern1Node = SCNNode()
+        lantern1Node.light = lantern1
+        lantern1Node.position = SCNVector3(-2, 2, 2)
+        scene.rootNode.addChildNode(lantern1Node)
+
+        let lantern2 = SCNLight()
+        lantern2.type = .omni
+        lantern2.intensity = 350
+        lantern2.color = UIColor(red: 1.0, green: 0.80, blue: 0.55, alpha: 1)
+        let lantern2Node = SCNNode()
+        lantern2Node.light = lantern2
+        lantern2Node.position = SCNVector3(2, 2, -2)
+        scene.rootNode.addChildNode(lantern2Node)
+
+        // Camera: closer to the floor so the scene fills the view
         let camera = SCNNode()
         let cam = SCNCamera()
-        cam.fieldOfView = 60
+        cam.fieldOfView = 50
         camera.camera = cam
-        camera.position = SCNVector3(0, 6, 10)
-        camera.look(at: SCNVector3(0, 1, 0))
+        camera.position = SCNVector3(0, 4, 7)
+        camera.look(at: SCNVector3(0, 0.5, 0))
         scene.rootNode.addChildNode(camera)
 
         view.scene = scene
