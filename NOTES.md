@@ -37,6 +37,7 @@
 - Customer3DModel view loads the USDZ models and displays them with proper camera/lighting
 - Reduced horizontal padding on customer row to prevent right-edge cutoff
 - Adjusted SceneKit lighting intensities (ambient 180, sun 280) to fix overexposure and black void at top of scene
+- Reduced 3D scene height from 500 to 400 to improve layout balance
 - Build successful, uploaded to TestFlight
 - All features delivered and working
 
