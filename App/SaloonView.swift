@@ -47,6 +47,12 @@ struct SaloonView: View {
             Spacer()
         }
         .padding(.vertical)
+        .onChange(of: game.message) { newMessage in
+            // Milestone messages fire the celebration banner
+            if newMessage.contains("making a name for itself") {
+                milestoneBanner = newMessage
+            }
+        }
     }
     
     func eventBanner(_ event: ActiveEvent) -> some View {
