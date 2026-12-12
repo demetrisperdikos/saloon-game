@@ -79,6 +79,11 @@ final class BuilderState: ObservableObject {
         return true
     }
 
+    /// Helper: is this piece kind stackable?
+    private func isStackable(_ kind: String) -> Bool {
+        return buildCatalog.first { $0.kind == kind }?.stackable ?? false
+    }
+
     func removeAt(gx: Int, gz: Int) {
         // remove the topmost piece at this cell
         if let idx = pieces.lastIndex(where: { $0.gx == gx && $0.gz == gz }) {
