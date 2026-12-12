@@ -177,15 +177,15 @@ struct SceneKitView: UIViewRepresentable {
             if coordinator.customerNodes[customer.id.uuidString] == nil {
                 let node = customerNode(customer)
                 if let node = node {
-                    let x = SceneKitView.originX + CGFloat(1 + index) * CGFloat(cell)
-                    node.position = SCNVector3(x, 0, SceneKitView.originZ + 2.5 * CGFloat(cell))
+                    let x = SceneKitView.originX + CGFloat(1 + index) * cell
+                    node.position = SCNVector3(x, 0, SceneKitView.originZ + 2.5 * cell)
                     node.eulerAngles.y = Float.pi
                     scene.rootNode.addChildNode(node)
                     coordinator.customerNodes[customer.id.uuidString] = node
                 }
             } else if let existing = coordinator.customerNodes[customer.id.uuidString] {
-                let x = SceneKitView.originX + CGFloat(1 + index) * CGFloat(cell)
-                existing.position = SCNVector3(x, 0, SceneKitView.originZ + 2.5 * CGFloat(cell))
+                let x = SceneKitView.originX + CGFloat(1 + index) * cell
+                existing.position = SCNVector3(x, 0, SceneKitView.originZ + 2.5 * cell)
             }
         }
 
