@@ -240,13 +240,8 @@ struct SceneKitCustomerView: UIViewRepresentable {
                 }
             }
         } else {
-            // Restore original colors when not served
-            for child in uiView.scene?.rootNode.childNodes ?? [] {
-                if child.geometry != nil {
-                    // Reset to default material color (the model's original)
-                    child.geometry?.firstMaterial?.diffuse.contents = UIColor.white
-                }
-            }
+            // Restore original colors when not served (keep the model's original colors)
+            // The model's colors are already set from the USDZ file, so we don't override them
         }
     }
 }
