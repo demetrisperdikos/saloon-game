@@ -70,7 +70,7 @@ struct SaloonView: View {
                 .padding(.horizontal, 12)
                 .padding(.vertical, 6)
             }
-            .frame(height: 140)
+            .frame(height: 160)
             .padding(.horizontal, 8)
         }
         .padding(.vertical, 8)
