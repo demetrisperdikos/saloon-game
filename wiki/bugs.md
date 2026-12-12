@@ -27,3 +27,4 @@ Each bug, what was tried, what fixed it. Read this before fixing anything.
 - 2026-12-12 08:45 12 steps without changing the project. Last actions: read_file App/GameState.swift | todo | todo | read_file App/SaloonScene3D.swift
 - 2026-12-12 11:28 edit_file App/SaloonScene3D.swift -> the same result 3 times with no change in between: error: nothing changed in App/SaloonScene3D.swift - "replace" is the same as what is already there. LOOP: this is the 3th time you got exactly this re
 - 2026-12-12 11:51 read_file App/SaloonScene3D.swift -> the same result 3 times with no change in between: App/SaloonScene3D.swift: 332 lines total, showing 1-332 1| import SwiftUI 2| import SceneKit 3| 4| /// The main game screen: a real 3D saloon rendered
+- 2026-12-12 12:29 12 steps without changing the project. Last actions: todo | read_file App/SaloonView.swift | read_file App/SaloonView.swift | read_file App/SaloonView.swift

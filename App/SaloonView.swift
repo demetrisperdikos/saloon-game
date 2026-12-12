@@ -200,6 +200,15 @@ struct SceneKitCustomerView: UIViewRepresentable {
     }
     
     func updateUIView(_ uiView: SCNView, context: Context) {
-        // No updates needed for static character display
+        // When served, tint the customer model warm/gold to show satisfaction
+        if served {
+            for child in uiView.scene?.rootNode.childNodes ?? [] {
+                child.geometry?.firstMaterial?.diffuse.contents = UIColor(red: 0.95, green: 0.85, blue: 0.55, alpha: 1)
+            }
+        } else {
+            for child in uiView.scene?.rootNode.childNodes ?? [] {
+                child.geometry?.firstMaterial?.diffuse.contents = nil // reset to original
+            }
+        }
     }
 }
