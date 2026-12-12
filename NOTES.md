@@ -45,4 +45,4 @@
 - SceneKit view height increased to 420pt as the dominant visual element
 
 ## Not done yet
-- furn-table model: legs are floating/disconnected from the tabletop. The blender tool refuses to rebuild it (same call repeated). Blocked on a different approach to build a connected pedestal table.
+- furn-table model: legs are floating/disconnected from the tabletop. The blender tool refuses to rebuild it (same call repeated). Blocked on a different approach to build a connected table.ected pedestal table.
