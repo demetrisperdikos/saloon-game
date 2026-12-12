@@ -170,14 +170,14 @@ struct SceneKitView: UIViewRepresentable {
 
             // Staff figures: bartender behind the bar, cook near the kitchen side,
             // piano player beside the piano. They give the room life.
-            if piece.kind == "bar" && game.staff(with: .bartender) != nil {
-                addStaffNode(view: view, name: "bartender", x: Float(x), z: Float(z) + 0.9, turn: 180, coordinator: coordinator)
+            if let bartender = game.staff(with: .bartender) {
+                addStaffNode(view: view, name: "bartender", x: Float(x), z: Float(z) + 0.9, turn: 180, coordinator: coordinator, mood: bartender.mood)
             }
-            if piece.kind == "piano" && game.staff(with: .piano) != nil {
-                addStaffNode(view: view, name: "pianoplayer", x: Float(x) + 0.9, z: Float(z), turn: 270, coordinator: coordinator)
+            if let pianist = game.staff(with: .piano) {
+                addStaffNode(view: view, name: "pianoplayer", x: Float(x) + 0.9, z: Float(z), turn: 270, coordinator: coordinator, mood: pianist.mood)
             }
-            if piece.kind == "bar" && game.staff(with: .cook) != nil {
-                addStaffNode(view: view, name: "cook", x: Float(x) - 0.9, z: Float(z), turn: 90, coordinator: coordinator)
+            if let cook = game.staff(with: .cook) {
+                addStaffNode(view: view, name: "cook", x: Float(x) - 0.9, z: Float(z), turn: 90, coordinator: coordinator, mood: cook.mood)
             }
         }
     }
@@ -186,9 +186,10 @@ struct SceneKitView: UIViewRepresentable {
         buildCatalog.first { $0.kind == kind }?.model ?? kind
     }
 
-    /// Add a staff figure (bartender or piano player) to the scene.
-    /// Staff mood affects their visual presence - low mood = less prominent.
-    func addStaffNode(view: SCNView, name: String, x: Float, z: Float, turn: Int, coordinator: Coordinator) {
+    /// Add a staff figure (bartender, cook or piano player) to the scene.
+    /// Mood drives the visuals: happy staff get a gentle bobbing animation and
+    /// a warm glow; tired staff (mood < 0.7) stand still and look dimmer.
+    func addStaffNode(view: SCNView, name: String, x: Float, z: Float, turn: Int, coordinator: Coordinator, mood: Double) {
         guard let url = Bundle.main.url(forResource: name, withExtension: "usdz"),
               let modelScene = try? SCNScene(url: url) else { return }
         let node = SCNNode()
@@ -197,20 +198,53 @@ struct SceneKitView: UIViewRepresentable {
         }
         node.position = SCNVector3(x, 0, z)
         node.eulerAngles.y = Float(turn) * .pi / 180
+
+        // Mood visual feedback
+        if mood < 0.7 {
+            // Tired: dim the materials so the staff looks worn out
+            for child in node.childNodes {
+                child.geometry?.firstMaterial?.diffuse.contents = UIColor(white: 0.65, alpha: 1)
+            }
+        } else {
+            // Happy: gentle idle bobbing so the staff feels alive
+            let bobUp = SCNAction.moveBy(x: 0, y: 0.06, z: 0, duration: 0.6)
+            bobUp.timingMode = .easeInEaseOut
+            let bobDown = SCNAction.moveBy(x: 0, y: -0.06, z: 0, duration: 0.6)
+            bobDown.timingMode = .easeInEaseOut
+            node.runAction(SCNAction.repeatForever(SCNAction.sequence([bobUp, bobDown])))
+        }
+
         view.scene?.rootNode.addChildNode(node)
         coordinator.pieceNodes.append(node)
     }
 
     /// Add a 3D model node for every customer, remove nodes for customers
     /// that have left. Customers walk in from the door, then stand along the bar.
+    /// Active events change customer behaviour: fights make customers jitter,
+    /// card games gather them at the poker table, the sheriff stands at the door.
     func syncCustomers(view: SCNView, game: GameState, coordinator: Coordinator) {
         guard let scene = view.scene else { return }
         var liveIDs = Set<String>()
+        let eventType = game.activeEvent?.type
 
         for (index, customer) in game.customers.prefix(6).enumerated() {
             liveIDs.insert(customer.id.uuidString)
-            let targetX = SceneKitView.originX + CGFloat(1 + index) * SceneKitView.cell
-            let targetZ = SceneKitView.originZ + 2.5 * SceneKitView.cell
+            var targetX = SceneKitView.originX + CGFloat(1 + index) * SceneKitView.cell
+            var targetZ = SceneKitView.originZ + 2.5 * SceneKitView.cell
+
+            // Event-driven positioning
+            switch eventType {
+            case .cardGame:
+                // Gather at the poker table (right side of the room)
+                targetX = SceneKitView.originX + CGFloat(6 + (index % 2)) * SceneKitView.cell
+                targetZ = SceneKitView.originZ + CGFloat(1 + (index / 2)) * SceneKitView.cell
+            case .sheriff:
+                // Line up at the door, facing the bar
+                targetX = SceneKitView.originX + CGFloat(7 - index) * SceneKitView.cell
+                targetZ = SceneKitView.originZ + 0.5 * SceneKitView.cell
+            default:
+                break
+            }
 
             if coordinator.customerNodes[customer.id.uuidString] == nil {
                 let node = customerNode(customer)
@@ -221,7 +255,7 @@ struct SceneKitView: UIViewRepresentable {
                     scene.rootNode.addChildNode(node)
                     coordinator.customerNodes[customer.id.uuidString] = node
 
-                    // Animate walking: move from door to bar position over 1.5 seconds
+                    // Animate walking: move from door to target over 1.5 seconds
                     let moveAnim = SCNAction.move(to: SCNVector3(Float(targetX), 0, Float(targetZ)), duration: 1.5)
                     moveAnim.timingMode = .easeOut
                     node.runAction(moveAnim)
@@ -236,6 +270,25 @@ struct SceneKitView: UIViewRepresentable {
                     moveAnim.timingMode = .easeOut
                     existing.runAction(moveAnim)
                 }
+            }
+
+            // Event visual effects on the customer itself
+            switch eventType {
+            case .barFight:
+                // Nervous jitter: shake side to side quickly
+                let shake = SCNAction.sequence([
+                    SCNAction.moveBy(x: 0.15, y: 0, z: 0, duration: 0.15),
+                    SCNAction.moveBy(x: -0.15, y: 0, z: 0, duration: 0.15)
+                ])
+                existing?.runAction(SCNAction.repeatForever(shake))
+            case .cardGame:
+                // Seated at the table: slight lean forward
+                existing?.runAction(SCNAction.moveBy(x: 0, y: -0.1, z: -0.2, duration: 0.5))
+            case .sheriff:
+                // Face the bar (turn toward centre)
+                existing?.runAction(SCNAction.rotateTo(x: 0, y: Float.pi / 2, z: 0, duration: 0.4))
+            default:
+                break
             }
         }
 

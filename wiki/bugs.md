@@ -35,3 +35,4 @@ Each bug, what was tried, what fixed it. Read this before fixing anything.
 - 2026-12-12 19:11 12 steps without changing the project. Last actions: read_file App/SaloonView.swift | todo | search | read_file App/SaloonScene3D.swift
 - 2026-12-12 19:13 edit_file App/SaloonApp.swift -> the same result 3 times with no change in between: error: nothing changed in App/SaloonApp.swift - "replace" is the same as what is already there. LOOP: this is the 3th time you got exactly this result
 - 2026-12-12 20:36 13 steps without changing the project. Last actions: todo | search App/Models.swift | search App/Models.swift | search App/GameState.swift
+- 2026-12-12 20:57 12 steps without changing the project. Last actions: todo | read_file App/Builder.swift | read_file App/SaloonScene3D.swift | todo 

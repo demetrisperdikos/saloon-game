@@ -7,12 +7,12 @@ _Written by capyHub from the actual files after every change. Do not edit: it is
 - `App/AchievementsView.swift` (58 lines) — defines: AchievementsView, statRow — notes: [[bugs]]
 - `App/Assets.xcassets/AppIcon.appiconset/Contents.json` (15 lines)
 - `App/Assets.xcassets/Contents.json` (7 lines)
-- `App/Builder.swift` (134 lines) — defines: PlacedPiece, BuildItem, BuilderState, occupied, stackCount, canPlace, place, placeAndCharge, deductPrice, isStackable, removeAt, save, rotate
+- `App/Builder.swift` (134 lines) — defines: PlacedPiece, BuildItem, BuilderState, occupied, stackCount, canPlace, place, placeAndCharge, deductPrice, isStackable, removeAt, save, rotate — notes: [[bugs]]
 - `App/GameState.swift` (423 lines) — defines: GameEvent, ActiveEvent, GameState, startTimer, tick, spawnCustomer, serviceSpeed, decorPatienceBonus, serveCustomer, staff, hire, train, payWages, upgrade — notes: [[bugs]] [[saloon-sim]] [[save]]
 - `App/Models.swift` (206 lines) — defines: CustomerType, MenuItem, StaffRole, StaffMember, Customer, SaloonState, unlockedAchievements, allAchievements, nextAchievementStep — notes: [[bugs]] [[saloon-sim]]
 - `App/SaloonApp.swift` (83 lines) — defines: SaloonApp, ContentView, tabButton — notes: [[bugs]] [[save]]
 - `App/SaloonArt.swift` (249 lines) — defines: Palette, PlankFloor, LogWall, BarCounter, BottleShelf, Bottle, Piano, CardTable, Lantern, WantedPoster, SaloonDoors, DoorPanel, OrderBubble — notes: [[bugs]]
-- `App/SaloonScene3D.swift` (334 lines) — defines: SaloonScene3D, SceneKitView, makeUIView, updateUIView, syncPieces, modelFor, addStaffNode, syncCustomers, customerNode, makeCoordinator, Coordinator, handleTap, showHighlight — notes: [[bugs]]
+- `App/SaloonScene3D.swift` (387 lines) — defines: SaloonScene3D, SceneKitView, makeUIView, updateUIView, syncPieces, modelFor, addStaffNode, syncCustomers, customerNode, makeCoordinator, Coordinator, handleTap, showHighlight — notes: [[bugs]]
 - `App/SaloonView.swift` (278 lines) — defines: SaloonView, eventBanner, iconName, CustomerAtBar, Customer3DModel, SceneKitCustomerView, makeUIView, updateUIView, makeCoordinator, Coordinator — notes: [[bugs]] [[events]] [[saloon-sim]]
 - `App/ShopView.swift` (111 lines) — defines: ShopView, upgradeRow — notes: [[bugs]] [[saloon-sim]] [[shop]]
 - `App/StaffView.swift` (120 lines) — defines: StaffView, staffRow, hireRow — notes: [[bugs]] [[saloon-sim]] [[staff]]
