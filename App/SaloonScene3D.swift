@@ -139,10 +139,10 @@ struct SceneKitView: UIViewRepresentable {
 
             // Staff figures: bartender behind the bar, cook near the kitchen side,
             // piano player beside the piano. They give the room life.
-            if piece.kind == "bar" && game.staff.first(where: { $0.role == StaffRole.bartender }) != nil {
+            if piece.kind == "bar" && game.staff.contains(where: { $0.role == StaffRole.bartender }) {
                 addStaffNode(view: view, name: "bartender", x: x, z: z + 0.9, turn: 180, coordinator: coordinator)
             }
-            if piece.kind == "piano" && game.staff.first(where: { $0.role == StaffRole.piano }) != nil {
+            if piece.kind == "piano" && game.staff.contains(where: { $0.role == StaffRole.piano }) {
                 addStaffNode(view: view, name: "pianoplayer", x: x + 0.9, z: z, turn: 270, coordinator: coordinator)
             }
         }
