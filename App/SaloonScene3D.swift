@@ -65,7 +65,7 @@ struct SceneKitView: UIViewRepresentable {
         // Lighting: warm sunset over the desert with lanterns (balanced intensity)
         let ambient = SCNLight()
         ambient.type = .ambient
-        ambient.intensity = 180
+        ambient.intensity = 100
         ambient.color = UIColor(red: 0.75, green: 0.68, blue: 0.58, alpha: 1)
         let ambientNode = SCNNode()
         ambientNode.light = ambient
@@ -73,7 +73,7 @@ struct SceneKitView: UIViewRepresentable {
 
         let sun = SCNLight()
         sun.type = .directional
-        sun.intensity = 280
+        sun.intensity = 180
         sun.color = UIColor(red: 1.0, green: 0.85, blue: 0.65, alpha: 1)
         let sunNode = SCNNode()
         sunNode.light = sun
@@ -83,7 +83,7 @@ struct SceneKitView: UIViewRepresentable {
         // Add warm lantern lights for atmosphere (reduced intensity)
         let lantern1 = SCNLight()
         lantern1.type = .omni
-        lantern1.intensity = 300
+        lantern1.intensity = 150
         lantern1.color = UIColor(red: 1.0, green: 0.85, blue: 0.60, alpha: 1)
         let lantern1Node = SCNNode()
         lantern1Node.light = lantern1
