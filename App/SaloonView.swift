@@ -1,132 +1,120 @@
 import SwiftUI
 import SceneKit
 
-/// The saloon tab: header stats, event banner, and the drawn Tavern-Master-style room.
 struct SaloonView: View {
     @ObservedObject var game: GameState
-    @ObservedObject var builder: BuilderState
-
+    
     var body: some View {
-        VStack(spacing: 8) {
-            // Header: money + day + reputation
+        VStack(spacing: 12) {
+            // Header with money and reputation
             HStack {
-                CoinBadge(amount: game.state.money)
+                CoinBadge(money: game.state.money)
                 Spacer()
-                Text("Day \(game.state.day)")
-                    .font(.system(size: 13, weight: .semibold, design: .serif))
-                    .foregroundStyle(Palette.cream.opacity(0.85))
-                Text("Rep \(game.state.reputation)")
-                    .font(.system(size: 15, weight: .bold, design: .serif))
-                    .foregroundStyle(Palette.cream)
+                Text("Rep: \(Int(game.state.reputation))")
+                    .font(.caption)
+                    .foregroundColor(Palette.woodLight)
             }
             .padding(.horizontal)
-
+            
             // Event banner
-            if let ev = game.activeEvent {
-                eventBanner(ev)
+            if let event = game.activeEvent {
+                eventBanner(event)
             }
-
-            // Message line
-            if !game.message.isEmpty {
-                Text(game.message)
-                    .font(.system(size: 13, design: .serif))
-                    .foregroundStyle(Palette.cream.opacity(0.8))
-                    .padding(.horizontal)
-            }
-
-            // The 3D buildable saloon plot (SceneKit, real .usdz models) - dominant part
-            SaloonScene3D(game: game, builder: builder)
-                .frame(height: 480)
-            .padding(.horizontal, 12)
-
-            // Build toolbar: pick a piece, rotate, tap the plot to place
-            HStack(spacing: 8) {
-                Picker("Piece", selection: $builder.selected) {
-                    ForEach(buildCatalog) { item in
-                        Text("\(item.label) $\(Int(item.price))").tag(item.kind)
+            
+            // Customer list with order bubbles
+            ScrollView {
+                VStack(spacing: 8) {
+                    ForEach(game.customers) { customer in
+                        CustomerAtBar(customer: customer, game: game)
                     }
                 }
-                .pickerStyle(.menu)
-                .font(.system(size: 14, design: .serif))
-                .foregroundStyle(Palette.cream)
-
-                SaloonButton(title: "Rotate", action: { builder.rotate() })
+                .padding(.horizontal)
             }
-            .padding(.horizontal, 12)
-            .padding(.vertical, 4)
-
-            // Customers at the bar: tap to serve them (compact row)
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(alignment: .top, spacing: 14) {
-                    ForEach(game.customers) { c in
-                        CustomerAtBar(customer: c, game: game)
-                    }
-                    if game.customers.isEmpty {
-                        Text("The saloon is quiet...")
-                            .font(.system(size: 15, design: .serif))
-                            .foregroundStyle(Palette.cream.opacity(0.6))
-                            .frame(width: 200)
-                            .multilineTextAlignment(.center)
-                            .padding(.top, 20)
-                    }
-                }
-                .padding(.horizontal, 12)
-                .padding(.vertical, 6)
-            }
-            .frame(height: 200)
-            .padding(.horizontal, 4)
-        }
-        .padding(.vertical, 8)
-    }
-
-    /// One customer standing at the bar: character, order bubble, patience bar, tap to serve.
-    struct CustomerAtBar: View {
-        let customer: Customer
-        let game: GameState
-
-        var body: some View {
-            VStack(spacing: 4) {
-                OrderBubble(item: customer.order)
-                // Use the 3D customer model for consistency with the main scene
-                Customer3DModel(type: customer.type, served: customer.served)
-                    .frame(width: 80, height: 100)
-                PatienceBar(patience: customer.patience, maxPatience: customer.maxPatience)
-                    .frame(width: 60)
-                if !customer.served {
-                    SaloonButton(title: "Serve", action: { game.serveCustomer(id: customer.id) })
-                        .font(.system(size: 12, weight: .semibold, design: .serif))
-                        .frame(width: 90)
-                }
-            }
-            .frame(width: 96)
-        }
-    }
-
-    private func eventBanner(_ ev: ActiveEvent) -> some View {
-        HStack {
-            Text(ev.type.rawValue)
-                .font(.system(size: 17, weight: .bold, design: .serif))
-                .foregroundStyle(Palette.cream)
+            
             Spacer()
-            SaloonButton(title: "Handle", action: { game.handleEvent() })
+        }
+        .padding(.vertical)
+    }
+    
+    func eventBanner(_ event: ActiveEvent) -> some View {
+        HStack {
+            Image(systemName: iconName(event.type))
+                .foregroundColor(Palette.woodLight)
+            Text(event.type.rawValue)
+                .font(.headline)
+                .foregroundColor(Palette.woodLight)
+            Spacer()
+            Text("\(Int(event.timeLeft))s")
+                .font(.caption)
+                .foregroundColor(Palette.woodLight)
         }
         .padding(.horizontal, 12)
-        .padding(.vertical, 6)
-        .background(Palette.red.opacity(0.85))
-        .overlay(RoundedRectangle(cornerRadius: 8).stroke(Palette.ink.opacity(0.5), lineWidth: 1))
-        .clipShape(RoundedRectangle(cornerRadius: 8))
+        .padding(.vertical, 8)
+        .background(Palette.woodDark)
+        .cornerRadius(8)
         .padding(.horizontal)
+    }
+    
+    func iconName(_ event: GameEvent) -> String {
+        switch event {
+        case .barFight: return "exclamationmark.triangle.fill"
+        case .cardGame: return "suit.spade.fill"
+        case .sheriff: return "star.fill"
+        case .rush: return "bolt.fill"
+        }
     }
 }
 
-/// A 3D model view for a customer character (cowboy/prospector/outlaw)
+struct CustomerAtBar: View {
+    let customer: Customer
+    @ObservedObject var game: GameState
+    
+    var body: some View {
+        HStack(spacing: 12) {
+            // Customer icon
+            Customer3DModel(type: customer.type, served: customer.served)
+                .frame(width: 60, height: 60)
+            
+            VStack(alignment: .leading, spacing: 4) {
+                Text(customer.type.rawValue)
+                    .font(.subheadline)
+                    .fontWeight(.semibold)
+                    .foregroundColor(Palette.woodLight)
+                
+                // Order bubble
+                OrderBubble(item: customer.order, patience: customer.patience)
+                
+                // Patience bar
+                PatienceBar(value: customer.patience, max: customer.maxPatience)
+            }
+            
+            Spacer()
+            
+            // Serve button
+            if !customer.served {
+                Button("Serve") {
+                    game.serveCustomer(customer)
+                }
+                .buttonStyle(SaloonButton())
+            } else {
+                Text("✓ Served")
+                    .font(.caption)
+                    .foregroundColor(.green)
+            }
+        }
+        .padding(.horizontal, 12)
+        .padding(.vertical, 8)
+        .background(Palette.woodMedium)
+        .cornerRadius(8)
+    }
+}
+
 struct Customer3DModel: View {
-    var type: CustomerType
-    var served: Bool
+    let type: CustomerType
+    let served: Bool
     
     var body: some View {
         SceneKitCustomerView(type: type, served: served)
-            .frame(height: 100)
     }
 }
 
@@ -213,7 +201,7 @@ struct SceneKitCustomerView: UIViewRepresentable {
     
     func updateUIView(_ uiView: SCNView, context: Context) {
         // When served, tint the customer model warm/gold to show satisfaction
-        // When not served, restore the original material
+        // When not served, restore original colors by reloading the model
         if served {
             for child in uiView.scene?.rootNode.childNodes ?? [] {
                 if child.geometry != nil {
@@ -221,7 +209,7 @@ struct SceneKitCustomerView: UIViewRepresentable {
                 }
             }
         } else {
-            // Restore original material by reloading the model with proper scaling
+            // Restore original material by reloading the model
             let name: String
             switch type {
             case .cowboy: name = "cowboy-standing"
