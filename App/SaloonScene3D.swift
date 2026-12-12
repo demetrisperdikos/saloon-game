@@ -184,7 +184,7 @@ struct SceneKitView: UIViewRepresentable {
                     coordinator.customerNodes[customer.id.uuidString] = node
                 }
             } else if let existing = coordinator.customerNodes[customer.id.uuidString] {
-                let x = SceneKitView.originX + CGFloat(1 + index) * cell
+                let x = SceneKitView.originX + CGFloat(1 + index) * SceneKitView.cell
                 existing.position = SCNVector3(x, 0, SceneKitView.originZ + 2.5 * cell)
             }
         }
