@@ -185,7 +185,7 @@ struct SceneKitView: UIViewRepresentable {
                 }
             } else if let existing = coordinator.customerNodes[customer.id.uuidString] {
                 let x = SceneKitView.originX + CGFloat(1 + index) * SceneKitView.cell
-                existing.position = SCNVector3(x, 0, SceneKitView.originZ + 2.5 * cell)
+                existing.position = SCNVector3(x, 0, SceneKitView.originZ + 2.5 * SceneKitView.cell)
             }
         }
 
@@ -227,7 +227,7 @@ struct SceneKitView: UIViewRepresentable {
         @objc func handleTap(_ gesture: UITapGestureRecognizer) {
             guard let view = gesture.view as? SCNView, let scene = view.scene else { return }
             let point = gesture.location(in: view)
-            let results = view.hitTest(point, nil)
+            let results = view.hitTest(point, options: nil)
             guard let hit = results.first else { return }
 
             // Convert hit point to grid cell
