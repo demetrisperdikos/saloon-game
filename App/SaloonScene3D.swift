@@ -143,7 +143,7 @@ struct SceneKitView: UIViewRepresentable {
                 addStaffNode(view: view, name: "bartender", x: Float(x), z: Float(z) + 0.9, turn: 180, coordinator: coordinator)
             }
             if piece.kind == "piano" && game.staff.first(where: { $0.role == StaffRole.piano }) != nil {
-                addStaffNode(view: view, name: "pianoplayer", x: x + Float(0.9), z: z, turn: 270, coordinator: coordinator)
+                addStaffNode(view: view, name: "pianoplayer", x: Float(x) + 0.9, z: Float(z), turn: 270, coordinator: coordinator)
             }
         }
     }
@@ -231,7 +231,7 @@ struct SceneKitView: UIViewRepresentable {
             guard let hit = results.first else { return }
 
             // Convert hit point to grid cell
-            let p = hit.worldPosition
+            let p = hit.localPosition
             let gx = Int((p.x - SceneKitView.originX) / SceneKitView.cell)
             let gz = Int((p.z - SceneKitView.originZ) / SceneKitView.cell)
             guard gx >= 0, gx < BuilderState.gridW, gz >= 0, gz < BuilderState.gridD else { return }
