@@ -142,7 +142,7 @@ struct SceneKitView: UIViewRepresentable {
             if piece.kind == "bar" && game.staff.first(where: { $0.role == StaffRole.bartender }) != nil {
                 addStaffNode(view: view, name: "bartender", x: x, z: z + 0.9, turn: 180, coordinator: coordinator)
             }
-            if piece.kind == "piano" && game.staff.contains(where: { $0.role == StaffRole.piano }) {
+            if piece.kind == "piano" && game.staff.first(where: { $0.role == StaffRole.piano }) != nil {
                 addStaffNode(view: view, name: "pianoplayer", x: x + 0.9, z: z, turn: 270, coordinator: coordinator)
             }
         }
@@ -177,7 +177,7 @@ struct SceneKitView: UIViewRepresentable {
             if coordinator.customerNodes[customer.id.uuidString] == nil {
                 let node = customerNode(customer)
                 if let node = node {
-                    let x = SceneKitView.originX + CGFloat(1 + index) * cell
+                    let x = SceneKitView.originX + CGFloat(1 + index) * SceneKitView.cell
                     node.position = SCNVector3(x, 0, SceneKitView.originZ + 2.5 * cell)
                     node.eulerAngles.y = Float.pi
                     scene.rootNode.addChildNode(node)
