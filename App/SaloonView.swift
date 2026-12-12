@@ -8,7 +8,7 @@ struct SaloonView: View {
         VStack(spacing: 12) {
             // Header with money and reputation
             HStack {
-                CoinBadge(money: game.state.money)
+                CoinBadge(amount: game.state.money)
                 Spacer()
                 Text("Rep: \(Int(game.state.reputation))")
                     .font(.caption)
@@ -82,7 +82,7 @@ struct CustomerAtBar: View {
                     .foregroundColor(Palette.woodLight)
                 
                 // Order bubble
-                OrderBubble(item: customer.order, patience: customer.patience)
+                OrderBubble(item: customer.order)
                 
                 // Patience bar
                 PatienceBar(value: customer.patience, max: customer.maxPatience)
@@ -104,7 +104,7 @@ struct CustomerAtBar: View {
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 8)
-        .background(Palette.woodMedium)
+        .background(Palette.woodLight.opacity(0.25))
         .cornerRadius(8)
     }
 }
