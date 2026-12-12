@@ -123,8 +123,8 @@ struct SceneKitView: UIViewRepresentable {
             for child in modelScene.rootNode.childNodes {
                 node.addChildNode(child)
             }
-            let x = SceneKitView.originX + (CGFloat(piece.gx) + 0.5) * cell
-            let z = SceneKitView.originZ + (CGFloat(piece.gz) + 0.5) * cell
+            let x = SceneKitView.originX + (CGFloat(piece.gx) + 0.5) * SceneKitView.cell
+            let z = SceneKitView.originZ + (CGFloat(piece.gz) + 0.5) * SceneKitView.cell
             let stack = builder.stackCount(gx: piece.gx, gz: piece.gz)
             var y: Float = 0
             if piece.kind == "floor" { y = 0 }
@@ -139,7 +139,7 @@ struct SceneKitView: UIViewRepresentable {
 
             // Staff figures: bartender behind the bar, cook near the kitchen side,
             // piano player beside the piano. They give the room life.
-            if piece.kind == "bar" && game.staff.contains(where: { $0.role == StaffRole.bartender }) {
+            if piece.kind == "bar" && game.staff.first(where: { $0.role == StaffRole.bartender }) != nil {
                 addStaffNode(view: view, name: "bartender", x: x, z: z + 0.9, turn: 180, coordinator: coordinator)
             }
             if piece.kind == "piano" && game.staff.contains(where: { $0.role == StaffRole.piano }) {
