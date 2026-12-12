@@ -63,19 +63,19 @@ struct SceneKitView: UIViewRepresentable {
         }
         scene.rootNode.addChildNode(gridNode)
 
-        // Lighting: warm lantern-lit interior, dimmer so the wood tones read
+        // Lighting: warm lantern-lit interior with brighter ambient so wood tones read
         let ambient = SCNLight()
         ambient.type = .ambient
-        ambient.intensity = 25
-        ambient.color = UIColor(red: 0.85, green: 0.78, blue: 0.65, alpha: 1)
+        ambient.intensity = 60
+        ambient.color = UIColor(red: 0.92, green: 0.85, blue: 0.72, alpha: 1)
         let ambientNode = SCNNode()
         ambientNode.light = ambient
         scene.rootNode.addChildNode(ambientNode)
 
         let sun = SCNLight()
         sun.type = .directional
-        sun.intensity = 45
-        sun.color = UIColor(red: 1.0, green: 0.92, blue: 0.78, alpha: 1)
+        sun.intensity = 100
+        sun.color = UIColor(red: 1.0, green: 0.94, blue: 0.82, alpha: 1)
         let sunNode = SCNNode()
         sunNode.light = sun
         sunNode.eulerAngles = SCNVector3(-Float.pi / 4, Float.pi / 5, 0)
@@ -84,8 +84,8 @@ struct SceneKitView: UIViewRepresentable {
         // Warm lantern lights for atmosphere
         let lantern1 = SCNLight()
         lantern1.type = .omni
-        lantern1.intensity = 40
-        lantern1.color = UIColor(red: 1.0, green: 0.85, blue: 0.5, alpha: 1)
+        lantern1.intensity = 70
+        lantern1.color = UIColor(red: 1.0, green: 0.87, blue: 0.55, alpha: 1)
         let lantern1Node = SCNNode()
         lantern1Node.light = lantern1
         lantern1Node.position = SCNVector3(-2, 2, 2)
@@ -93,8 +93,8 @@ struct SceneKitView: UIViewRepresentable {
 
         let lantern2 = SCNLight()
         lantern2.type = .omni
-        lantern2.intensity = 40
-        lantern2.color = UIColor(red: 1.0, green: 0.80, blue: 0.55, alpha: 1)
+        lantern2.intensity = 70
+        lantern2.color = UIColor(red: 1.0, green: 0.82, blue: 0.58, alpha: 1)
         let lantern2Node = SCNNode()
         lantern2Node.light = lantern2
         lantern2Node.position = SCNVector3(2, 2, -2)

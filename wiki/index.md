@@ -11,7 +11,7 @@ _Written by capyHub from the actual files after every change. Do not edit: it is
 - `App/GameState.swift` (423 lines) — defines: GameEvent, ActiveEvent, GameState, startTimer, tick, spawnCustomer, serviceSpeed, decorPatienceBonus, serveCustomer, staff, hire, train, payWages, upgrade — notes: [[bugs]] [[saloon-sim]] [[save]]
 - `App/Models.swift` (206 lines) — defines: CustomerType, MenuItem, StaffRole, StaffMember, Customer, SaloonState, unlockedAchievements, allAchievements, nextAchievementStep — notes: [[bugs]] [[saloon-sim]]
 - `App/SaloonApp.swift` (83 lines) — defines: SaloonApp, ContentView, tabButton — notes: [[bugs]] [[save]]
-- `App/SaloonArt.swift` (243 lines) — defines: Palette, PlankFloor, LogWall, BarCounter, BottleShelf, Bottle, Piano, CardTable, Lantern, WantedPoster, SaloonDoors, DoorPanel, OrderBubble
+- `App/SaloonArt.swift` (249 lines) — defines: Palette, PlankFloor, LogWall, BarCounter, BottleShelf, Bottle, Piano, CardTable, Lantern, WantedPoster, SaloonDoors, DoorPanel, OrderBubble
 - `App/SaloonScene3D.swift` (332 lines) — defines: SaloonScene3D, SceneKitView, makeUIView, updateUIView, syncPieces, modelFor, addStaffNode, syncCustomers, customerNode, makeCoordinator, Coordinator, handleTap, showHighlight — notes: [[bugs]]
 - `App/SaloonView.swift` (252 lines) — defines: SaloonView, CustomerAtBar, eventBanner, Customer3DModel, SceneKitCustomerView, makeUIView, updateUIView — notes: [[bugs]] [[events]] [[saloon-sim]]
 - `App/ShopView.swift` (111 lines) — defines: ShopView, upgradeRow — notes: [[bugs]] [[saloon-sim]] [[shop]]

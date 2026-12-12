@@ -228,15 +228,21 @@ struct OrderBubble: View {
     var body: some View {
         VStack(spacing: 2) {
             Text(item.name)
-                .font(.system(size: 11, weight: .semibold, design: .serif))
+                .font(.system(size: 11, weight: .bold, design: .serif))
                 .foregroundStyle(Palette.ink)
-            Text(item.isFood ? "food" : "drink")
+            Text(item.isFood ? "🍖 food" : "🍺 drink")
                 .font(.system(size: 9, design: .serif))
                 .foregroundStyle(Palette.ink.opacity(0.7))
         }
-        .padding(.horizontal, 8).padding(.vertical, 4)
-        .background(Palette.cream)
-        .overlay(Capsule().stroke(Palette.ink.opacity(0.4), lineWidth: 1))
+        .padding(.horizontal, 10).padding(.vertical, 5)
+        .background(
+            LinearGradient(colors: [Palette.cream, Palette.cream.opacity(0.9)], 
+                         startPoint: .top, endPoint: .bottom)
+        )
+        .overlay(
+            Capsule().stroke(Palette.woodDark.opacity(0.6), lineWidth: 1.5)
+        )
         .clipShape(Capsule())
+        .shadow(color: Palette.ink.opacity(0.2), radius: 2, x: 0, y: 1)
     }
 }

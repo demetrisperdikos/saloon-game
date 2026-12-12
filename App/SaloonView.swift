@@ -240,7 +240,7 @@ struct SceneKitCustomerView: UIViewRepresentable {
             if let bbox = bbox {
                 let height = bbox.max.y - bbox.min.y
                 if height > 0 {
-                    let scale = 1.8 / height
+                    let scale = 2.0 / height
                     uiView.scene?.rootNode.scale = SCNVector3(scale, scale, scale)
                 }
                 let centerX = (bbox.min.x + bbox.max.x) / 2
