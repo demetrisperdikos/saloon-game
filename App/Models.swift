@@ -36,7 +36,7 @@ struct MenuItem: Identifiable, Codable {
     static let all: [MenuItem] = [
         MenuItem(id: "whiskey",   name: "Whiskey",        isFood: false, price: 3,  unlockLevel: 1),
         MenuItem(id: "beer",      name: "Beer",           isFood: false, price: 2,  unlockLevel: 1),
-        MenuItem(id: "coffee",    name: "Coffee",         isFood: false, price: 1,  unlockLevel: 1),
+        MenuItem(id: "coffee",    name: "Joe",            isFood: false, price: 1,  unlockLevel: 1),
         MenuItem(id: "stew",      name: "Bean Stew",      isFood: true,  price: 4,  unlockLevel: 2),
         MenuItem(id: "pie",       name: "Dust Bowl Pie",  isFood: true,  price: 5,  unlockLevel: 3),
         MenuItem(id: "brandy",    name: "Brandy",         isFood: false, price: 6,  unlockLevel: 4),

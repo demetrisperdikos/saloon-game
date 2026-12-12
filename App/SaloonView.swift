@@ -87,7 +87,7 @@ struct SaloonView: View {
         var body: some View {
             VStack(spacing: 4) {
                 OrderBubble(item: customer.order)
-                // Use the 3D customer model for consistency with the saloon scene
+                // Use the 3D customer model for consistency with the main scene
                 Customer3DModel(type: customer.type, served: customer.served)
                     .frame(width: 80, height: 100)
                 PatienceBar(patience: customer.patience, maxPatience: customer.maxPatience)
