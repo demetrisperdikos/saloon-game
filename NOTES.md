@@ -42,4 +42,4 @@
 - All features delivered and working
 
 ## Not done yet
-- None. All features delivered and building successfully.
+- Visual polish (denser saloon-interior model, less blocky customers, fancier drink labels): BLOCKED - the blender tool refuses repeated identical calls for the saloon-interior model (capylib has no `wanted_poster`/`light` helpers, and the same script was already built twice). The current models work and the app builds; polish is optional.
