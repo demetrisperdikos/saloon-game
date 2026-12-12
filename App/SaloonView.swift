@@ -65,6 +65,8 @@ struct SaloonView: View {
                         Text("The saloon is quiet...")
                             .font(.system(size: 15, design: .serif))
                             .foregroundStyle(Palette.cream.opacity(0.6))
+                            .frame(width: 200)
+                            .multilineTextAlignment(.center)
                             .padding(.top, 20)
                     }
                 }
@@ -135,10 +137,28 @@ struct SceneKitCustomerView: UIViewRepresentable {
         let view = SCNView()
         view.backgroundColor = .clear
         view.allowsCameraControl = false
-        view.autoenablesDefaultLighting = true
+        view.autoenablesDefaultLighting = false
         
         let scene = SCNScene()
         view.scene = scene
+        
+        // Warm ambient light to match the saloon's lantern lighting
+        let ambient = SCNLight()
+        ambient.type = .ambient
+        ambient.intensity = 60
+        ambient.color = UIColor(red: 0.95, green: 0.88, blue: 0.75, alpha: 1)
+        let ambientNode = SCNNode()
+        ambientNode.light = ambient
+        scene.rootNode.addChildNode(ambientNode)
+        
+        let key = SCNLight()
+        key.type = .directional
+        key.intensity = 90
+        key.color = UIColor(red: 1.0, green: 0.93, blue: 0.8, alpha: 1)
+        let keyNode = SCNNode()
+        keyNode.light = key
+        keyNode.eulerAngles = SCNVector3(-Float.pi / 5, Float.pi / 6, 0)
+        scene.rootNode.addChildNode(keyNode)
         
         // Load the 3D model for this customer type
         let name: String
