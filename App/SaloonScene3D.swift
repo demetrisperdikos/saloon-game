@@ -132,7 +132,7 @@ struct SceneKitView: UIViewRepresentable {
                 // walls stack upward
                 y = Float(max(0, stack - 1)) * 1.2
             }
-            node.position = SCNVector3(x, y, z)
+            node.position = SCNVector3(Float(x), Float(y), Float(z))
             node.eulerAngles.y = Float(piece.turn) * .pi / 180
             scene.rootNode.addChildNode(node)
             coordinator.pieceNodes.append(node)
