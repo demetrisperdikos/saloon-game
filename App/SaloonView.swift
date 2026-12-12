@@ -12,7 +12,7 @@ struct SaloonView: View {
                 CoinBadge(amount: game.state.money)
                 Spacer()
                 Text("Rep: \(Int(game.state.reputation))")
-                    .font(.caption)
+                    .font(.system(size: 13, design: .serif))
                     .foregroundColor(Palette.woodLight)
             }
             .padding(.horizontal)
@@ -85,8 +85,7 @@ struct CustomerAtBar: View {
             
             VStack(alignment: .leading, spacing: 6) {
                 Text(customer.type.rawValue)
-                    .font(.subheadline)
-                    .fontWeight(.semibold)
+                    .font(.system(size: 15, weight: .semibold, design: .serif))
                     .foregroundColor(Palette.woodLight)
                 
                 // Order bubble
@@ -103,18 +102,25 @@ struct CustomerAtBar: View {
                 SaloonButton(title: "Serve", action: { game.serveCustomer(id: customer.id) })
             } else {
                 Text("✓ Served")
-                    .font(.caption)
+                    .font(.system(size: 13, design: .serif))
                     .foregroundColor(.green)
             }
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 10)
-        .background(Palette.woodLight.opacity(0.25))
+        .background(
+            LinearGradient(
+                gradient: Gradient(colors: [Palette.woodLight.opacity(0.3), Palette.woodLight.opacity(0.15)]),
+                startPoint: .top,
+                endPoint: .bottom
+            )
+        )
         .cornerRadius(10)
         .overlay(
             RoundedRectangle(cornerRadius: 10)
-                .strokeBorder(Palette.woodDark.opacity(0.5), lineWidth: 1)
+                .strokeBorder(Palette.woodDark.opacity(0.6), lineWidth: 1.5)
         )
+        .shadow(color: Palette.woodDark.opacity(0.3), radius: 3, x: 0, y: 1)
     }
 }
 
@@ -214,6 +220,14 @@ struct SceneKitCustomerView: UIViewRepresentable {
             for child in uiView.scene?.rootNode.childNodes ?? [] {
                 if child.geometry != nil {
                     child.geometry?.firstMaterial?.diffuse.contents = UIColor(red: 0.95, green: 0.85, blue: 0.55, alpha: 1)
+                }
+            }
+        } else {
+            // Restore original colors when not served
+            for child in uiView.scene?.rootNode.childNodes ?? [] {
+                if child.geometry != nil {
+                    // Reset to default material color (the model's original)
+                    child.geometry?.firstMaterial?.diffuse.contents = UIColor.white
                 }
             }
         }
