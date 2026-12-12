@@ -49,59 +49,83 @@ struct CoinBadge: View {
     }
 }
 
-/// Hand-drawn western customer art: stylized face with hat, more detailed and charming.
+/// Hand-drawn western customer art: warm skin, hat, kerchief, eyes - never a black silhouette.
 struct CustomerArt: View {
     var type: CustomerType
     var body: some View {
+        let skin = faceColor(type)
+        let hat = hatColor(type)
         ZStack {
-            // Face base
-            RoundedRectangle(cornerRadius: 8)
-                .fill(faceColor(type))
-                .frame(width: 48, height: 52)
+            // Head: warm skin tone with a soft outline so it never reads as black
+            RoundedRectangle(cornerRadius: 10)
+                .fill(skin)
+                .frame(width: 44, height: 46)
+                .overlay(
+                    RoundedRectangle(cornerRadius: 10)
+                        .strokeBorder(Color(red: 0.25, green: 0.15, blue: 0.08).opacity(0.5), lineWidth: 2)
+                )
             // Hat brim
             RoundedRectangle(cornerRadius: 4)
-                .fill(hatColor(type))
-                .frame(width: 56, height: 8)
-                .offset(y: -30)
+                .fill(hat)
+                .frame(width: 54, height: 8)
+                .offset(y: -26)
+                .overlay(
+                    RoundedRectangle(cornerRadius: 4)
+                        .strokeBorder(Color(red: 0.2, green: 0.12, blue: 0.06), lineWidth: 1.5)
+                )
             // Hat crown
             RoundedRectangle(cornerRadius: 6)
-                .fill(hatColor(type))
-                .frame(width: 36, height: 14)
-                .offset(y: -38)
-            // Eyes with detail
-            HStack(spacing: 10) {
+                .fill(hat)
+                .frame(width: 34, height: 13)
+                .offset(y: -34)
+                .overlay(
+                    RoundedRectangle(cornerRadius: 6)
+                        .strokeBorder(Color(red: 0.2, green: 0.12, blue: 0.06), lineWidth: 1.5)
+                )
+            // Eyes: white with dark pupils, friendly
+            HStack(spacing: 9) {
                 ZStack {
-                    Circle().fill(Color.white).frame(width: 8, height: 8)
-                    Circle().fill(Color.black).frame(width: 5, height: 5)
+                    Circle().fill(Color.white).frame(width: 9, height: 9)
+                    Circle().fill(Color(red: 0.2, green: 0.12, blue: 0.06)).frame(width: 5, height: 5)
                 }
                 ZStack {
-                    Circle().fill(Color.white).frame(width: 8, height: 8)
-                    Circle().fill(Color.black).frame(width: 5, height: 5)
+                    Circle().fill(Color.white).frame(width: 9, height: 9)
+                    Circle().fill(Color(red: 0.2, green: 0.12, blue: 0.06)).frame(width: 5, height: 5)
                 }
             }
-            .offset(y: -10)
-            // Mustache for character
-            if type == .cowboy || type == .outlaw {
+            .offset(y: -8)
+            // Kerchief / beard detail per type
+            if type == .cowboy {
                 RoundedRectangle(cornerRadius: 3)
-                    .fill(Color(red: 0.3, green: 0.2, blue: 0.1))
-                    .frame(width: 20, height: 4)
-                    .offset(y: 8)
+                    .fill(Color(red: 0.75, green: 0.25, blue: 0.2))
+                    .frame(width: 22, height: 6)
+                    .offset(y: 14)
+            } else if type == .prospector {
+                RoundedRectangle(cornerRadius: 4)
+                    .fill(Color(red: 0.55, green: 0.48, blue: 0.38))
+                    .frame(width: 24, height: 8)
+                    .offset(y: 14)
+            } else {
+                RoundedRectangle(cornerRadius: 3)
+                    .fill(Color(red: 0.65, green: 0.2, blue: 0.18))
+                    .frame(width: 24, height: 7)
+                    .offset(y: 13)
             }
         }
-        .frame(height: 64)
+        .frame(height: 60)
     }
     private func faceColor(_ t: CustomerType) -> Color {
         switch t {
-        case .cowboy: return Color(red: 0.85, green: 0.6, blue: 0.4)
-        case .prospector: return Color(red: 0.7, green: 0.65, blue: 0.55)
-        case .outlaw: return Color(red: 0.55, green: 0.35, blue: 0.35)
+        case .cowboy: return Color(red: 0.91, green: 0.72, blue: 0.54)
+        case .prospector: return Color(red: 0.85, green: 0.66, blue: 0.47)
+        case .outlaw: return Color(red: 0.79, green: 0.6, blue: 0.44)
         }
     }
     private func hatColor(_ t: CustomerType) -> Color {
         switch t {
-        case .cowboy: return Color(red: 0.5, green: 0.3, blue: 0.15)
-        case .prospector: return Color(red: 0.4, green: 0.4, blue: 0.45)
-        case .outlaw: return Color(red: 0.2, green: 0.15, blue: 0.15)
+        case .cowboy: return Color(red: 0.48, green: 0.32, blue: 0.19)
+        case .prospector: return Color(red: 0.48, green: 0.29, blue: 0.16)
+        case .outlaw: return Color(red: 0.16, green: 0.16, blue: 0.2)
         }
     }
 }
