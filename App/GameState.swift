@@ -254,12 +254,6 @@ final class GameState: ObservableObject {
                 state.staff[i].daysWorked += 1
             }
         }
-        // A saloon day passes: reputation slowly grows with a full house.
-        state.day += 1
-        if customers.count >= maxCustomers - 1 && Double.random(in: 0...1) < 0.5 {
-            state.reputation = min(10, state.reputation + 1)
-            message = "A busy day! Reputation rose to \(state.reputation)."
-        }
     }
 
     // MARK: - Upgrades
@@ -353,9 +347,10 @@ final class GameState: ObservableObject {
 
     private func checkAchievements() {
         let titles = unlockedAchievements(state)
-        if titles.count > lastAchievement.count {
+        let newTitles = Set(titles).subtracting(Set(lastAchievement.components(separatedBy: "|")))
+        if !newTitles.isEmpty {
             lastAchievement = titles.joined(separator: "|")
-            message = "Achievement unlocked: \(titles.last ?? "")"
+            message = "Achievement unlocked: \(newTitles.first ?? "")"
         }
     }
 

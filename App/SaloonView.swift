@@ -63,6 +63,15 @@ struct SaloonView: View {
                 .font(.system(size: 16, weight: .bold, design: .serif))
                 .foregroundColor(Palette.woodLight)
             Spacer()
+            Button("Handle") {
+                game.handleEvent()
+            }
+            .font(.system(size: 13, weight: .semibold, design: .serif))
+            .foregroundColor(Palette.woodLight)
+            .padding(.horizontal, 10)
+            .padding(.vertical, 5)
+            .background(Palette.woodDark)
+            .cornerRadius(6)
             Text("\(Int(event.timeLeft))s")
                 .font(.system(size: 12, design: .serif))
                 .foregroundColor(Palette.woodLight.opacity(0.7))
