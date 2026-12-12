@@ -47,15 +47,15 @@ struct SceneKitView: UIViewRepresentable {
         // Grid helper lines so the player sees the cells
         let gridNode = SCNNode()
         for i in 0...BuilderState.gridW {
-            let line = SCNNode(geometry: SCNBox(width: 0.02, height: 0.02, length: CGFloat(BuilderState.gridD) * cell))
+            let line = SCNNode(geometry: SCNBox(width: 0.02, height: 0.02, length: CGFloat(BuilderState.gridD) * CGFloat(cell), chamferRadius: 0))
             line.geometry?.firstMaterial?.diffuse.contents = UIColor(red: 0.9, green: 0.8, blue: 0.6, alpha: 0.5)
-            line.position = SCNVector3(originX + Float(i) * cell, 0.01, 0)
+            line.position = SCNVector3(SceneKitView.originX + CGFloat(i) * CGFloat(cell), 0.01, 0)
             gridNode.addChildNode(line)
         }
         for j in 0...BuilderState.gridD {
-            let line = SCNNode(geometry: SCNBox(width: CGFloat(BuilderState.gridW) * cell, height: 0.02, length: 0.02))
+            let line = SCNNode(geometry: SCNBox(width: CGFloat(BuilderState.gridW) * CGFloat(cell), height: 0.02, length: 0.02, chamferRadius: 0))
             line.geometry?.firstMaterial?.diffuse.contents = UIColor(red: 0.9, green: 0.8, blue: 0.6, alpha: 0.5)
-            line.position = SCNVector3(0, 0.01, originZ + Float(j) * cell)
+            line.position = SCNVector3(0, 0.01, SceneKitView.originZ + CGFloat(j) * CGFloat(cell))
             gridNode.addChildNode(line)
         }
         scene.rootNode.addChildNode(gridNode)
@@ -123,8 +123,8 @@ struct SceneKitView: UIViewRepresentable {
             for child in modelScene.rootNode.childNodes {
                 node.addChildNode(child)
             }
-            let x = originX + (Float(piece.gx) + 0.5) * cell
-            let z = originZ + (Float(piece.gz) + 0.5) * cell
+            let x = SceneKitView.originX + (CGFloat(piece.gx) + 0.5) * CGFloat(cell)
+            let z = SceneKitView.originZ + (CGFloat(piece.gz) + 0.5) * CGFloat(cell)
             let stack = builder.stackCount(gx: piece.gx, gz: piece.gz)
             var y: Float = 0
             if piece.kind == "floor" { y = 0 }
@@ -139,10 +139,10 @@ struct SceneKitView: UIViewRepresentable {
 
             // Staff figures: bartender behind the bar, cook near the kitchen side,
             // piano player beside the piano. They give the room life.
-            if piece.kind == "bar" && !game.staff.contains(where: { $0.role == .bartender }) {
+            if piece.kind == "bar" && game.staff.contains(where: { $0.role == .bartender }) {
                 addStaffNode(view: view, name: "bartender", x: x, z: z + 0.9, turn: 180, coordinator: coordinator)
             }
-            if piece.kind == "piano" && !game.staff.contains(where: { $0.role == .piano }) {
+            if piece.kind == "piano" && game.staff.contains(where: { $0.role == .piano }) {
                 addStaffNode(view: view, name: "pianoplayer", x: x + 0.9, z: z, turn: 270, coordinator: coordinator)
             }
         }
@@ -177,15 +177,15 @@ struct SceneKitView: UIViewRepresentable {
             if coordinator.customerNodes[customer.id.uuidString] == nil {
                 let node = customerNode(customer)
                 if let node = node {
-                    let x = originX + Float(1 + index) * cell
-                    node.position = SCNVector3(x, 0, originZ + 2.5 * cell)
+                    let x = SceneKitView.originX + CGFloat(1 + index) * CGFloat(cell)
+                    node.position = SCNVector3(x, 0, SceneKitView.originZ + 2.5 * CGFloat(cell))
                     node.eulerAngles.y = Float.pi
                     scene.rootNode.addChildNode(node)
                     coordinator.customerNodes[customer.id.uuidString] = node
                 }
             } else if let existing = coordinator.customerNodes[customer.id.uuidString] {
-                let x = originX + Float(1 + index) * cell
-                existing.position = SCNVector3(x, 0, originZ + 2.5 * cell)
+                let x = SceneKitView.originX + CGFloat(1 + index) * CGFloat(cell)
+                existing.position = SCNVector3(x, 0, SceneKitView.originZ + 2.5 * CGFloat(cell))
             }
         }
 
@@ -232,8 +232,8 @@ struct SceneKitView: UIViewRepresentable {
 
             // Convert hit point to grid cell
             let p = hit.worldPosition
-            let gx = Int((p.x - originX) / cell)
-            let gz = Int((p.z - originZ) / cell)
+            let gx = Int((p.x - CGFloat(SceneKitView.originX)) / CGFloat(cell))
+            let gz = Int((p.z - CGFloat(SceneKitView.originZ)) / CGFloat(cell))
             guard gx >= 0, gx < BuilderState.gridW, gz >= 0, gz < BuilderState.gridD else { return }
 
             // If tapping an existing piece, remove it (long press style: tap on piece removes)
