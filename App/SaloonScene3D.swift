@@ -361,8 +361,10 @@ struct SceneKitView: UIViewRepresentable {
             }
 
             // Place the selected piece and deduct money once
-            if builder.placeAndCharge(gx: gx, gz: gz, money: game.state.money) {
-                game.state.money = builder.deductPrice(game.state.money)
+            let item = buildCatalog.first { $0.kind == builder.selected } ?? buildCatalog[0]
+            if builder.canPlace(gx: gx, gz: gz) && game.state.money >= item.price {
+                builder.pieces.append(PlacedPiece(kind: item.kind, gx: gx, gz: gz, turn: builder.turn))
+                game.state.money -= item.price
                 builder.save()
                 game.save()
                 showHighlight(gx: gx, gz: gz)

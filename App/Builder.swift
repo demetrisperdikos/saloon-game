@@ -54,16 +54,8 @@ final class BuilderState: ObservableObject {
            let saved = try? JSONDecoder().decode([PlacedPiece].self, from: data) {
             pieces = saved
         } else {
-            // Starter saloon so the first launch already looks like a real room
-            pieces = [
-                PlacedPiece(kind: "floor", gx: 3, gz: 2, turn: 0),
-                PlacedPiece(kind: "floor", gx: 4, gz: 2, turn: 0),
-                PlacedPiece(kind: "floor", gx: 3, gz: 3, turn: 0),
-                PlacedPiece(kind: "floor", gx: 4, gz: 3, turn: 0),
-                PlacedPiece(kind: "bar", gx: 3, gz: 2, turn: 0),
-                PlacedPiece(kind: "stool", gx: 3, gz: 3, turn: 0),
-                PlacedPiece(kind: "stool", gx: 4, gz: 3, turn: 0),
-            ]
+            // Starter saloon: a full 8×6 room so the first launch already looks like a real place
+            pieces = starterSaloon()
         }
     }
     @Published var selected: String = "floor"
@@ -130,5 +122,55 @@ final class BuilderState: ObservableObject {
 
     func rotate() {
         turn = (turn + 90) % 360
+    }
+
+    /// A complete starter saloon: floor everywhere, walls around the edges,
+    /// a door, windows, the bar with stools, tables, chairs, piano, poker
+    /// table, shelves, lamps, plants, rug and a wanted poster.
+    static func starterSaloon() -> [PlacedPiece] {
+        var p = [PlacedPiece]()
+        // Floor: every cell
+        for gx in 0..<gridW {
+            for gz in 0..<gridD {
+                p.append(PlacedPiece(kind: "floor", gx: gx, gz: gz, turn: 0))
+            }
+        }
+        // Walls: back row (z=0) and side columns
+        for gx in 0..<gridW { p.append(PlacedPiece(kind: "wall", gx: gx, gz: 0, turn: 0)) }
+        for gz in 1..<gridD { p.append(PlacedPiece(kind: "wall", gx: 0, gz: gz, turn: 90)) }
+        for gz in 1..<gridD { p.append(PlacedPiece(kind: "wall", gx: gridW - 1, gz: gz, turn: 270)) }
+        // Door in the front wall (z = gridD-1), centre
+        p.append(PlacedPiece(kind: "door", gx: 4, gz: gridD - 1, turn: 0))
+        // Windows on the back wall
+        p.append(PlacedPiece(kind: "window", gx: 2, gz: 0, turn: 0))
+        p.append(PlacedPiece(kind: "window", gx: 6, gz: 0, turn: 0))
+        // Bar counter along the back, with stools in front
+        p.append(PlacedPiece(kind: "bar", gx: 3, gz: 1, turn: 0))
+        p.append(PlacedPiece(kind: "bar", gx: 4, gz: 1, turn: 0))
+        p.append(PlacedPiece(kind: "stool", gx: 3, gz: 2, turn: 0))
+        p.append(PlacedPiece(kind: "stool", gx: 4, gz: 2, turn: 0))
+        p.append(PlacedPiece(kind: "stool", gx: 5, gz: 2, turn: 0))
+        // Shelf behind the bar
+        p.append(PlacedPiece(kind: "shelf", gx: 3, gz: 0, turn: 0))
+        p.append(PlacedPiece(kind: "shelf", gx: 4, gz: 0, turn: 0))
+        // Piano in the corner
+        p.append(PlacedPiece(kind: "piano", gx: 7, gz: 1, turn: 270))
+        // Poker table with chairs
+        p.append(PlacedPiece(kind: "poker", gx: 2, gz: 4, turn: 0))
+        p.append(PlacedPiece(kind: "chair", gx: 1, gz: 4, turn: 90))
+        p.append(PlacedPiece(kind: "chair", gx: 3, gz: 4, turn: 270))
+        // Dining tables with chairs
+        p.append(PlacedPiece(kind: "table", gx: 5, gz: 4, turn: 0))
+        p.append(PlacedPiece(kind: "chair", gx: 5, gz: 3, turn: 0))
+        p.append(PlacedPiece(kind: "chair", gx: 5, gz: 5, turn: 180))
+        // Rug, lamps, plants, poster
+        p.append(PlacedPiece(kind: "rug", gx: 3, gz: 3, turn: 0))
+        p.append(PlacedPiece(kind: "rug", gx: 4, gz: 3, turn: 0))
+        p.append(PlacedPiece(kind: "lamp", gx: 1, gz: 2, turn: 0))
+        p.append(PlacedPiece(kind: "lamp", gx: 6, gz: 2, turn: 0))
+        p.append(PlacedPiece(kind: "plant", gx: 0, gz: 5, turn: 0))
+        p.append(PlacedPiece(kind: "plant", gx: 7, gz: 5, turn: 0))
+        p.append(PlacedPiece(kind: "poster", gx: 1, gz: 0, turn: 0))
+        return p
     }
 }
