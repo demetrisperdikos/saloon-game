@@ -65,7 +65,7 @@ struct SceneKitView: UIViewRepresentable {
         // Lighting: warm sunset over the desert
         let ambient = SCNLight()
         ambient.type = .ambient
-        ambient.intensity = 200
+        ambient.intensity = 300
         ambient.color = UIColor(red: 0.95, green: 0.88, blue: 0.78, alpha: 1)
         let ambientNode = SCNNode()
         ambientNode.light = ambient
@@ -73,7 +73,7 @@ struct SceneKitView: UIViewRepresentable {
 
         let sun = SCNLight()
         sun.type = .directional
-        sun.intensity = 500
+        sun.intensity = 800
         sun.color = UIColor(red: 1.0, green: 0.85, blue: 0.65, alpha: 1)
         let sunNode = SCNNode()
         sunNode.light = sun
@@ -83,9 +83,9 @@ struct SceneKitView: UIViewRepresentable {
         // Camera: angled view of the whole plot
         let camera = SCNNode()
         let cam = SCNCamera()
-        cam.fieldOfView = 60
+        cam.fieldOfView = 70
         camera.camera = cam
-        camera.position = SCNVector3(0, 6, 10)
+        camera.position = SCNVector3(0, 8, 12)
         camera.look(at: SCNVector3(0, 1, 0))
         scene.rootNode.addChildNode(camera)
 
@@ -256,18 +256,21 @@ struct SceneKitView: UIViewRepresentable {
             // If tapping an existing piece, remove it
             if pieceNodes.contains(where: { $0 === hit.node }) {
                 builder.removeAt(gx: gx, gz: gz)
+                builder.save()
                 return
             }
             
             // Check if cell is occupied - if so, remove instead of place
             if builder.occupied(gx: gx, gz: gz) {
                 builder.removeAt(gx: gx, gz: gz)
+                builder.save()
                 return
             }
 
             // Place the selected piece
             if builder.placeAndCharge(gx: gx, gz: gz, money: game.state.money) {
                 game.state.money -= buildCatalog.first { $0.kind == builder.selected }?.price ?? 0
+                builder.save()
                 showHighlight(gx: gx, gz: gz)
             }
         }
