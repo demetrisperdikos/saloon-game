@@ -92,7 +92,7 @@ struct SceneKitView: UIViewRepresentable {
 
         let lantern2 = SCNLight()
         lantern2.type = .omni
-        lantern2.intensity = 250
+        lantern2.intensity = 120
         lantern2.color = UIColor(red: 1.0, green: 0.80, blue: 0.55, alpha: 1)
         let lantern2Node = SCNNode()
         lantern2Node.light = lantern2
