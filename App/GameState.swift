@@ -415,6 +415,8 @@ final class GameState: ObservableObject {
         activeEvent = nil
         milestones.removeAll()
         lastAchievement = ""
+        UserDefaults.standard.removeObject(forKey: GameState.saveKey)
+        UserDefaults.standard.removeObject(forKey: GameState.metaKey)
         UserDefaults.standard.removeObject(forKey: "saloonPieces")
         save()
     }
