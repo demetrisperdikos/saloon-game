@@ -123,6 +123,13 @@ struct SceneKitView: UIViewRepresentable {
             for child in modelScene.rootNode.childNodes {
                 node.addChildNode(child)
             }
+            // Scale furniture to fit one cell
+            let bbox = node.boundingBox
+            let height = bbox.max.y - bbox.min.y
+            if height > 0 {
+                let scale = 1.0 / height
+                node.scale = SCNVector3(scale, scale, scale)
+            }
             let x = SceneKitView.originX + (CGFloat(piece.gx) + 0.5) * SceneKitView.cell
             let z = SceneKitView.originZ + (CGFloat(piece.gz) + 0.5) * SceneKitView.cell
             let stack = builder.stackCount(gx: piece.gx, gz: piece.gz)
