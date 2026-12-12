@@ -91,7 +91,7 @@ final class BuilderState: ObservableObject {
     }
 
     /// Helper: is this piece kind stackable?
-    private func isStackable(_ kind: String) -> Bool {
+    func isStackable(_ kind: String) -> Bool {
         return buildCatalog.first { $0.kind == kind }?.stackable ?? false
     }
 

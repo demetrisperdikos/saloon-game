@@ -109,7 +109,8 @@ struct SceneKitView: UIViewRepresentable {
 
     /// Rebuild the piece nodes from the builder state.
     func syncPieces(view: SCNView, builder: BuilderState) {
-        guard let scene = view.scene, let coordinator = context.coordinator else { return }
+        guard let scene = view.scene else { return }
+        let coordinator = makeCoordinator()
         // Remove old piece nodes
         for node in coordinator.pieceNodes { node.removeFromParentNode() }
         coordinator.pieceNodes.removeAll()
