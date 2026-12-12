@@ -83,8 +83,8 @@ struct SceneKitView: UIViewRepresentable {
         let cam = SCNCamera()
         cam.fieldOfView = 60
         camera.camera = cam
-        camera.position = SCNVector3(0, 8, 10)
-        camera.look(at: SCNVector3(0, 0, 0))
+        camera.position = SCNVector3(0, 6, 10)
+        camera.look(at: SCNVector3(0, 1, 0))
         scene.rootNode.addChildNode(camera)
 
         view.scene = scene
