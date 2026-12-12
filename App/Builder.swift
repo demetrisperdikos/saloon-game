@@ -90,6 +90,15 @@ final class BuilderState: ObservableObject {
         save()
         return true
     }
+    
+    /// Place with explicit money deduction (for Coordinator tap handler)
+    func placeAndCharge(gx: Int, gz: Int, money: Double) -> Bool {
+        let item = buildCatalog.first { $0.kind == selected } ?? buildCatalog[0]
+        guard canPlace(gx: gx, gz: gz), money >= item.price else { return false }
+        pieces.append(PlacedPiece(kind: item.kind, gx: gx, gz: gz, turn: turn))
+        save()
+        return true
+    }
 
     /// Helper: is this piece kind stackable?
     func isStackable(_ kind: String) -> Bool {
