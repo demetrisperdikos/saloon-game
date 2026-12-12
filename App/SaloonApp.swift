@@ -48,7 +48,7 @@ struct ContentView: View {
 
                 // Content
                 TabView(selection: $tab) {
-                    SaloonView(game: game).tag(0)
+                    SaloonView(game: game, builder: builder).tag(0)
                     StaffView(game: game).tag(1)
                     ShopView(game: game).tag(2)
                     AchievementsView(game: game).tag(3)
