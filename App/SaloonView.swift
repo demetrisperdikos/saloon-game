@@ -47,17 +47,27 @@ struct SaloonView: View {
             Image(systemName: iconName(event.type))
                 .foregroundColor(Palette.woodLight)
             Text(event.type.rawValue)
-                .font(.headline)
+                .font(.system(size: 16, weight: .bold, design: .serif))
                 .foregroundColor(Palette.woodLight)
             Spacer()
             Text("\(Int(event.timeLeft))s")
-                .font(.caption)
-                .foregroundColor(Palette.woodLight)
+                .font(.system(size: 12, design: .serif))
+                .foregroundColor(Palette.woodLight.opacity(0.7))
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 8)
-        .background(Palette.woodDark)
+        .background(
+            LinearGradient(
+                gradient: Gradient(colors: [Palette.woodDark, Palette.woodDark.opacity(0.8)]),
+                startPoint: .top,
+                endPoint: .bottom
+            )
+        )
         .cornerRadius(8)
+        .overlay(
+            RoundedRectangle(cornerRadius: 8)
+                .strokeBorder(Palette.woodLight.opacity(0.3), lineWidth: 1)
+        )
         .padding(.horizontal)
     }
     
@@ -130,6 +140,13 @@ struct Customer3DModel: View {
     
     var body: some View {
         SceneKitCustomerView(type: type, served: served)
+            .background(
+                LinearGradient(
+                    gradient: Gradient(colors: [Color(red: 0.35, green: 0.25, blue: 0.15), Color(red: 0.25, green: 0.18, blue: 0.10)]),
+                    startPoint: .top,
+                    endPoint: .bottom
+                )
+            )
     }
 }
 
