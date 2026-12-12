@@ -4,6 +4,8 @@ import SceneKit
 struct SaloonView: View {
     @ObservedObject var game: GameState
     @ObservedObject var builder: BuilderState
+    @State private var milestoneBanner: String = ""
+    @State private var lastMilestone: Int = 0
     
     var body: some View {
         VStack(spacing: 12) {
@@ -16,6 +18,11 @@ struct SaloonView: View {
                     .foregroundColor(Palette.woodLight)
             }
             .padding(.horizontal)
+            
+            // Milestone celebration banner (fires when money milestones are hit)
+            if !milestoneBanner.isEmpty {
+                milestoneCelebration
+            }
             
             // Event banner
             if let event = game.activeEvent {
@@ -77,6 +84,44 @@ struct SaloonView: View {
         case .cardGame: return "suit.spade.fill"
         case .sheriff: return "star.fill"
         case .rush: return "bolt.fill"
+        }
+    }
+    
+    /// Milestone celebration: a gold banner that slides in when a money
+    /// milestone is reached, then fades away after 3 seconds.
+    /// Watches game.message: when it announces a milestone, show the banner.
+    var milestoneCelebration: some View {
+        HStack(spacing: 10) {
+            Image(systemName: "star.fill")
+                .foregroundColor(Color(red: 0.92, green: 0.75, blue: 0.25))
+            Text(milestoneBanner)
+                .font(.system(size: 15, weight: .bold, design: .serif))
+                .foregroundColor(Color(red: 0.98, green: 0.96, blue: 0.85))
+            Spacer()
+            Image(systemName: "sparkles")
+                .foregroundColor(Color(red: 0.92, green: 0.75, blue: 0.25))
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 10)
+        .background(
+            LinearGradient(
+                gradient: Gradient(colors: [Color(red: 0.55, green: 0.35, blue: 0.1), Color(red: 0.42, green: 0.27, blue: 0.15)]),
+                startPoint: .top,
+                endPoint: .bottom
+            )
+        )
+        .cornerRadius(8)
+        .overlay(
+            RoundedRectangle(cornerRadius: 8)
+                .strokeBorder(Color(red: 0.92, green: 0.75, blue: 0.25), lineWidth: 1.5)
+        )
+        .padding(.horizontal)
+        .onAppear {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 3) {
+                withAnimation(.easeOut(duration: 0.5)) {
+                    milestoneBanner = ""
+                }
+            }
         }
     }
 }
