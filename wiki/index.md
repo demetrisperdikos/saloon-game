@@ -7,7 +7,7 @@ _Written by capyHub from the actual files after every change. Do not edit: it is
 - `App/AchievementsView.swift` (58 lines) — defines: AchievementsView, statRow — notes: [[bugs]]
 - `App/Assets.xcassets/AppIcon.appiconset/Contents.json` (15 lines)
 - `App/Assets.xcassets/Contents.json` (7 lines)
-- `App/Builder.swift` (126 lines) — defines: PlacedPiece, BuildItem, BuilderState, occupied, stackCount, canPlace, place, placeAndCharge, isStackable, removeAt, save, rotate
+- `App/Builder.swift` (128 lines) — defines: PlacedPiece, BuildItem, BuilderState, occupied, stackCount, canPlace, place, placeAndCharge, isStackable, removeAt, save, rotate
 - `App/GameState.swift` (434 lines) — defines: GameEvent, ActiveEvent, GameState, startTimer, tick, spawnCustomer, serviceSpeed, decorPatienceBonus, serveCustomer, staff, hire, train, payWages, upgrade — notes: [[bugs]] [[saloon-sim]] [[save]]
 - `App/Models.swift` (206 lines) — defines: CustomerType, MenuItem, StaffRole, StaffMember, Customer, SaloonState, unlockedAchievements, allAchievements, nextAchievementStep — notes: [[bugs]] [[saloon-sim]]
 - `App/SaloonApp.swift` (83 lines) — defines: SaloonApp, ContentView, tabButton — notes: [[bugs]] [[save]]
@@ -18,11 +18,11 @@ _Written by capyHub from the actual files after every change. Do not edit: it is
 - `App/StaffView.swift` (120 lines) — defines: StaffView, staffRow, hireRow — notes: [[bugs]] [[saloon-sim]] [[staff]]
 - `App/Widgets.swift` (283 lines) — defines: WoodPanel, CoinBadge, CustomerArt, faceColor, hatColor, PatienceBar, barColor, SaloonButton, TabButton, AchievementBadge, iconForAchievement, DecorItem, iconForDecor, StaffArt — notes: [[bugs]]
 - `preview/index.html` (1 lines)
-- `preview/log.txt` (0 lines)
+- `preview/log.txt` (3 lines)
 - `project.yml` (24 lines)
 - `README.md` (3 lines)
 
-Assets: App/Assets.xcassets/AppIcon.appiconset/ 1 files, App/Models/ 30 files, models_preview/ 30 files, preview/ 3 files
+Assets: App/Assets.xcassets/AppIcon.appiconset/ 1 files, App/Models/ 36 files, models_preview/ 36 files, preview/ 3 files
 
 ## Notes
 

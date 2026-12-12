@@ -36,7 +36,9 @@ let buildCatalog: [BuildItem] = [
     BuildItem(kind: "shelf",  label: "Shelf",      price: 30, w: 1, d: 1, model: "furn-shelf",      stackable: false),
     BuildItem(kind: "bench",  label: "Bench",      price: 15, w: 1, d: 1, model: "furn-bench",      stackable: false),
     BuildItem(kind: "lamp",   label: "Lamp",       price: 10, w: 1, d: 1, model: "furn-lamp",       stackable: true),
-    BuildItem(kind: "plant",  label: "Plant",      price: 8,  w: 1, d: 1, model: "plot-ground",     stackable: false),
+    BuildItem(kind: "plant",  label: "Plant",      price: 8,  w: 1, d: 1, model: "furn-plant",      stackable: false),
+    BuildItem(kind: "rug",    label: "Rug",        price: 12, w: 2, d: 1, model: "furn-rug",        stackable: true),
+    BuildItem(kind: "poster", label: "Wanted Poster", price: 6, w: 1, d: 1, model: "furn-wanted-poster", stackable: true),
 ]
 
 /// The builder state: grid of placed pieces + selected tool.
