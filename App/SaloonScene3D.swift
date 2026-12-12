@@ -97,20 +97,19 @@ struct SceneKitView: UIViewRepresentable {
         view.addGestureRecognizer(tap)
         context.coordinator.view = view
 
-        syncPieces(view: view, builder: builder)
+        syncPieces(view: view, builder: builder, coordinator: context.coordinator)
         syncCustomers(view: view, game: game, coordinator: context.coordinator)
         return view
     }
 
     func updateUIView(_ uiView: SCNView, context: Context) {
-        syncPieces(view: uiView, builder: builder)
+        syncPieces(view: uiView, builder: builder, coordinator: context.coordinator)
         syncCustomers(view: uiView, game: game, coordinator: context.coordinator)
     }
 
     /// Rebuild the piece nodes from the builder state.
-    func syncPieces(view: SCNView, builder: BuilderState) {
+    func syncPieces(view: SCNView, builder: BuilderState, coordinator: Coordinator) {
         guard let scene = view.scene else { return }
-        let coordinator = makeCoordinator()
         // Remove old piece nodes
         for node in coordinator.pieceNodes { node.removeFromParentNode() }
         coordinator.pieceNodes.removeAll()
