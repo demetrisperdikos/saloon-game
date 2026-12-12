@@ -242,6 +242,12 @@ struct SceneKitView: UIViewRepresentable {
                 builder.removeAt(gx: gx, gz: gz)
                 return
             }
+            
+            // Check if cell is occupied - if so, remove instead of place
+            if builder.occupied(gx: gx, gz: gz) {
+                builder.removeAt(gx: gx, gz: gz)
+                return
+            }
 
             // Place the selected piece
             let item = buildCatalog.first { $0.kind == builder.selected } ?? buildCatalog[0]
