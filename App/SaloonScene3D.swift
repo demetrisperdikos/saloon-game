@@ -36,7 +36,9 @@ struct SceneKitView: UIViewRepresentable {
         // Desert ground under the plot
         if let url = Bundle.main.url(forResource: "plot-ground", withExtension: "usdz"),
            let ground = try? SCNScene(url: url) {
-            scene.rootNode.addChildNode(ground.rootNode)
+            for child in ground.rootNode.childNodes {
+                scene.rootNode.addChildNode(child)
+            }
         } else {
             let ground = SCNNode(geometry: SCNPlane(width: 20, height: 20))
             ground.geometry?.firstMaterial?.diffuse.contents = UIColor(red: 0.72, green: 0.60, blue: 0.42, alpha: 1)
