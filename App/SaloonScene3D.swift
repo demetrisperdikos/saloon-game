@@ -73,8 +73,8 @@ struct SceneKitView: UIViewRepresentable {
 
         let sun = SCNLight()
         sun.type = .directional
-        sun.intensity = 600
-        sun.color = UIColor(red: 1.0, green: 0.75, blue: 0.55, alpha: 1)
+        sun.intensity = 350
+        sun.color = UIColor(red: 1.0, green: 0.85, blue: 0.65, alpha: 1)
         let sunNode = SCNNode()
         sunNode.light = sun
         sunNode.eulerAngles = SCNVector3(-Float.pi / 4, Float.pi / 5, 0)
