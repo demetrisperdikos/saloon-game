@@ -32,7 +32,11 @@
 6. Earn money ✓
 
 ## Latest Changes (this session)
-- Rebuilt furn-table as pedestal table (base plate + column + tabletop, all touching)
+- Added 3D customer models: cowboy-standing, prospector-standing, outlaw-standing (from Blender)
+- Replaced flat CustomerCharacter with SceneKit 3D model view in SaloonView
+- Customer3DModel view loads the USDZ models and displays them with proper camera/lighting
+- Reduced horizontal padding on customer row to prevent right-edge cutoff
+- Adjusted SceneKit lighting intensities (ambient 180, sun 280) to fix overexposure and black void at top of scene
 - Build successful, uploaded to TestFlight
 - All features delivered and working
 
