@@ -195,7 +195,7 @@ struct SceneKitView: UIViewRepresentable {
         }
     }
 
-    /// Load the right 3D model for a customer type.
+    /// Load the right 3D model for a customer type, scaled to fit one grid cell.
     func customerNode(_ customer: Customer) -> SCNNode? {
         let name: String
         switch customer.type {
@@ -208,6 +208,13 @@ struct SceneKitView: UIViewRepresentable {
         let node = SCNNode()
         for child in modelScene.rootNode.childNodes {
             node.addChildNode(child)
+        }
+        // Scale model to fit roughly one cell (1 metre)
+        let bbox = node.boundingBox
+        let height = bbox.max.y - bbox.min.y
+        if height > 0 {
+            let scale = 1.0 / height  // normalize to 1 metre tall
+            node.scale = SCNVector3(scale, scale, scale)
         }
         return node
     }

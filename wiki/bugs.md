@@ -23,3 +23,4 @@ Each bug, what was tried, what fixed it. Read this before fixing anything.
 - 2026-12-11 00:09 blender outlaw -> the same result 3 times with no change in between: blender FAILED - fix the script and call blender again. Error: Array length mismatch (expected 12, got 24) Traceback (most recent call last): File "/i
 - 2026-12-11 14:01 blender saloon-room -> the same result 3 times with no change in between: REFUSED: you already made this exact call 4 time(s) recently and the result will not change. Do something DIFFERENT: fix the cause, use other argument
 - 2026-12-12 04:11 12 steps without changing the project. Last actions: read_file App/SaloonScene3D.swift | run cd /work && ls App/Models/ && echo "---" && grep -n "Builder | read_file App/SaloonApp.swift | read_file App/SaloonView.swift
+- 2026-12-12 06:16 12 steps without changing the project. Last actions: todo | read_file App/SaloonScene3D.swift | read_file App/SaloonScene3D.swift | todo 
