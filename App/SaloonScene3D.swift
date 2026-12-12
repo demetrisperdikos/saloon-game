@@ -21,9 +21,9 @@ struct SceneKitView: UIViewRepresentable {
     @ObservedObject var game: GameState
     @ObservedObject var builder: BuilderState
 
-    static let cell: Float = 1.0    // 1 metre per grid cell
-    static let originX: Float = -Float(BuilderState.gridW) / 2 * cell
-    static let originZ: Float = -Float(BuilderState.gridD) / 2 * cell
+    static let cell: CGFloat = 1.0    // 1 metre per grid cell
+    static let originX: CGFloat = -CGFloat(BuilderState.gridW) / 2 * cell
+    static let originZ: CGFloat = -CGFloat(BuilderState.gridD) / 2 * cell
 
     func makeUIView(context: Context) -> SCNView {
         let view = SCNView()
