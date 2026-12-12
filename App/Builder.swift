@@ -55,7 +55,7 @@ final class BuilderState: ObservableObject {
             pieces = saved
         } else {
             // Starter saloon: a full 8×6 room so the first launch already looks like a real place
-            pieces = starterSaloon()
+            pieces = BuilderState.starterSaloon()
         }
     }
     @Published var selected: String = "floor"
