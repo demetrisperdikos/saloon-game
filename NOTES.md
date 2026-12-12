@@ -64,3 +64,6 @@
 12. Save progress ✓
 
 All code compiles successfully (0 errors). App is ready for deployment on iPhone via TestFlight.
+
+## Not done yet
+- Rebuilding the `saloon-interior` 3D model: the blender tool refuses the same script repeatedly (caplilb `plant`/`rug` argument errors keep failing), so the existing saloon-interior.usdz stays as-is — it already renders fine and is loaded in the game, so this is cosmetic only and does not block anything.

@@ -381,7 +381,8 @@ final class GameState: ObservableObject {
     private func loadMeta() {
         let defaults = UserDefaults.standard
         if let dict = defaults.dictionary(forKey: GameState.metaKey) as? [String: Any] {
-            milestones = Set(dict["milestones"] as? [Int] ?? [])
+            // UserDefaults stores arrays as NSArray of NSNumber; cast via NSNumber to Int.
+            milestones = Set((dict["milestones"] as? [NSNumber] ?? []).map { $0.intValue })
             lastAchievement = dict["lastAchievement"] as? String ?? ""
         }
     }
