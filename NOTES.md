@@ -14,9 +14,12 @@
 - 3D SceneKit saloon with real Blender models (saloon-floor, furniture, customers, staff)
 - Interactive 3D scene with tap-to-place builder, orbit/zoom camera
 - Camera positioned at (0, 6, 10) looking at (0, 1, 0) with FOV 60
-- Lighting: ambient 200 + directional sun 500
+- Lighting: ambient 100 + directional sun 180 + lantern lights (150, 120)
 - SceneKit view syncs pieces and customers via updateUIView
 - All 3D models loaded from App/Models/*.usdz
+- Added 3D customer models: cowboy-standing, prospector-standing, outlaw-standing (from Blender)
+- Replaced flat CustomerCharacter with SceneKit 3D model view in SaloonView
+- Customer3DModel view loads the USDZ models and displays them with proper camera/lighting
 
 ## Build Status
 - ✅ BUILD SUCCESSFUL - App compiled and uploaded to TestFlight
@@ -35,9 +38,6 @@
 - Added 3D customer models: cowboy-standing, prospector-standing, outlaw-standing (from Blender)
 - Replaced flat CustomerCharacter with SceneKit 3D model view in SaloonView
 - Customer3DModel view loads the USDZ models and displays them with proper camera/lighting
-- Reduced horizontal padding on customer row to prevent right-edge cutoff
-- Adjusted SceneKit lighting intensities (ambient 180, sun 280) to fix overexposure and black void at top of scene
-- Reduced 3D scene height from 500 to 400 to improve layout balance
 - Build successful, uploaded to TestFlight
 - All features delivered and working
 
