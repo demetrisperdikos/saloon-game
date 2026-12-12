@@ -266,9 +266,7 @@ struct SceneKitView: UIViewRepresentable {
             }
 
             // Place the selected piece
-            let item = buildCatalog.first { $0.kind == builder.selected } ?? buildCatalog[0]
             if builder.place(gx: gx, gz: gz, money: game.state.money) {
-                game.state.money -= item.price
                 showHighlight(gx: gx, gz: gz)
             }
         }
