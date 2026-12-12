@@ -62,19 +62,19 @@ struct SceneKitView: UIViewRepresentable {
         }
         scene.rootNode.addChildNode(gridNode)
 
-        // Lighting: warm sunset over the desert with lanterns (reduced intensity to avoid overexposure)
+        // Lighting: warm sunset over the desert with lanterns (balanced intensity)
         let ambient = SCNLight()
         ambient.type = .ambient
-        ambient.intensity = 250
-        ambient.color = UIColor(red: 0.85, green: 0.75, blue: 0.65, alpha: 1)
+        ambient.intensity = 180
+        ambient.color = UIColor(red: 0.75, green: 0.68, blue: 0.58, alpha: 1)
         let ambientNode = SCNNode()
         ambientNode.light = ambient
         scene.rootNode.addChildNode(ambientNode)
 
         let sun = SCNLight()
         sun.type = .directional
-        sun.intensity = 350
-        sun.color = UIColor(red: 1.0, green: 0.88, blue: 0.70, alpha: 1)
+        sun.intensity = 280
+        sun.color = UIColor(red: 1.0, green: 0.85, blue: 0.65, alpha: 1)
         let sunNode = SCNNode()
         sunNode.light = sun
         sunNode.eulerAngles = SCNVector3(-Float.pi / 4, Float.pi / 5, 0)
