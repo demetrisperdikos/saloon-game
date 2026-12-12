@@ -16,7 +16,7 @@ _Written by capyHub from the actual files after every change. Do not edit: it is
 - `App/SaloonView.swift` (329 lines) — defines: SaloonView, eventBanner, iconName, CustomerAtBar, Customer3DModel, SceneKitCustomerView, makeUIView, updateUIView, makeCoordinator, Coordinator — notes: [[bugs]] [[events]] [[saloon-sim]]
 - `App/ShopView.swift` (111 lines) — defines: ShopView, upgradeRow — notes: [[bugs]] [[saloon-sim]] [[shop]]
 - `App/StaffView.swift` (120 lines) — defines: StaffView, staffRow, hireRow — notes: [[bugs]] [[saloon-sim]] [[staff]]
-- `App/Widgets.swift` (253 lines) — defines: WoodPanel, CoinBadge, PatienceBar, barColor, SaloonButton, TabButton, AchievementBadge, iconForAchievement, DecorItem, iconForDecor, StaffArt, roleColor, hatColor — notes: [[bugs]] [[style-polish]]
+- `App/Widgets.swift` (350 lines) — defines: WoodPanel, CoinBadge, CustomerArt, Triangle, PatienceBar, barColor, SaloonButton, TabButton, AchievementBadge, iconForAchievement, DecorItem, iconForDecor, StaffArt, roleColor — notes: [[bugs]] [[style-polish]]
 - `preview/index.html` (1 lines)
 - `preview/log.txt` (0 lines)
 - `project.yml` (24 lines)

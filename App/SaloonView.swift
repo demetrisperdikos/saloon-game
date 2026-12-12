@@ -200,7 +200,7 @@ struct Customer3DModel: View {
     let served: Bool
     
     var body: some View {
-        SceneKitCustomerView(type: type, served: served)
+        CustomerArt(type: type, served: served)
             .background(
                 LinearGradient(
                     gradient: Gradient(colors: [Color(red: 0.35, green: 0.25, blue: 0.15), Color(red: 0.25, green: 0.18, blue: 0.10)]),

@@ -55,7 +55,104 @@ struct CoinBadge: View {
 }
 
 /// Hand-drawn western customer art: warm skin, hat, kerchief, eyes - never a black silhouette.
+/// Cowboy: brown hat + red kerchief. Prospector: grey hat + beard. Outlaw: black hat + dark bandana.
+struct CustomerArt: View {
+    var type: CustomerType
+    var served: Bool
 
+    var body: some View {
+        ZStack {
+            // warm backdrop
+            RoundedRectangle(cornerRadius: 8)
+                .fill(Color(red: 0.32, green: 0.22, blue: 0.14))
+            // face
+            Circle()
+                .fill(skinColor)
+                .frame(width: 36, height: 36)
+                .offset(y: 4)
+            // hat brim + crown
+            VStack(spacing: 0) {
+                RoundedRectangle(cornerRadius: 4)
+                    .fill(hatColor)
+                    .frame(width: 30, height: 10)
+                RoundedRectangle(cornerRadius: 3)
+                    .fill(hatColor)
+                    .frame(width: 46, height: 6)
+            }
+            .offset(y: -16)
+            // kerchief / bandana
+            Triangle()
+                .fill(kerchiefColor)
+                .frame(width: 26, height: 14)
+                .offset(y: 14)
+            // eyes
+            HStack(spacing: 8) {
+                Circle().fill(Color(red: 0.15, green: 0.1, blue: 0.06)).frame(width: 5, height: 5)
+                Circle().fill(Color(red: 0.15, green: 0.1, blue: 0.06)).frame(width: 5, height: 5)
+            }
+            .offset(y: -2)
+            // prospector beard
+            if type == .prospector {
+                RoundedRectangle(cornerRadius: 6)
+                    .fill(Color(red: 0.55, green: 0.5, blue: 0.45))
+                    .frame(width: 22, height: 12)
+                    .offset(y: 16)
+            }
+            // outlaw scar
+            if type == .outlaw {
+                Rectangle()
+                    .fill(Color(red: 0.7, green: 0.3, blue: 0.25))
+                    .frame(width: 10, height: 2)
+                    .rotationEffect(.degrees(-25))
+                    .offset(x: 8, y: -6)
+            }
+            // served checkmark
+            if served {
+                Text("✓")
+                    .font(.system(size: 18, weight: .bold))
+                    .foregroundColor(Color(red: 0.4, green: 0.75, blue: 0.35))
+                    .offset(x: 22, y: -22)
+            }
+        }
+        .frame(width: 64, height: 64)
+    }
+
+    private var skinColor: Color {
+        switch type {
+        case .cowboy: return Color(red: 0.85, green: 0.62, blue: 0.45)
+        case .prospector: return Color(red: 0.88, green: 0.7, blue: 0.55)
+        case .outlaw: return Color(red: 0.72, green: 0.5, blue: 0.38)
+        }
+    }
+    private var hatColor: Color {
+        switch type {
+        case .cowboy: return Color(red: 0.45, green: 0.3, blue: 0.16)
+        case .prospector: return Color(red: 0.55, green: 0.52, blue: 0.48)
+        case .outlaw: return Color(red: 0.2, green: 0.16, blue: 0.12)
+        }
+    }
+    private var kerchiefColor: Color {
+        switch type {
+        case .cowboy: return Color(red: 0.75, green: 0.25, blue: 0.2)
+        case .prospector: return Color(red: 0.6, green: 0.55, blue: 0.4)
+        case .outlaw: return Color(red: 0.25, green: 0.2, blue: 0.18)
+        }
+    }
+}
+
+/// A downward-pointing triangle for kerchiefs.
+struct Triangle: View {
+    var body: some View {
+        GeometryReader { geo in
+            Path { p in
+                p.move(to: CGPoint(x: geo.size.width / 2, y: geo.size.height))
+                p.addLine(to: CGPoint(x: 0, y: 0))
+                p.addLine(to: CGPoint(x: geo.size.width, y: 0))
+                p.closeSubpath()
+            }
+        }
+    }
+}
 
 /// Patience bar under a customer.
 struct PatienceBar: View {
