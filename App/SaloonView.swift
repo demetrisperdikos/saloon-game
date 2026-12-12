@@ -35,7 +35,7 @@ struct SaloonView: View {
 
             // The 3D buildable saloon plot (SceneKit, real .usdz models) - dominant part
             SaloonScene3D(game: game, builder: builder)
-                .frame(height: 420)
+                .frame(height: 500)
             .padding(.horizontal, 12)
 
             // Build toolbar: pick a piece, rotate, tap the plot to place
@@ -70,7 +70,7 @@ struct SaloonView: View {
                 .padding(.horizontal, 12)
                 .padding(.vertical, 6)
             }
-            .frame(height: 140)
+            .frame(height: 100)
             .padding(.horizontal, 8)
         }
         .padding(.vertical, 8)
