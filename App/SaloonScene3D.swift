@@ -150,6 +150,20 @@ struct SceneKitView: UIViewRepresentable {
         buildCatalog.first { $0.kind == kind }?.model ?? kind
     }
 
+    /// Add a staff figure (bartender or piano player) to the scene.
+    func addStaffNode(view: SCNView, name: String, x: Float, z: Float, turn: Int, coordinator: Coordinator) {
+        guard let url = Bundle.main.url(forResource: name, withExtension: "usdz"),
+              let modelScene = try? SCNScene(url: url) else { return }
+        let node = SCNNode()
+        for child in modelScene.rootNode.childNodes {
+            node.addChildNode(child)
+        }
+        node.position = SCNVector3(x, 0, z)
+        node.eulerAngles.y = Float(turn) * .pi / 180
+        view.scene?.rootNode.addChildNode(node)
+        coordinator.pieceNodes.append(node)
+    }
+
     /// Add a 3D model node for every customer, remove nodes for customers
     /// that have left. Customers stand along the bar facing it.
     func syncCustomers(view: SCNView, game: GameState, coordinator: Coordinator) {
