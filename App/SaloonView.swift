@@ -92,7 +92,7 @@ struct CustomerAtBar: View {
             
             // Serve button
             if !customer.served {
-                SaloonButton(title: "Serve", action: { game.serveCustomer(customer) })
+                SaloonButton(title: "Serve", action: { game.serveCustomer(customer.id) })
             } else {
                 Text("✓ Served")
                     .font(.caption)
@@ -197,37 +197,7 @@ struct SceneKitCustomerView: UIViewRepresentable {
     }
     
     func updateUIView(_ uiView: SCNView, context: Context) {
-        // When served, tint the customer model warm/gold to show satisfaction
-        // When not served, restore original colors
-        let name: String
-        switch type {
-        case .cowboy: name = "cowboy-standing"
-        case .prospector: name = "prospector-standing"
-        case .outlaw: name = "outlaw-standing"
-        }
-        
-        guard let url = Bundle.main.url(forResource: name, withExtension: "usdz"),
-              let modelScene = try? SCNScene(url: url) else { return }
-        
-        // Remove old children and add fresh model
-        uiView.scene?.rootNode.childNodes.forEach { $0.removeFromParentNode() }
-        for child in modelScene.rootNode.childNodes {
-            uiView.scene?.rootNode.addChildNode(child)
-        }
-        
-        // Re-apply the scaling and positioning logic
-        let bbox = uiView.scene?.rootNode.boundingBox
-        if let bbox = bbox {
-            let height = bbox.max.y - bbox.min.y
-            if height > 0 {
-                let scale = 2.0 / height
-                uiView.scene?.rootNode.scale = SCNVector3(scale, scale, scale)
-            }
-            let centerX = (bbox.min.x + bbox.max.x) / 2
-            uiView.scene?.rootNode.position = SCNVector3(-centerX, -bbox.min.y, 0)
-        }
-        
-        // Apply tint if served
+        // Apply tint if served (warm/gold to show satisfaction)
         if served {
             for child in uiView.scene?.rootNode.childNodes ?? [] {
                 if child.geometry != nil {
