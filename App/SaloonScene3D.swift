@@ -96,6 +96,8 @@ struct SceneKitView: UIViewRepresentable {
         let tap = UITapGestureRecognizer(target: context.coordinator, action: #selector(Coordinator.handleTap(_:)))
         view.addGestureRecognizer(tap)
         context.coordinator.view = view
+        context.coordinator.builder = builder
+        context.coordinator.game = game
 
         syncPieces(view: view, builder: builder, coordinator: context.coordinator)
         syncCustomers(view: view, game: game, coordinator: context.coordinator)
@@ -219,6 +221,8 @@ struct SceneKitView: UIViewRepresentable {
         var cameraNode: SCNNode?
         var pieceNodes: [SCNNode] = []
         var customerNodes: [String: SCNNode] = [:]
+        var builder: BuilderState!
+        var game: GameState!
 
         @objc func handleTap(_ gesture: UITapGestureRecognizer) {
             guard let view = gesture.view as? SCNView, let scene = view.scene else { return }
