@@ -27,7 +27,7 @@ struct SceneKitView: UIViewRepresentable {
 
     func makeUIView(context: Context) -> SCNView {
         let view = SCNView()
-        view.backgroundColor = UIColor(red: 0.16, green: 0.10, blue: 0.06, alpha: 1)
+        view.backgroundColor = UIColor(red: 0.45, green: 0.35, blue: 0.25, alpha: 1)
         view.allowsCameraControl = true
         view.autoenablesDefaultLighting = false
 
@@ -73,8 +73,8 @@ struct SceneKitView: UIViewRepresentable {
 
         let sun = SCNLight()
         sun.type = .directional
-        sun.intensity = 180
-        sun.color = UIColor(red: 1.0, green: 0.85, blue: 0.65, alpha: 1)
+        sun.intensity = 250
+        sun.color = UIColor(red: 1.0, green: 0.88, blue: 0.70, alpha: 1)
         let sunNode = SCNNode()
         sunNode.light = sun
         sunNode.eulerAngles = SCNVector3(-Float.pi / 4, Float.pi / 5, 0)
@@ -83,7 +83,7 @@ struct SceneKitView: UIViewRepresentable {
         // Add warm lantern lights for atmosphere (reduced intensity)
         let lantern1 = SCNLight()
         lantern1.type = .omni
-        lantern1.intensity = 200
+        lantern1.intensity = 300
         lantern1.color = UIColor(red: 1.0, green: 0.85, blue: 0.60, alpha: 1)
         let lantern1Node = SCNNode()
         lantern1Node.light = lantern1
@@ -92,7 +92,7 @@ struct SceneKitView: UIViewRepresentable {
 
         let lantern2 = SCNLight()
         lantern2.type = .omni
-        lantern2.intensity = 180
+        lantern2.intensity = 250
         lantern2.color = UIColor(red: 1.0, green: 0.80, blue: 0.55, alpha: 1)
         let lantern2Node = SCNNode()
         lantern2Node.light = lantern2
