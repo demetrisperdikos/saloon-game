@@ -201,13 +201,27 @@ struct SceneKitCustomerView: UIViewRepresentable {
     
     func updateUIView(_ uiView: SCNView, context: Context) {
         // When served, tint the customer model warm/gold to show satisfaction
+        // When not served, restore the original material
         if served {
             for child in uiView.scene?.rootNode.childNodes ?? [] {
-                child.geometry?.firstMaterial?.diffuse.contents = UIColor(red: 0.95, green: 0.85, blue: 0.55, alpha: 1)
+                if child.geometry != nil {
+                    child.geometry?.firstMaterial?.diffuse.contents = UIColor(red: 0.95, green: 0.85, blue: 0.55, alpha: 1)
+                }
             }
         } else {
-            for child in uiView.scene?.rootNode.childNodes ?? [] {
-                child.geometry?.firstMaterial?.diffuse.contents = nil // reset to original
+            // Restore original material by reloading the model
+            let name: String
+            switch type {
+            case .cowboy: name = "cowboy-standing"
+            case .prospector: name = "prospector-standing"
+            case .outlaw: name = "outlaw-standing"
+            }
+            guard let url = Bundle.main.url(forResource: name, withExtension: "usdz"),
+                  let modelScene = try? SCNScene(url: url) else { return }
+            // Remove old children and add fresh model
+            uiView.scene?.rootNode.childNodes.forEach { $0.removeFromParentNode() }
+            for child in modelScene.rootNode.childNodes {
+                uiView.scene?.rootNode.addChildNode(child)
             }
         }
     }
