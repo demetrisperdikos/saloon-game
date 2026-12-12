@@ -58,7 +58,7 @@ final class BuilderState: ObservableObject {
 
     /// Is this cell free for a non-stackable piece?
     func occupied(gx: Int, gz: Int) -> Bool {
-        pieces.contains { $0.gx == gx && $0.gz == gz && !$0.stackable }
+        pieces.contains { $0.gx == gx && $0.gz == gz && !isStackable($0.kind) }
     }
 
     func stackCount(gx: Int, gz: Int) -> Int {
