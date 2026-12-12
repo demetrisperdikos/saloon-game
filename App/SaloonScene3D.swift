@@ -86,8 +86,8 @@ struct SceneKitView: UIViewRepresentable {
         // Warm lantern lights for atmosphere (softer, less glow)
         let lantern1 = SCNLight()
         lantern1.type = .omni
-        lantern1.intensity = 120
-        lantern1.color = UIColor(red: 0.95, green: 0.75, blue: 0.45, alpha: 1)
+        lantern1.intensity = 150
+        lantern1.color = UIColor(red: 0.98, green: 0.72, blue: 0.38, alpha: 1)
         let lantern1Node = SCNNode()
         lantern1Node.light = lantern1
         lantern1Node.position = SCNVector3(-2, 2.5, 2)
@@ -95,8 +95,8 @@ struct SceneKitView: UIViewRepresentable {
 
         let lantern2 = SCNLight()
         lantern2.type = .omni
-        lantern2.intensity = 100
-        lantern2.color = UIColor(red: 0.9, green: 0.7, blue: 0.45, alpha: 1)
+        lantern2.intensity = 130
+        lantern2.color = UIColor(red: 0.95, green: 0.68, blue: 0.35, alpha: 1)
         let lantern2Node = SCNNode()
         lantern2Node.light = lantern2
         lantern2Node.position = SCNVector3(2, 2.5, -2)
