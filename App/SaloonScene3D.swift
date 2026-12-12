@@ -221,6 +221,7 @@ struct SceneKitView: UIViewRepresentable {
         var cameraNode: SCNNode?
         var pieceNodes: [SCNNode] = []
         var customerNodes: [String: SCNNode] = [:]
+        var highlightNode: SCNNode?
         var builder: BuilderState!
         var game: GameState!
 
@@ -236,15 +237,17 @@ struct SceneKitView: UIViewRepresentable {
             let gz = Int((CGFloat(p.z) - SceneKitView.originZ) / SceneKitView.cell)
             guard gx >= 0, gx < BuilderState.gridW, gz >= 0, gz < BuilderState.gridD else { return }
 
-            // If tapping an existing piece, remove it (long press style: tap on piece removes)
-            let node = hit.node
-            if node != nil {
+            // If tapping an existing piece, remove it
+            if pieceNodes.contains(where: { $0 === hit.node }) {
                 builder.removeAt(gx: gx, gz: gz)
                 return
             }
 
-            let ok = builder.place(gx: gx, gz: gz, money: game.state.money)
-            if ok { game.state.money -= buildCatalog.first { $0.kind == builder.selected }?.price ?? 0 }
+            // Place the selected piece
+            let item = buildCatalog.first { $0.kind == builder.selected } ?? buildCatalog[0]
+            if builder.place(gx: gx, gz: gz, money: game.state.money) {
+                game.state.money -= item.price
+            }
         }
     }
 }
