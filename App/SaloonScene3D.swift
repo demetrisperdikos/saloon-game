@@ -173,6 +173,9 @@ struct SceneKitView: UIViewRepresentable {
             if piece.kind == "piano" && game.staff(with: .piano) != nil {
                 addStaffNode(view: view, name: "pianoplayer", x: Float(x) + 0.9, z: Float(z), turn: 270, coordinator: coordinator)
             }
+            if piece.kind == "bar" && game.staff(with: .cook) != nil {
+                addStaffNode(view: view, name: "cook", x: Float(x) - 0.9, z: Float(z), turn: 90, coordinator: coordinator)
+            }
         }
     }
 
@@ -181,6 +184,7 @@ struct SceneKitView: UIViewRepresentable {
     }
 
     /// Add a staff figure (bartender or piano player) to the scene.
+    /// Staff mood affects their visual presence - low mood = less prominent.
     func addStaffNode(view: SCNView, name: String, x: Float, z: Float, turn: Int, coordinator: Coordinator) {
         guard let url = Bundle.main.url(forResource: name, withExtension: "usdz"),
               let modelScene = try? SCNScene(url: url) else { return }
