@@ -37,7 +37,6 @@ struct SaloonView: View {
             SaloonScene3D(game: game, builder: builder)
                 .frame(height: 420)
             .padding(.horizontal, 12)
-                .padding(.horizontal, 8)
 
             // Build toolbar: pick a piece, rotate, tap the plot to place
             HStack(spacing: 8) {
