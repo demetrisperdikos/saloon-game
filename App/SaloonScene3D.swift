@@ -27,7 +27,7 @@ struct SceneKitView: UIViewRepresentable {
 
     func makeUIView(context: Context) -> SCNView {
         let view = SCNView()
-        view.backgroundColor = UIColor(red: 0.32, green: 0.24, blue: 0.17, alpha: 1)
+        view.backgroundColor = UIColor(red: 0.28, green: 0.18, blue: 0.12, alpha: 1)
         view.allowsCameraControl = true
         view.autoenablesDefaultLighting = false
 
@@ -67,8 +67,8 @@ struct SceneKitView: UIViewRepresentable {
         // Moderate ambient to preserve wood tones without washing out
         let ambient = SCNLight()
         ambient.type = .ambient
-        ambient.intensity = 100
-        ambient.color = UIColor(red: 0.92, green: 0.85, blue: 0.72, alpha: 1)
+        ambient.intensity = 120
+        ambient.color = UIColor(red: 0.95, green: 0.82, blue: 0.65, alpha: 1)
         let ambientNode = SCNNode()
         ambientNode.light = ambient
         scene.rootNode.addChildNode(ambientNode)
@@ -76,8 +76,8 @@ struct SceneKitView: UIViewRepresentable {
         // Key light from above-front (warm sun through windows)
         let sun = SCNLight()
         sun.type = .directional
-        sun.intensity = 160
-        sun.color = UIColor(red: 0.95, green: 0.88, blue: 0.75, alpha: 1)
+        sun.intensity = 180
+        sun.color = UIColor(red: 0.98, green: 0.85, blue: 0.68, alpha: 1)
         let sunNode = SCNNode()
         sunNode.light = sun
         sunNode.eulerAngles = SCNVector3(-Float.pi / 4, Float.pi / 5, 0)

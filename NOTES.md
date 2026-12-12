@@ -45,13 +45,8 @@
 - All features delivered and working
 
 ## Latest fix (this session)
-- Fixed serveCustomer call to pass customer.id instead of customer object (missing argument label error)
-- SceneKitCustomerView correctly caches model in makeUIView, applies tint in updateUIView when served
-- Improved customer card contrast (patience display instead of reputation)
-- Brightened 3D lighting (ambient 120, sun 180, lanterns 150/120)
-- Added customer walking animation (door to bar) in SceneKit
-- Added event visual effects (fight jitter, card game lean, sheriff turn)
-- Added money milestone celebration banner (gold banner, 3s fade)
+- Full starter saloon layout: floor everywhere, walls around edges, door, windows, bar with stools, piano, poker table, dining tables, rug, lamps, plants, wanted poster
+- Fixed double money deduction in tap handler (was deducting twice per placement)
 - Build successful, uploaded to TestFlight
 
 ## All Features Verified
