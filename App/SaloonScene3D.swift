@@ -62,28 +62,28 @@ struct SceneKitView: UIViewRepresentable {
         }
         scene.rootNode.addChildNode(gridNode)
 
-        // Lighting: warm sunset over the desert with lanterns
+        // Lighting: warm sunset over the desert with lanterns (reduced intensity to avoid overexposure)
         let ambient = SCNLight()
         ambient.type = .ambient
-        ambient.intensity = 250
-        ambient.color = UIColor(red: 0.85, green: 0.75, blue: 0.65, alpha: 1)
+        ambient.intensity = 120
+        ambient.color = UIColor(red: 0.75, green: 0.65, blue: 0.55, alpha: 1)
         let ambientNode = SCNNode()
         ambientNode.light = ambient
         scene.rootNode.addChildNode(ambientNode)
 
         let sun = SCNLight()
         sun.type = .directional
-        sun.intensity = 350
+        sun.intensity = 180
         sun.color = UIColor(red: 1.0, green: 0.85, blue: 0.65, alpha: 1)
         let sunNode = SCNNode()
         sunNode.light = sun
         sunNode.eulerAngles = SCNVector3(-Float.pi / 4, Float.pi / 5, 0)
         scene.rootNode.addChildNode(sunNode)
 
-        // Add warm lantern lights for atmosphere
+        // Add warm lantern lights for atmosphere (reduced intensity)
         let lantern1 = SCNLight()
         lantern1.type = .omni
-        lantern1.intensity = 400
+        lantern1.intensity = 200
         lantern1.color = UIColor(red: 1.0, green: 0.85, blue: 0.60, alpha: 1)
         let lantern1Node = SCNNode()
         lantern1Node.light = lantern1
@@ -92,7 +92,7 @@ struct SceneKitView: UIViewRepresentable {
 
         let lantern2 = SCNLight()
         lantern2.type = .omni
-        lantern2.intensity = 350
+        lantern2.intensity = 180
         lantern2.color = UIColor(red: 1.0, green: 0.80, blue: 0.55, alpha: 1)
         let lantern2Node = SCNNode()
         lantern2Node.light = lantern2

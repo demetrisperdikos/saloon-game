@@ -90,7 +90,7 @@ struct SaloonView: View {
                 if !customer.served {
                     SaloonButton(title: "Serve $\(Int(customer.order.price))", action: { game.serveCustomer(id: customer.id) })
                         .font(.system(size: 12, weight: .semibold, design: .serif))
-                        .frame(width: 80)
+                        .frame(width: 90)
                 }
             }
             .frame(width: 96)

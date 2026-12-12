@@ -49,32 +49,46 @@ struct CoinBadge: View {
     }
 }
 
-/// Simple hand-drawn customer art: a colored circle with a hat shape on top.
+/// Hand-drawn western customer art: stylized face with hat, more detailed and charming.
 struct CustomerArt: View {
     var type: CustomerType
     var body: some View {
         ZStack {
-            Circle()
+            // Face base
+            RoundedRectangle(cornerRadius: 8)
                 .fill(faceColor(type))
-                .frame(width: 44, height: 44)
-            // hat
-            VStack(spacing: 0) {
+                .frame(width: 48, height: 52)
+            // Hat brim
+            RoundedRectangle(cornerRadius: 4)
+                .fill(hatColor(type))
+                .frame(width: 56, height: 8)
+                .offset(y: -30)
+            // Hat crown
+            RoundedRectangle(cornerRadius: 6)
+                .fill(hatColor(type))
+                .frame(width: 36, height: 14)
+                .offset(y: -38)
+            // Eyes with detail
+            HStack(spacing: 10) {
+                ZStack {
+                    Circle().fill(Color.white).frame(width: 8, height: 8)
+                    Circle().fill(Color.black).frame(width: 5, height: 5)
+                }
+                ZStack {
+                    Circle().fill(Color.white).frame(width: 8, height: 8)
+                    Circle().fill(Color.black).frame(width: 5, height: 5)
+                }
+            }
+            .offset(y: -10)
+            // Mustache for character
+            if type == .cowboy || type == .outlaw {
                 RoundedRectangle(cornerRadius: 3)
-                    .fill(hatColor(type))
-                    .frame(width: 30, height: 8)
-                RoundedRectangle(cornerRadius: 2)
-                    .fill(hatColor(type))
-                    .frame(width: 46, height: 6)
+                    .fill(Color(red: 0.3, green: 0.2, blue: 0.1))
+                    .frame(width: 20, height: 4)
+                    .offset(y: 8)
             }
-            .offset(y: -26)
-            // eyes
-            HStack(spacing: 8) {
-                Circle().fill(Color.black).frame(width: 6, height: 6)
-                Circle().fill(Color.black).frame(width: 6, height: 6)
-            }
-            .offset(y: -8)
         }
-        .frame(height: 56)
+        .frame(height: 64)
     }
     private func faceColor(_ t: CustomerType) -> Color {
         switch t {
