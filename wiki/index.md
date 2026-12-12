@@ -8,7 +8,7 @@ _Written by capyHub from the actual files after every change. Do not edit: it is
 - `App/Assets.xcassets/AppIcon.appiconset/Contents.json` (15 lines)
 - `App/Assets.xcassets/Contents.json` (7 lines)
 - `App/Builder.swift` (134 lines) — defines: PlacedPiece, BuildItem, BuilderState, occupied, stackCount, canPlace, place, placeAndCharge, deductPrice, isStackable, removeAt, save, rotate
-- `App/GameState.swift` (434 lines) — defines: GameEvent, ActiveEvent, GameState, startTimer, tick, spawnCustomer, serviceSpeed, decorPatienceBonus, serveCustomer, staff, hire, train, payWages, upgrade — notes: [[bugs]] [[saloon-sim]] [[save]]
+- `App/GameState.swift` (421 lines) — defines: GameEvent, ActiveEvent, GameState, startTimer, tick, spawnCustomer, serviceSpeed, decorPatienceBonus, serveCustomer, staff, hire, train, payWages, upgrade — notes: [[bugs]] [[saloon-sim]] [[save]]
 - `App/Models.swift` (206 lines) — defines: CustomerType, MenuItem, StaffRole, StaffMember, Customer, SaloonState, unlockedAchievements, allAchievements, nextAchievementStep — notes: [[bugs]] [[saloon-sim]]
 - `App/SaloonApp.swift` (83 lines) — defines: SaloonApp, ContentView, tabButton — notes: [[bugs]] [[save]]
 - `App/SaloonArt.swift` (243 lines) — defines: Palette, PlankFloor, LogWall, BarCounter, BottleShelf, Bottle, Piano, CardTable, Lantern, WantedPoster, SaloonDoors, DoorPanel, OrderBubble

@@ -12,7 +12,7 @@ struct SaloonApp: App {
                 .onChange(of: scenePhase) { _, newPhase in
                     if newPhase == .background {
                         game.save()
-                        game.savePieces(builder.pieces)
+                        builder.save()
                     }
                 }
         }
