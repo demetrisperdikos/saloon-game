@@ -33,13 +33,14 @@ struct SceneKitView: UIViewRepresentable {
 
         let scene = SCNScene()
 
-        // Desert ground under the plot
-        if let url = Bundle.main.url(forResource: "plot-ground", withExtension: "usdz"),
-           let ground = try? SCNScene(url: url) {
-            for child in ground.rootNode.childNodes {
+        // The charming hand-drawn saloon interior (real Blender model)
+        if let url = Bundle.main.url(forResource: "saloon-interior", withExtension: "usdz"),
+           let interior = try? SCNScene(url: url) {
+            for child in interior.rootNode.childNodes {
                 scene.rootNode.addChildNode(child)
             }
         } else {
+            // Fallback: desert ground
             let ground = SCNNode(geometry: SCNPlane(width: 20, height: 20))
             ground.geometry?.firstMaterial?.diffuse.contents = UIColor(red: 0.72, green: 0.60, blue: 0.42, alpha: 1)
             ground.eulerAngles.x = -.pi / 2

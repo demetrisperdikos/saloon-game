@@ -12,7 +12,7 @@ _Written by capyHub from the actual files after every change. Do not edit: it is
 - `App/Models.swift` (206 lines) — defines: CustomerType, MenuItem, StaffRole, StaffMember, Customer, SaloonState, unlockedAchievements, allAchievements, nextAchievementStep — notes: [[bugs]] [[saloon-sim]]
 - `App/SaloonApp.swift` (83 lines) — defines: SaloonApp, ContentView, tabButton — notes: [[bugs]] [[save]]
 - `App/SaloonArt.swift` (372 lines) — defines: Palette, PlankFloor, LogWall, BarCounter, BottleShelf, Bottle, Piano, CardTable, Lantern, WantedPoster, SaloonDoors, DoorPanel, CustomerCharacter, StaffCharacter
-- `App/SaloonScene3D.swift` (331 lines) — defines: SaloonScene3D, SceneKitView, makeUIView, updateUIView, syncPieces, modelFor, addStaffNode, syncCustomers, customerNode, makeCoordinator, Coordinator, handleTap, showHighlight — notes: [[bugs]]
+- `App/SaloonScene3D.swift` (332 lines) — defines: SaloonScene3D, SceneKitView, makeUIView, updateUIView, syncPieces, modelFor, addStaffNode, syncCustomers, customerNode, makeCoordinator, Coordinator, handleTap, showHighlight — notes: [[bugs]]
 - `App/SaloonView.swift` (183 lines) — defines: SaloonView, CustomerAtBar, eventBanner, Customer3DModel, SceneKitCustomerView, makeUIView, updateUIView — notes: [[bugs]] [[events]] [[saloon-sim]]
 - `App/ShopView.swift` (111 lines) — defines: ShopView, upgradeRow — notes: [[bugs]] [[saloon-sim]] [[shop]]
 - `App/StaffView.swift` (120 lines) — defines: StaffView, staffRow, hireRow — notes: [[bugs]] [[saloon-sim]] [[staff]]
