@@ -51,6 +51,17 @@ final class BuilderState: ObservableObject {
         if let data = UserDefaults.standard.data(forKey: "saloonPieces"),
            let saved = try? JSONDecoder().decode([PlacedPiece].self, from: data) {
             pieces = saved
+        } else {
+            // Starter saloon so the first launch already looks like a real room
+            pieces = [
+                PlacedPiece(kind: "floor", gx: 3, gz: 2, turn: 0),
+                PlacedPiece(kind: "floor", gx: 4, gz: 2, turn: 0),
+                PlacedPiece(kind: "floor", gx: 3, gz: 3, turn: 0),
+                PlacedPiece(kind: "floor", gx: 4, gz: 3, turn: 0),
+                PlacedPiece(kind: "bar", gx: 3, gz: 2, turn: 0),
+                PlacedPiece(kind: "stool", gx: 3, gz: 3, turn: 0),
+                PlacedPiece(kind: "stool", gx: 4, gz: 3, turn: 0),
+            ]
         }
     }
     @Published var selected: String = "floor"
