@@ -82,7 +82,7 @@ struct CustomerArt: View {
             .offset(y: -16)
             // kerchief / bandana
             Triangle()
-                .fill(kerchiefColor)
+                .foregroundColor(kerchiefColor)
                 .frame(width: 26, height: 14)
                 .offset(y: 14)
             // eyes
