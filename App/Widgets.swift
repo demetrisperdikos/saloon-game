@@ -17,8 +17,13 @@ struct WoodPanel<Content: View>: View {
         }
         .padding(12)
         .background(
-            RoundedRectangle(cornerRadius: 10)
-                .fill(Color(red: 0.42, green: 0.27, blue: 0.15))
+            ZStack {
+                RoundedRectangle(cornerRadius: 10)
+                    .fill(Color(red: 0.42, green: 0.27, blue: 0.15))
+                RoundedRectangle(cornerRadius: 10)
+                    .strokeBorder(Color(red: 0.55, green: 0.38, blue: 0.22), lineWidth: 1)
+                    .padding(2)
+            }
         )
         .overlay(
             RoundedRectangle(cornerRadius: 10)
@@ -89,8 +94,13 @@ struct SaloonButton: View {
                 .padding(.horizontal, 14)
                 .padding(.vertical, 10)
                 .background(
-                    RoundedRectangle(cornerRadius: 8)
-                        .fill(enabled ? Color(red: 0.6, green: 0.35, blue: 0.15) : Color(red: 0.35, green: 0.25, blue: 0.18))
+                    ZStack {
+                        RoundedRectangle(cornerRadius: 8)
+                            .fill(enabled ? Color(red: 0.6, green: 0.35, blue: 0.15) : Color(red: 0.35, green: 0.25, blue: 0.18))
+                        RoundedRectangle(cornerRadius: 8)
+                            .strokeBorder(Color(red: 0.75, green: 0.55, blue: 0.3), lineWidth: 1)
+                            .padding(1.5)
+                    }
                 )
                 .overlay(
                     RoundedRectangle(cornerRadius: 8)
