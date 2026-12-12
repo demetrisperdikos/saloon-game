@@ -53,9 +53,9 @@ struct SceneKitView: UIViewRepresentable {
             gridNode.addChildNode(line)
         }
         for j in 0...BuilderState.gridD {
-            let line = SCNNode(geometry: SCNBox(width: CGFloat(BuilderState.gridW) * cell, height: 0.02, length: 0.02, chamferRadius: 0))
+            let line = SCNNode(geometry: SCNBox(width: CGFloat(BuilderState.gridW) * SceneKitView.cell, height: 0.02, length: 0.02, chamferRadius: 0))
             line.geometry?.firstMaterial?.diffuse.contents = UIColor(red: 0.9, green: 0.8, blue: 0.6, alpha: 0.5)
-            line.position = SCNVector3(0, 0.01, SceneKitView.originZ + CGFloat(j) * CGFloat(cell))
+            line.position = SCNVector3(0, 0.01, SceneKitView.originZ + CGFloat(j) * SceneKitView.cell)
             gridNode.addChildNode(line)
         }
         scene.rootNode.addChildNode(gridNode)
