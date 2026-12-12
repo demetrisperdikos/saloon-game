@@ -36,7 +36,7 @@ struct SaloonView: View {
 
             // The 3D buildable saloon plot (SceneKit, real .usdz models) - dominant part
             SaloonScene3D(game: game, builder: builder)
-                .frame(height: 400)
+                .frame(height: 520)
             .padding(.horizontal, 12)
 
             // Build toolbar: pick a piece, rotate, tap the plot to place
@@ -73,7 +73,7 @@ struct SaloonView: View {
                 .padding(.horizontal, 12)
                 .padding(.vertical, 6)
             }
-            .frame(height: 160)
+            .frame(height: 180)
             .padding(.horizontal, 4)
         }
         .padding(.vertical, 8)
@@ -87,8 +87,9 @@ struct SaloonView: View {
         var body: some View {
             VStack(spacing: 4) {
                 OrderBubble(item: customer.order)
-                // Use the 3D model for the customer character
-                Customer3DModel(type: customer.type, served: customer.served)
+                // Use the detailed hand-drawn CustomerArt instead of 3D model
+                CustomerArt(type: customer.type, served: customer.served)
+                    .frame(width: 80, height: 100)
                 PatienceBar(patience: customer.patience, maxPatience: customer.maxPatience)
                     .frame(width: 60)
                 if !customer.served {
