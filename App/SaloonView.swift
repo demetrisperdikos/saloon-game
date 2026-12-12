@@ -98,12 +98,12 @@ struct CustomerAtBar: View {
                     .font(.system(size: 15, weight: .semibold, design: .serif))
                     .foregroundColor(Palette.woodLight)
                 
-                // Reputation display with better contrast
+                // Patience display with better contrast
                 HStack(spacing: 6) {
-                    Text("Rep:")
+                    Text("Patience:")
                         .font(.system(size: 12, weight: .medium, design: .serif))
                         .foregroundColor(Palette.woodLight.opacity(0.8))
-                    Text("\(Int(customer.reputation))")
+                    Text("\(Int(customer.patience))")
                         .font(.system(size: 14, weight: .bold, design: .serif))
                         .foregroundColor(Color(red: 0.92, green: 0.75, blue: 0.25))
                 }
