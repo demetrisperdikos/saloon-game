@@ -232,8 +232,8 @@ struct SceneKitView: UIViewRepresentable {
 
             // Convert hit point to grid cell
             let p = hit.localCoordinates
-            let gx = Int((p.x - SceneKitView.originX) / SceneKitView.cell)
-            let gz = Int((p.z - SceneKitView.originZ) / SceneKitView.cell)
+            let gx = Int((CGFloat(p.x) - SceneKitView.originX) / SceneKitView.cell)
+            let gz = Int((CGFloat(p.z) - SceneKitView.originZ) / SceneKitView.cell)
             guard gx >= 0, gx < BuilderState.gridW, gz >= 0, gz < BuilderState.gridD else { return }
 
             // If tapping an existing piece, remove it (long press style: tap on piece removes)
