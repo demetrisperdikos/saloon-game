@@ -35,7 +35,7 @@ struct SaloonView: View {
 
             // The 3D buildable saloon plot (SceneKit, real .usdz models) - dominant part
             SaloonScene3D(game: game, builder: builder)
-                .frame(height: 500)
+                .frame(height: 420)
             .padding(.horizontal, 12)
 
             // Build toolbar: pick a piece, rotate, tap the plot to place
@@ -89,6 +89,8 @@ struct SaloonView: View {
                     .frame(width: 60)
                 if !customer.served {
                     SaloonButton(title: "Serve $\(Int(customer.order.price))", action: { game.serveCustomer(id: customer.id) })
+                        .font(.system(size: 12, weight: .semibold, design: .serif))
+                        .frame(width: 80)
                 }
             }
             .frame(width: 96)
