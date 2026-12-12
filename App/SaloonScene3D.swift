@@ -246,21 +246,9 @@ struct SceneKitView: UIViewRepresentable {
                 break
             }
 
-            if coordinator.customerNodes[customer.id.uuidString] == nil {
-                let node = customerNode(customer)
-                if let node = node {
-                    // Start at the door (far corner), walk toward the bar
-                    node.position = SCNVector3(SceneKitView.originX + 7.5 * SceneKitView.cell, 0, SceneKitView.originZ + 0.5 * SceneKitView.cell)
-                    node.eulerAngles.y = Float.pi
-                    scene.rootNode.addChildNode(node)
-                    coordinator.customerNodes[customer.id.uuidString] = node
-
-                    // Animate walking: move from door to target over 1.5 seconds
-                    let moveAnim = SCNAction.move(to: SCNVector3(Float(targetX), 0, Float(targetZ)), duration: 1.5)
-                    moveAnim.timingMode = .easeOut
-                    node.runAction(moveAnim)
-                }
-            } else if let existing = coordinator.customerNodes[customer.id.uuidString] {
+            let node: SCNNode
+            if let existing = coordinator.customerNodes[customer.id.uuidString] {
+                node = existing
                 // Smoothly move to target position if it changed
                 let currentPos = existing.position
                 let targetPos = SCNVector3(Float(targetX), 0, Float(targetZ))
@@ -270,6 +258,17 @@ struct SceneKitView: UIViewRepresentable {
                     moveAnim.timingMode = .easeOut
                     existing.runAction(moveAnim)
                 }
+            } else {
+                guard let fresh = customerNode(customer) else { continue }
+                // Start at the door (far corner), walk toward the bar
+                fresh.position = SCNVector3(Float(SceneKitView.originX + 7.5 * SceneKitView.cell), 0, Float(SceneKitView.originZ + 0.5 * SceneKitView.cell))
+                fresh.eulerAngles.y = Float.pi
+                scene.rootNode.addChildNode(fresh)
+                coordinator.customerNodes[customer.id.uuidString] = fresh
+                let moveAnim = SCNAction.move(to: SCNVector3(Float(targetX), 0, Float(targetZ)), duration: 1.5)
+                moveAnim.timingMode = .easeOut
+                fresh.runAction(moveAnim)
+                node = fresh
             }
 
             // Event visual effects on the customer itself
@@ -280,13 +279,13 @@ struct SceneKitView: UIViewRepresentable {
                     SCNAction.moveBy(x: 0.15, y: 0, z: 0, duration: 0.15),
                     SCNAction.moveBy(x: -0.15, y: 0, z: 0, duration: 0.15)
                 ])
-                existing?.runAction(SCNAction.repeatForever(shake))
+                node.runAction(SCNAction.repeatForever(shake))
             case .cardGame:
                 // Seated at the table: slight lean forward
-                existing?.runAction(SCNAction.moveBy(x: 0, y: -0.1, z: -0.2, duration: 0.5))
+                node.runAction(SCNAction.moveBy(x: 0, y: -0.1, z: -0.2, duration: 0.5))
             case .sheriff:
                 // Face the bar (turn toward centre)
-                existing?.runAction(SCNAction.rotateTo(x: 0, y: Float.pi / 2, z: 0, duration: 0.4))
+                node.runAction(SCNAction.rotateTo(x: 0, y: CGFloat.pi / 2, z: 0, duration: 0.4))
             default:
                 break
             }
