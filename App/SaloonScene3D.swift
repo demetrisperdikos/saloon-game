@@ -47,9 +47,9 @@ struct SceneKitView: UIViewRepresentable {
         // Grid helper lines so the player sees the cells
         let gridNode = SCNNode()
         for i in 0...BuilderState.gridW {
-            let line = SCNNode(geometry: SCNBox(width: 0.02, height: 0.02, length: CGFloat(BuilderState.gridD) * cell, chamferRadius: 0))
+            let line = SCNNode(geometry: SCNBox(width: 0.02, height: 0.02, length: CGFloat(BuilderState.gridD) * SceneKitView.cell, chamferRadius: 0))
             line.geometry?.firstMaterial?.diffuse.contents = UIColor(red: 0.9, green: 0.8, blue: 0.6, alpha: 0.5)
-            line.position = SCNVector3(SceneKitView.originX + CGFloat(i) * CGFloat(cell), 0.01, 0)
+            line.position = SCNVector3(SceneKitView.originX + CGFloat(i) * SceneKitView.cell, 0.01, 0)
             gridNode.addChildNode(line)
         }
         for j in 0...BuilderState.gridD {
