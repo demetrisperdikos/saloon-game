@@ -102,6 +102,12 @@ final class BuilderState: ObservableObject {
         return true
     }
 
+    /// Deduct the price of the selected piece from the given money value.
+    func deductPrice(_ money: Double) -> Double {
+        let item = buildCatalog.first { $0.kind == selected } ?? buildCatalog[0]
+        return money - item.price
+    }
+
     /// Helper: is this piece kind stackable?
     func isStackable(_ kind: String) -> Bool {
         return buildCatalog.first { $0.kind == kind }?.stackable ?? false

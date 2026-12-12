@@ -195,25 +195,40 @@ struct SceneKitView: UIViewRepresentable {
     }
 
     /// Add a 3D model node for every customer, remove nodes for customers
-    /// that have left. Customers stand along the bar facing it.
+    /// that have left. Customers walk in from the door, then stand along the bar.
     func syncCustomers(view: SCNView, game: GameState, coordinator: Coordinator) {
         guard let scene = view.scene else { return }
         var liveIDs = Set<String>()
 
         for (index, customer) in game.customers.prefix(6).enumerated() {
             liveIDs.insert(customer.id.uuidString)
+            let targetX = SceneKitView.originX + CGFloat(1 + index) * SceneKitView.cell
+            let targetZ = SceneKitView.originZ + 2.5 * SceneKitView.cell
+
             if coordinator.customerNodes[customer.id.uuidString] == nil {
                 let node = customerNode(customer)
                 if let node = node {
-                    let x = SceneKitView.originX + CGFloat(1 + index) * SceneKitView.cell
-                    node.position = SCNVector3(x, 0, SceneKitView.originZ + 2.5 * SceneKitView.cell)
+                    // Start at the door (far corner), walk toward the bar
+                    node.position = SCNVector3(SceneKitView.originX + 7.5 * SceneKitView.cell, 0, SceneKitView.originZ + 0.5 * SceneKitView.cell)
                     node.eulerAngles.y = Float.pi
                     scene.rootNode.addChildNode(node)
                     coordinator.customerNodes[customer.id.uuidString] = node
+
+                    // Animate walking: move from door to bar position over 1.5 seconds
+                    let moveAnim = SCNAction.move(to: SCNVector3(Float(targetX), 0, Float(targetZ)), duration: 1.5)
+                    moveAnim.timingMode = .easeOut
+                    node.runAction(moveAnim)
                 }
             } else if let existing = coordinator.customerNodes[customer.id.uuidString] {
-                let x = SceneKitView.originX + CGFloat(1 + index) * SceneKitView.cell
-                existing.position = SCNVector3(x, 0, SceneKitView.originZ + 2.5 * SceneKitView.cell)
+                // Smoothly move to target position if it changed
+                let currentPos = existing.position
+                let targetPos = SCNVector3(Float(targetX), 0, Float(targetZ))
+                let dist = abs(currentPos.x - targetPos.x) + abs(currentPos.z - targetPos.z)
+                if dist > 0.1 {
+                    let moveAnim = SCNAction.move(to: targetPos, duration: 0.8)
+                    moveAnim.timingMode = .easeOut
+                    existing.runAction(moveAnim)
+                }
             }
         }
 
@@ -286,9 +301,9 @@ struct SceneKitView: UIViewRepresentable {
                 return
             }
 
-            // Place the selected piece
+            // Place the selected piece (placeAndCharge already checks money; deduct here)
             if builder.placeAndCharge(gx: gx, gz: gz, money: game.state.money) {
-                game.state.money -= buildCatalog.first { $0.kind == builder.selected }?.price ?? 0
+                game.state.money = builder.deductPrice(game.state.money)
                 builder.save()
                 game.save()
                 showHighlight(gx: gx, gz: gz)
