@@ -247,6 +247,21 @@ struct SceneKitView: UIViewRepresentable {
             let item = buildCatalog.first { $0.kind == builder.selected } ?? buildCatalog[0]
             if builder.place(gx: gx, gz: gz, money: game.state.money) {
                 game.state.money -= item.price
+                showHighlight(gx: gx, gz: gz)
+            }
+        }
+
+        func showHighlight(gx: Int, gz: Int) {
+            highlightNode?.removeFromParentNode()
+            let hl = SCNNode(geometry: SCNPlane(width: SceneKitView.cell, height: SceneKitView.cell))
+            hl.geometry?.firstMaterial?.diffuse.contents = UIColor(red: 0.3, green: 0.9, blue: 0.3, alpha: 0.4)
+            hl.eulerAngles.x = -.pi / 2
+            hl.position = SCNVector3(SceneKitView.originX + CGFloat(gx) * SceneKitView.cell + 0.5, 0.02, SceneKitView.originZ + CGFloat(gz) * SceneKitView.cell + 0.5)
+            scene?.rootNode.addChildNode(hl)
+            highlightNode = hl
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { [weak self] in
+                self?.highlightNode?.removeFromParentNode()
+                self?.highlightNode = nil
             }
         }
     }
