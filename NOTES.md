@@ -4,22 +4,21 @@
 - Core game structure with GameState (ObservableObject)
 - Models: Customer, StaffMember, MenuItem, SaloonState
 - UI: ContentView, SaloonView, ShopView, StaffView, AchievementsView
-- Widgets: WoodPanel, SaloonButton, CoinBadge, CustomerArt, PatienceBar
+- Widgets: WoodPanel, SaloonButton, CoinBadge, PatienceBar, AchievementBadge
 - Events: bar fight, card game, sheriff visit, rush hour
 - Staff hiring with skill training and mood system
 - Shop upgrades: bar, kitchen, decor, card room, guest rooms
-- Save/load with JSON to UserDefaults
+- Save/load with JSON to UserDefaults (saloon.save, saloon.meta, saloonPieces)
 - AppIcon created and included
 - Achievements system with persistence and all titles shown
-- 3D SceneKit saloon with real Blender models (saloon-floor, furniture, customers, staff)
+- 3D SceneKit saloon with real Blender models (saloon-interior, furniture, customers, staff)
 - Interactive 3D scene with tap-to-place builder, orbit/zoom camera
 - Camera positioned at (0, 6, 10) looking at (0, 1, 0) with FOV 60
 - Lighting: ambient 100 + directional sun 180 + lantern lights (150, 120)
 - SceneKit view syncs pieces and customers via updateUIView
 - All 3D models loaded from App/Models/*.usdz
-- Added 3D customer models: cowboy-standing, prospector-standing, outlaw-standing (from Blender)
-- Replaced flat CustomerCharacter with SceneKit 3D model view in SaloonView
-- Customer3DModel view loads the USDZ models and displays them with proper camera/lighting
+- 3D customer models: cowboy-standing, prospector-standing, outlaw-standing
+- Staff models: bartender, cook, pianoplayer (rebuilt after cleanup)
 - Build successful, uploaded to TestFlight
 - All features delivered and working
 
@@ -37,16 +36,13 @@
 6. Earn money ✓
 
 ## Latest Changes (this session)
-- Added 3D customer models: cowboy-standing, prospector-standing, outlaw-standing (from Blender)
-- Replaced flat CustomerCharacter with SceneKit 3D model view in SaloonView
-- Customer3DModel view loads the USDZ models and displays them with proper camera/lighting
+- Removed unused 2D art: CustomerArt, CustomerCharacter, StaffCharacter, GuestBed
+- Removed duplicate GameState.savePieces/loadPieces (Builder owns layout persistence)
+- Deleted unused model files from App/Models (decor-*, -character, duplicates)
+- Rebuilt staff models: bartender, cook, pianoplayer
+- Fixed GameState.reset() to clear all save keys (saloon.save, saloon.meta, saloonPieces)
 - Build successful, uploaded to TestFlight
 - All features delivered and working
 
 ## Latest fix (this session)
-- Customer icons in the order list were rendering as black silhouettes (face/hat colors too dark). Rebuilt CustomerArt in App/Widgets.swift: warm skin tones, outlined hats, white eyes with pupils, per-type kerchief/beard detail. Build OK, uploaded to TestFlight.
-
-## Not done yet
-- Visual polish (denser saloon interior, more decor variety)
-- Sound effects and haptics
-- More event variety (train arrivals, gold rush, etc.)
+- Customer icons in the order list were rendering as black silhouettes (face/hat colors too dark). Rebuilt CustomerArt in App/Widgets.swift: warm skin tones, outlined hats, white eyes with pupils, per-type kerchief/beard detail)
