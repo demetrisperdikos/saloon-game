@@ -306,7 +306,7 @@ struct SceneKitView: UIViewRepresentable {
                 return
             }
 
-            // Place the selected piece (placeAndCharge already checks money; deduct here)
+            // Place the selected piece and deduct money once
             if builder.placeAndCharge(gx: gx, gz: gz, money: game.state.money) {
                 game.state.money = builder.deductPrice(game.state.money)
                 builder.save()
