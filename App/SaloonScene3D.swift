@@ -80,12 +80,12 @@ struct SceneKitView: UIViewRepresentable {
         sunNode.eulerAngles = SCNVector3(-Float.pi / 4, Float.pi / 5, 0)
         scene.rootNode.addChildNode(sunNode)
 
-        // Camera: angled view of the whole plot
+        // Camera: angled view of the whole plot (further back and higher)
         let camera = SCNNode()
         let cam = SCNCamera()
-        cam.fieldOfView = 70
+        cam.fieldOfView = 60
         camera.camera = cam
-        camera.position = SCNVector3(0, 8, 12)
+        camera.position = SCNVector3(0, 6, 10)
         camera.look(at: SCNVector3(0, 1, 0))
         scene.rootNode.addChildNode(camera)
 
