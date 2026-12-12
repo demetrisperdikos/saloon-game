@@ -143,23 +143,34 @@ struct SceneKitCustomerView: UIViewRepresentable {
         let scene = SCNScene()
         view.scene = scene
         
-        // Warm ambient light to match the saloon's lantern lighting
+        // Bright warm ambient light to match the saloon's lantern lighting
         let ambient = SCNLight()
         ambient.type = .ambient
-        ambient.intensity = 60
-        ambient.color = UIColor(red: 0.95, green: 0.88, blue: 0.75, alpha: 1)
+        ambient.intensity = 120
+        ambient.color = UIColor(red: 0.98, green: 0.92, blue: 0.82, alpha: 1)
         let ambientNode = SCNNode()
         ambientNode.light = ambient
         scene.rootNode.addChildNode(ambientNode)
         
+        // Strong key light from above-front
         let key = SCNLight()
         key.type = .directional
-        key.intensity = 90
-        key.color = UIColor(red: 1.0, green: 0.93, blue: 0.8, alpha: 1)
+        key.intensity = 180
+        key.color = UIColor(red: 1.0, green: 0.95, blue: 0.85, alpha: 1)
         let keyNode = SCNNode()
         keyNode.light = key
-        keyNode.eulerAngles = SCNVector3(-Float.pi / 5, Float.pi / 6, 0)
+        keyNode.eulerAngles = SCNVector3(-Float.pi / 4, Float.pi / 6, 0)
         scene.rootNode.addChildNode(keyNode)
+        
+        // Fill light from the side
+        let fill = SCNLight()
+        fill.type = .directional
+        fill.intensity = 80
+        fill.color = UIColor(red: 0.9, green: 0.85, blue: 0.75, alpha: 1)
+        let fillNode = SCNNode()
+        fillNode.light = fill
+        fillNode.eulerAngles = SCNVector3(-Float.pi / 6, -Float.pi / 3, 0)
+        scene.rootNode.addChildNode(fillNode)
         
         // Load the 3D model for this customer type
         let name: String
@@ -179,10 +190,10 @@ struct SceneKitCustomerView: UIViewRepresentable {
             scene.rootNode.addChildNode(child)
         }
         
-        // Position camera to view the character
+        // Position camera to view the character from slightly above
         let cameraNode = SCNNode()
         cameraNode.camera = SCNCamera()
-        cameraNode.position = SCNVector3(0, 1.2, 2.5)
+        cameraNode.position = SCNVector3(0, 1.5, 3.0)
         cameraNode.look(at: SCNVector3(0, 1.0, 0))
         scene.rootNode.addChildNode(cameraNode)
         
@@ -190,7 +201,7 @@ struct SceneKitCustomerView: UIViewRepresentable {
         let bbox = scene.rootNode.boundingBox
         let height = bbox.max.y - bbox.min.y
         if height > 0 {
-            let scale = 1.8 / height
+            let scale = 2.0 / height
             scene.rootNode.scale = SCNVector3(scale, scale, scale)
         }
         // Center the model horizontally and place feet on the ground
