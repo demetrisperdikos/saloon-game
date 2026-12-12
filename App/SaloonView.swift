@@ -88,7 +88,7 @@ struct SaloonView: View {
             VStack(spacing: 4) {
                 OrderBubble(item: customer.order)
                 // Use the detailed hand-drawn CustomerArt instead of 3D model
-                CustomerArt(type: customer.type, served: customer.served)
+                CustomerArt(type: customer.type)
                     .frame(width: 80, height: 100)
                 PatienceBar(patience: customer.patience, maxPatience: customer.maxPatience)
                     .frame(width: 60)
