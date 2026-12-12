@@ -210,7 +210,7 @@ struct SceneKitCustomerView: UIViewRepresentable {
                 }
             }
         } else {
-            // Restore original material by reloading the model
+            // Restore original material by reloading the model with proper scaling
             let name: String
             switch type {
             case .cowboy: name = "cowboy-standing"
@@ -223,6 +223,17 @@ struct SceneKitCustomerView: UIViewRepresentable {
             uiView.scene?.rootNode.childNodes.forEach { $0.removeFromParentNode() }
             for child in modelScene.rootNode.childNodes {
                 uiView.scene?.rootNode.addChildNode(child)
+            }
+            // Re-apply the scaling and positioning logic
+            let bbox = uiView.scene?.rootNode.boundingBox
+            if let bbox = bbox {
+                let height = bbox.max.y - bbox.min.y
+                if height > 0 {
+                    let scale = 1.8 / height
+                    uiView.scene?.rootNode.scale = SCNVector3(scale, scale, scale)
+                }
+                let centerX = (bbox.min.x + bbox.max.x) / 2
+                uiView.scene?.rootNode.position = SCNVector3(-centerX, -bbox.min.y, 0)
             }
         }
     }
