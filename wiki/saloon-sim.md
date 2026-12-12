@@ -12,3 +12,10 @@ pay money+tips, fire random events (bar fight, card game, sheriff, rush).
 - Save: JSON to UserDefaults key "saloon.save" on every change.
 
 Tricky: keep files under 300 lines; split views.
+
+## Visual polish (this session)
+- SaloonScene3D.syncCustomers: customers walk from door to bar slot (SCNAction.move, 1.5s),
+  re-target smoothly when slots change; event effects on the customer node (barFight jitter,
+  cardGame lean, sheriff turn).
+- SaloonView: gold milestone celebration banner fires from game.message via .onChange
+  ("making a name for itself"), auto-dismisses after 3s.
