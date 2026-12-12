@@ -87,6 +87,7 @@ final class BuilderState: ObservableObject {
         let item = buildCatalog.first { $0.kind == selected } ?? buildCatalog[0]
         guard canPlace(gx: gx, gz: gz), money >= item.price else { return false }
         pieces.append(PlacedPiece(kind: item.kind, gx: gx, gz: gz, turn: turn))
+        save()
         return true
     }
 
@@ -99,6 +100,14 @@ final class BuilderState: ObservableObject {
         // remove the topmost piece at this cell
         if let idx = pieces.lastIndex(where: { $0.gx == gx && $0.gz == gz }) {
             pieces.remove(at: idx)
+            save()
+        }
+    }
+
+    /// Persist the layout to UserDefaults so it survives app restarts.
+    func save() {
+        if let data = try? JSONEncoder().encode(pieces) {
+            UserDefaults.standard.set(data, forKey: "saloonPieces")
         }
     }
 
